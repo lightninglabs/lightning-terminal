@@ -103,20 +103,6 @@ func (s *Manager) GetServer(name string) (SubServer, bool) {
 	return ss.SubServer, true
 }
 
-// StartIntegratedServers starts all the manager's sub-servers that should be
-// started in integrated mode. The sub-servers that have to be started before
-// lnd is synced to chain are started first.
-func (s *Manager) StartIntegratedServers(lndClient lnrpc.LightningClient,
-	lndGrpc *lndclient.GrpcLndServices, withMacaroonService bool) {
-
-	s.StartIntegratedServersBeforeChainSync(
-		lndClient, lndGrpc, withMacaroonService,
-	)
-	s.StartIntegratedServersAfterChainSync(
-		lndClient, lndGrpc, withMacaroonService,
-	)
-}
-
 // HasServersToStartBeforeChainSync returns true if any of the manager's
 // sub-servers runs in integrated mode and has to be started before lnd is
 // synced to chain, see SubServer.StartBeforeLNDChainSync.
