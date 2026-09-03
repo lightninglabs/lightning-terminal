@@ -127,6 +127,14 @@ func (p *poolSubServer) WhiteListedURLs() map[string]struct{} {
 	return nil
 }
 
+// StartBeforeLNDChainSync returns false, as lnd's chain sync doesn't depend on
+// pool.
+//
+// NOTE: this is part of the SubServer interface.
+func (p *poolSubServer) StartBeforeLNDChainSync() bool {
+	return false
+}
+
 // Impl returns the actual implementation of the sub-server. This might not be
 // set if the sub-server is running in remote mode.
 func (p *poolSubServer) Impl() fn.Option[any] {

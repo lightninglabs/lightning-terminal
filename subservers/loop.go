@@ -137,6 +137,14 @@ func (l *loopSubServer) WhiteListedURLs() map[string]struct{} {
 	return nil
 }
 
+// StartBeforeLNDChainSync returns false, as lnd's chain sync doesn't depend on
+// loop.
+//
+// NOTE: this is part of the SubServer interface.
+func (l *loopSubServer) StartBeforeLNDChainSync() bool {
+	return false
+}
+
 // Impl returns the actual implementation of the sub-server. This might not be
 // set if the sub-server is running in remote mode.
 func (l *loopSubServer) Impl() fn.Option[any] {

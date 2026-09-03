@@ -67,4 +67,10 @@ type SubServer interface {
 	// Impl returns the actual implementation of the sub-server. This might
 	// not be set if the sub-server is running in remote mode.
 	Impl() fn.Option[any]
+
+	// StartBeforeLNDChainSync returns true if the sub-server has to be
+	// started before lnd is synced to its chain backend when running in
+	// integrated mode. That is the case if lnd's chain sync depends on the
+	// sub-server, for example because it provides lnd's aux components.
+	StartBeforeLNDChainSync() bool
 }

@@ -187,6 +187,18 @@ func (t *taprootAssetsSubServer) WhiteListedURLs() map[string]struct{} {
 	)
 }
 
+// StartBeforeLNDChainSync returns true if lnd runs in integrated mode too. tapd
+// then provides lnd's aux components, and lnd's block processing can be
+// blocked on them: if a channel is being resolved on chain, the sweeper calls
+// into tapd's aux sweeper, which blocks until tapd is started. As lnd only
+// reports itself as synced to chain once its block processing caught up, tapd
+// has to be started before anything waits for lnd's chain sync.
+//
+// NOTE: this is part of the SubServer interface.
+func (t *taprootAssetsSubServer) StartBeforeLNDChainSync() bool {
+	return !t.lndRemote
+}
+
 // Impl returns the actual implementation of the sub-server. This might not be
 // set if the sub-server is running in remote mode.
 func (t *taprootAssetsSubServer) Impl() fn.Option[any] {
