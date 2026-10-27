@@ -70,6 +70,11 @@ jobs:
         working-directory: ./app
         run: yarn test:ci
 
+      # The dependency updates workflow runs the risk report on Linux only.
+      - name: dependency risk report tests
+        if: matrix.os == 'ubuntu-latest'
+        run: node --test .github/dependency-updates/dep-risk-report.test.mjs
+
   ########################
   # backend build checks
   ########################
