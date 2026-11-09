@@ -19,3 +19,10 @@ WHERE id = $3;
 SELECT *
 FROM actions
 WHERE id = $1;
+
+-- name: FailStaleActions :execrows
+UPDATE actions
+SET action_state = sqlc.arg('new_state'),
+    error_reason = sqlc.arg('error_reason')
+WHERE action_state = sqlc.arg('stale_state')
+  AND created_at < sqlc.arg('created_before');

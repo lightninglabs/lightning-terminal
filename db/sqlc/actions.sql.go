@@ -11,6 +11,34 @@ import (
 	"time"
 )
 
+const failStaleActions = `-- name: FailStaleActions :execrows
+UPDATE actions
+SET action_state = $1,
+    error_reason = $2
+WHERE action_state = $3
+  AND created_at < $4
+`
+
+type FailStaleActionsParams struct {
+	NewState      int16
+	ErrorReason   sql.NullString
+	StaleState    int16
+	CreatedBefore time.Time
+}
+
+func (q *Queries) FailStaleActions(ctx context.Context, arg FailStaleActionsParams) (int64, error) {
+	result, err := q.db.ExecContext(ctx, failStaleActions,
+		arg.NewState,
+		arg.ErrorReason,
+		arg.StaleState,
+		arg.CreatedBefore,
+	)
+	if err != nil {
+		return 0, err
+	}
+	return result.RowsAffected()
+}
+
 const getAction = `-- name: GetAction :one
 SELECT id, session_id, account_id, macaroon_identifier, actor_name, feature_name, action_trigger, intent, structured_json_data, rpc_method, rpc_params_json, created_at, action_state, error_reason
 FROM actions
