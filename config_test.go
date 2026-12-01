@@ -4,8 +4,10 @@ import (
 	"database/sql"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 
+	"github.com/jessevdk/go-flags"
 	"github.com/lightninglabs/lightning-terminal/db"
 	"github.com/stretchr/testify/require"
 )
@@ -148,4 +150,81 @@ func TestDontBlockPostgresOnlyStartup(t *testing.T) {
 			t.Context(), cfg, litDir,
 		),
 	)
+}
+
+// TestApplyRequestLoggerDefault verifies that
+// firewall.request-logger.disable defaults to autopilot.disable unless the
+// user explicitly set it in the config file or on the command line.
+func TestApplyRequestLoggerDefault(t *testing.T) {
+	parseForTest := func(t *testing.T, iniContents string,
+		args ...string) (*Config, *flags.Parser, *flags.Parser) {
+
+		cfg := defaultConfig()
+
+		fileParser := flags.NewParser(cfg, flags.Default)
+		if iniContents != "" {
+			err := flags.NewIniParser(fileParser).Parse(
+				strings.NewReader(iniContents),
+			)
+			require.NoError(t, err)
+		}
+
+		flagParser := flags.NewParser(cfg, flags.Default)
+		_, err := flagParser.ParseArgs(args)
+		require.NoError(t, err)
+
+		return cfg, fileParser, flagParser
+	}
+
+	testCases := []struct {
+		name           string
+		iniContents    string
+		args           []string
+		expectedResult bool
+	}{{
+		name:           "autopilot disabled defaults logger to disabled",
+		args:           []string{"--autopilot.disable"},
+		expectedResult: true,
+	}, {
+		name:           "autopilot disabled via config file",
+		iniContents:    `autopilot.disable=true`,
+		expectedResult: true,
+	}, {
+		name:           "autopilot enabled keeps logger enabled",
+		expectedResult: false,
+	}, {
+		name: "explicit logger disable false via config file is kept",
+		iniContents: `autopilot.disable=true
+firewall.request-logger.disable=false`,
+		expectedResult: false,
+	}, {
+		name: "explicit logger disable true is kept",
+		args: []string{
+			"--autopilot.disable",
+			"--firewall.request-logger.disable",
+		},
+		expectedResult: true,
+	}, {
+		name: "explicit logger disable true via config file is kept",
+		iniContents: `autopilot.disable=true
+firewall.request-logger.disable=true`,
+		expectedResult: true,
+	}}
+
+	for _, tc := range testCases {
+		t.Run(tc.name, func(t *testing.T) {
+			cfg, fileParser, flagParser := parseForTest(
+				t, tc.iniContents, tc.args...,
+			)
+
+			applyRequestLoggerDefault(
+				cfg, fileParser, flagParser,
+			)
+
+			require.Equal(
+				t, tc.expectedResult,
+				cfg.Firewall.RequestLogger.Disable,
+			)
+		})
+	}
 }
