@@ -14,8 +14,8 @@
     "lint": "eslint --ext .ts,.tsx --ignore-path .eslintignore .",
     "tsc": "tsc --noEmit",
     "protos": "node ./scripts/build-protos.js",
-    "storybook": "storybook dev -p 9009 -s public",
-    "build-storybook": "storybook build -s public"
+    "storybook": "storybook dev -p 9009",
+    "build-storybook": "storybook build"
   },
   "dependencies": {
     "@emotion/react": "11.4.0",
@@ -60,13 +60,9 @@
     "@babel/preset-env": "7.29.7",
     "@babel/preset-react": "7.29.7",
     "@babel/preset-typescript": "7.29.7",
-    "@storybook/addon-actions": "7.6.24",
-    "@storybook/addon-docs": "7.6.24",
-    "@storybook/addon-links": "7.6.24",
-    "@storybook/addons": "7.6.24",
-    "@storybook/preset-create-react-app": "7.6.24",
-    "@storybook/react": "7.6.24",
-    "@storybook/react-webpack5": "7.6.24",
+    "@storybook/addon-docs": "10.6.10",
+    "@storybook/addon-links": "10.6.10",
+    "@storybook/react-vite": "10.6.10",
     "@testing-library/jest-dom": "5.11.5",
     "@testing-library/react": "11.1.1",
     "@testing-library/user-event": "12.2.0",
@@ -99,24 +95,16 @@
     "prettier": "2.1.2",
     "protoc-gen-js": "3.21.2",
     "sass": "1.108.2",
-    "storybook": "7.6.24",
+    "storybook": "10.6.10",
     "ts-protoc-gen": "0.15.0",
     "typescript": "4.9.5",
     "vite": "8.4.1",
-    "vite-plugin-svgr": "5.2.0",
-    "webpack": "5.109.2"
+    "vite-plugin-svgr": "5.2.0"
   },
   "resolutions": {
     "@tootallnate/once": "2.0.1",
     "adm-zip": "0.6.1",
-    "esbuild": "0.25.12",
-    "jackspeak": "2.1.1",
-    "nth-check": "2.1.1",
-    "serialize-javascript": "7.1.4",
-    "strip-ansi": "6.0.1",
-    "tar": "7.5.22",
-    "uuid": "11.1.1",
-    "wrap-ansi": "7.0.0"
+    "esbuild": "0.25.12"
   },
   "jest": {
     "roots": [
