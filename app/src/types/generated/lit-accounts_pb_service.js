@@ -1,8 +1,8 @@
 // package: litrpc
 // file: lit-accounts.proto
 
-var lit_accounts_pb = require("./lit-accounts_pb");
-var grpc = require("@improbable-eng/grpc-web").grpc;
+import * as lit_accounts_pb from "./lit-accounts_pb";
+import { grpc } from "@improbable-eng/grpc-web";
 
 var Accounts = (function () {
   function Accounts() {}
@@ -82,7 +82,7 @@ Accounts.AccountPayments = {
   responseType: lit_accounts_pb.AccountPaymentsResponse
 };
 
-exports.Accounts = Accounts;
+export { Accounts };
 
 function AccountsClient(serviceHost, options) {
   this.serviceHost = serviceHost;
@@ -337,5 +337,5 @@ AccountsClient.prototype.accountPayments = function accountPayments(requestMessa
   };
 };
 
-exports.AccountsClient = AccountsClient;
+export { AccountsClient };
 

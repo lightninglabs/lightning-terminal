@@ -1,8 +1,8 @@
 // package: litrpc
 // file: lit-autopilot.proto
 
-var lit_autopilot_pb = require("./lit-autopilot_pb");
-var grpc = require("@improbable-eng/grpc-web").grpc;
+import * as lit_autopilot_pb from "./lit-autopilot_pb";
+import { grpc } from "@improbable-eng/grpc-web";
 
 var Autopilot = (function () {
   function Autopilot() {}
@@ -46,7 +46,7 @@ Autopilot.RevokeAutopilotSession = {
   responseType: lit_autopilot_pb.RevokeAutopilotSessionResponse
 };
 
-exports.Autopilot = Autopilot;
+export { Autopilot };
 
 function AutopilotClient(serviceHost, options) {
   this.serviceHost = serviceHost;
@@ -177,5 +177,5 @@ AutopilotClient.prototype.revokeAutopilotSession = function revokeAutopilotSessi
   };
 };
 
-exports.AutopilotClient = AutopilotClient;
+export { AutopilotClient };
 
