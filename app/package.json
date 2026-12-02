@@ -5,13 +5,12 @@
   "repository": "https://github.com/lightninglabs/lightning-terminal",
   "private": true,
   "scripts": {
-    "start": "BROWSER=none react-scripts start",
+    "start": "vite",
     "develop": "REACT_APP_USE_SAMPLE_DATA=true yarn start",
-    "build": "react-scripts build",
+    "build": "vite build",
     "postbuild": "git restore build/.gitkeep 2>/dev/null || printf '# Keep directory in git.\\n' > build/.gitkeep",
-    "test": "react-scripts test --env=jest-environment-jsdom --transformIgnorePatterns \"node_modules/(?!d3)/\"",
+    "test": "jest",
     "test:ci": "cross-env CI=true yarn test --coverage",
-    "eject": "react-scripts eject",
     "lint": "eslint --ext .ts,.tsx --ignore-path .eslintignore .",
     "tsc": "tsc --noEmit",
     "protos": "node ./scripts/build-protos.js",
@@ -33,7 +32,6 @@
     "debug": "4.3.1",
     "events": "3.3.0",
     "file-saver": "2.0.2",
-    "http-proxy-middleware": "2.0.10",
     "i18next": "19.5.1",
     "i18next-browser-languagedetector": "5.0.0",
     "lodash": "4.18.1",
@@ -58,6 +56,10 @@
     "styled-components": "5.1.1"
   },
   "devDependencies": {
+    "@babel/core": "7.29.7",
+    "@babel/preset-env": "7.29.7",
+    "@babel/preset-react": "7.29.7",
+    "@babel/preset-typescript": "7.29.7",
     "@storybook/addon-actions": "7.6.24",
     "@storybook/addon-docs": "7.6.24",
     "@storybook/addon-links": "7.6.24",
@@ -83,45 +85,91 @@
     "@types/semver": "^7.3.9",
     "@typescript-eslint/eslint-plugin": "5.17.0",
     "@typescript-eslint/parser": "5.17.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "babel-jest": "27.5.1",
     "cross-env": "7.0.2",
+    "eslint": "8.12.0",
     "eslint-config-prettier": "8.5.0",
     "eslint-plugin-prettier": "4.0.0",
     "eslint-plugin-react": "7.29.4",
     "google-protobuf": "3.14.0",
+    "jest": "27.5.1",
     "jest-canvas-mock": "2.3.0",
     "jest-environment-jsdom": "27.5.1",
     "prettier": "2.1.2",
     "protoc-gen-js": "3.21.2",
-    "react-scripts": "^5.0.1",
-    "sass": "1.43.4",
+    "sass": "1.108.2",
     "storybook": "7.6.24",
     "ts-protoc-gen": "0.15.0",
     "typescript": "4.9.5",
+    "vite": "8.4.1",
+    "vite-plugin-svgr": "5.2.0",
     "webpack": "5.109.2"
   },
   "resolutions": {
     "@tootallnate/once": "2.0.1",
     "adm-zip": "0.6.1",
     "esbuild": "0.25.12",
-    "http-proxy-middleware": "2.0.10",
     "jackspeak": "2.1.1",
     "nth-check": "2.1.1",
-    "resolve-url-loader": "5.0.0",
     "serialize-javascript": "7.1.4",
     "strip-ansi": "6.0.1",
-    "svgo": "2.8.4",
     "tar": "7.5.22",
     "uuid": "11.1.1",
     "wrap-ansi": "7.0.0"
   },
-  "eslintConfig": {
-    "extends": "react-app",
-    "ignorePatterns": [
-      "src/types/generated/**/*.js"
-    ]
-  },
   "jest": {
+    "roots": [
+      "<rootDir>/src"
+    ],
+    "testEnvironment": "jsdom",
+    "testMatch": [
+      "<rootDir>/src/**/__tests__/**/*.{js,jsx,ts,tsx}",
+      "<rootDir>/src/**/*.{spec,test}.{js,jsx,ts,tsx}"
+    ],
     "globalSetup": "./src/setupTestsGlobal.ts",
+    "setupFilesAfterEnv": [
+      "<rootDir>/src/setupTests.ts"
+    ],
+    "modulePaths": [
+      "<rootDir>/src"
+    ],
+    "moduleNameMapper": {
+      "^(.+\\.svg)\\?url$": "$1"
+    },
+    "transform": {
+      "^.+\\.(js|jsx|mjs|cjs|ts|tsx)$": [
+        "babel-jest",
+        {
+          "presets": [
+            [
+              "@babel/preset-env",
+              {
+                "targets": {
+                  "node": "current"
+                }
+              }
+            ],
+            [
+              "@babel/preset-react",
+              {
+                "runtime": "automatic"
+              }
+            ],
+            [
+              "@babel/preset-typescript",
+              {
+                "allowDeclareFields": true
+              }
+            ]
+          ]
+        }
+      ],
+      "^(?!.*\\.(js|jsx|mjs|cjs|ts|tsx|json)$)": "<rootDir>/scripts/jest-file-transform.js"
+    },
+    "transformIgnorePatterns": [
+      "node_modules/(?!d3)/"
+    ],
     "resetMocks": false,
     "collectCoverageFrom": [
       "src/**/*.{js,jsx,ts,tsx}",
@@ -130,20 +178,7 @@
       "!src/types/**/*.{js,ts}",
       "!src/i18n/**/*.{js,ts}",
       "!src/util/tests/**/*.{ts,tsx}",
-      "!src/setupProxy.js",
       "!src/index.tsx"
-    ]
-  },
-  "browserslist": {
-    "production": [
-      ">0.2%",
-      "not dead",
-      "not op_mini all"
-    ],
-    "development": [
-      "last 1 chrome version",
-      "last 1 firefox version",
-      "last 1 safari version"
     ]
   }
 }

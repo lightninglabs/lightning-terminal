@@ -1,6 +1,6 @@
 import React from 'react';
 import { Global, Theme } from '@emotion/react';
-import CloseIcon from 'assets/icons/close.svg';
+import CloseIcon from 'assets/icons/close.svg?url';
 import Dialog from 'rc-dialog';
 
 const GlobalStyles = (theme: Theme) => `
