@@ -172,34 +172,62 @@ const generate = async () => {
 };
 
 /**
- * Patches the generated JS files as they contain a type error that prevents webpack from bundling properly.
- * The code below will prepend the necessary code to resolve the error.
- * Example: prepends `var proto = { lnrpc: {} };` to lnd_pb.js
+ * Patches the generated JS files so that they are ES modules. A dev server that serves
+ * the src dir to the browser without bundling it cannot load CommonJS files.
+ *  - Declares the `proto` namespace object that the generated code assigns its messages
+ *    to. Example: prepends `var proto = { lnrpc: {} };` to lnd_pb.js
+ *  - Replaces the CommonJS `require` calls and `exports` assignments with `import` and
+ *    `export` statements.
  */
 const patch = async () => {
   console.log('\nPatching generated JS files');
 
   for (const filename of Object.keys(filePatches)) {
-    const path = join(
+    const basePath = join(
       appPath,
       'src',
       'types',
       'generated',
-      `${filename.replace(/\//, sep)}_pb.js`,
+      filename.replace(/\//, sep),
     );
+    const pkg = filePatches[filename].split(':')[0];
 
-    console.log(` - ${path}`);
-    let content = await fs.readFile(path);
+    const messagesPath = `${basePath}_pb.js`;
+    console.log(` - ${messagesPath}`);
+    let content = (await fs.readFile(messagesPath)).toString();
 
-    // apply the webpack patch
-    const patch = [
+    // The top-level messages and enums of the package are the exports of the file.
+    const symbolPattern = new RegExp(
+      `^goog\\.exportSymbol\\('proto\\.${pkg}\\.(\\w+)', null, global\\);$`,
+      'gm',
+    );
+    const symbols = [...content.matchAll(symbolPattern)].map(match => `  ${match[1]},`);
+    content = content
+      .replace("var jspb = require('google-protobuf');", "import jspb from 'google-protobuf';")
+      .replace(/^var (\S+) = require\('(.+)'\);$/gm, "import * as $1 from '$2';")
+      .replace(
+        `goog.object.extend(exports, proto.${pkg});`,
+        ['export const {', ...symbols, `} = proto.${pkg};`].join('\n'),
+      );
+
+    const header = [
       '/* eslint-disable */',
       `var proto = { ${filePatches[filename]} };`,
       '',
     ].join('\n');
-    content = `${patch}\n${content}`;
+    await fs.writeFile(messagesPath, `${header}\n${content}`);
 
-    await fs.writeFile(path, content);
+    const servicePath = `${basePath}_pb_service.js`;
+    console.log(` - ${servicePath}`);
+    content = (await fs.readFile(servicePath)).toString();
+    content = content
+      .replace(
+        'var grpc = require("@improbable-eng/grpc-web").grpc;',
+        'import { grpc } from "@improbable-eng/grpc-web";',
+      )
+      .replace(/^var (\S+) = require\("(.+)"\);$/gm, 'import * as $1 from "$2";')
+      .replace(/^exports\.(\w+) = \1;$/gm, 'export { $1 };');
+    await fs.writeFile(servicePath, content);
   }
 };
 

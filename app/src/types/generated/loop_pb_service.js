@@ -1,8 +1,8 @@
 // package: looprpc
 // file: loop.proto
 
-var loop_pb = require("./loop_pb");
-var grpc = require("@improbable-eng/grpc-web").grpc;
+import * as loop_pb from "./loop_pb";
+import { grpc } from "@improbable-eng/grpc-web";
 
 var SwapClient = (function () {
   function SwapClient() {}
@@ -307,7 +307,7 @@ SwapClient.StaticOpenChannel = {
   responseType: loop_pb.StaticOpenChannelResponse
 };
 
-exports.SwapClient = SwapClient;
+export { SwapClient };
 
 function SwapClientClient(serviceHost, options) {
   this.serviceHost = serviceHost;
@@ -1345,5 +1345,5 @@ SwapClientClient.prototype.staticOpenChannel = function staticOpenChannel(reques
   };
 };
 
-exports.SwapClientClient = SwapClientClient;
+export { SwapClientClient };
 

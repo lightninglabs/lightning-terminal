@@ -14,7 +14,7 @@ var proto = { litrpc: {} };
 /* eslint-disable */
 // @ts-nocheck
 
-var jspb = require('google-protobuf');
+import jspb from 'google-protobuf';
 var goog = jspb;
 var global =
     (typeof globalThis !== 'undefined' && globalThis) ||
@@ -5280,4 +5280,28 @@ proto.litrpc.SessionState = {
   STATE_RESERVED: 4
 };
 
-goog.object.extend(exports, proto.litrpc);
+export const {
+  AddSessionRequest,
+  AddSessionResponse,
+  ChannelConstraint,
+  ChannelPolicyBounds,
+  ChannelRestrict,
+  HistoryLimit,
+  ListSessionsRequest,
+  ListSessionsResponse,
+  MacaroonPermission,
+  MacaroonRecipe,
+  OffChainBudget,
+  OnChainBudget,
+  PeerRestrict,
+  Rate,
+  RateLimit,
+  RevokeSessionRequest,
+  RevokeSessionResponse,
+  RuleValue,
+  RulesMap,
+  SendToSelf,
+  Session,
+  SessionState,
+  SessionType,
+} = proto.litrpc;

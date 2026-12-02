@@ -14,7 +14,7 @@ var proto = { looprpc: {} };
 /* eslint-disable */
 // @ts-nocheck
 
-var jspb = require('google-protobuf');
+import jspb from 'google-protobuf';
 var goog = jspb;
 var global =
     (typeof globalThis !== 'undefined' && globalThis) ||
@@ -478,4 +478,7 @@ proto.looprpc.RouteHint.prototype.clearHopHintsList = function() {
 };
 
 
-goog.object.extend(exports, proto.looprpc);
+export const {
+  HopHint,
+  RouteHint,
+} = proto.looprpc;

@@ -14,7 +14,7 @@ var proto = { poolrpc: {} };
 /* eslint-disable */
 // @ts-nocheck
 
-var jspb = require('google-protobuf');
+import jspb from 'google-protobuf';
 var goog = jspb;
 var global =
     (typeof globalThis !== 'undefined' && globalThis) ||
@@ -24,7 +24,7 @@ var global =
     (function () { return this; }).call(null) ||
     Function('return this')();
 
-var auctioneerrpc_auctioneer_pb = require('./auctioneerrpc/auctioneer_pb.js');
+import * as auctioneerrpc_auctioneer_pb from './auctioneerrpc/auctioneer_pb.js';
 goog.object.extend(proto, auctioneerrpc_auctioneer_pb);
 goog.exportSymbol('proto.poolrpc.Account', null, global);
 goog.exportSymbol('proto.poolrpc.AccountModificationFee', null, global);
@@ -17093,4 +17093,76 @@ proto.poolrpc.MatchRejectReason = {
   PARTIAL_REJECT_CHANNEL_FUNDING_FAILED: 5
 };
 
-goog.object.extend(exports, proto.poolrpc);
+export const {
+  Account,
+  AccountModificationFee,
+  AccountModificationFeesRequest,
+  AccountModificationFeesResponse,
+  AccountState,
+  AccountVersion,
+  Ask,
+  AuctionFeeRequest,
+  AuctionFeeResponse,
+  Bid,
+  BumpAccountFeeRequest,
+  BumpAccountFeeResponse,
+  CancelOrderRequest,
+  CancelOrderResponse,
+  CancelSidecarRequest,
+  CancelSidecarResponse,
+  CloseAccountRequest,
+  CloseAccountResponse,
+  DecodedSidecarTicket,
+  DepositAccountRequest,
+  DepositAccountResponse,
+  ExpectSidecarChannelRequest,
+  ExpectSidecarChannelResponse,
+  GetInfoRequest,
+  GetInfoResponse,
+  InitAccountRequest,
+  Lease,
+  LeaseDurationRequest,
+  LeaseDurationResponse,
+  LeasesRequest,
+  LeasesResponse,
+  ListAccountsRequest,
+  ListAccountsResponse,
+  ListOfAccountModificationFees,
+  ListOrdersRequest,
+  ListOrdersResponse,
+  ListSidecarsRequest,
+  ListSidecarsResponse,
+  LsatToken,
+  MatchEvent,
+  MatchRejectReason,
+  MatchState,
+  NextBatchInfoRequest,
+  NextBatchInfoResponse,
+  NodeRatingRequest,
+  NodeRatingResponse,
+  OfferSidecarRequest,
+  Order,
+  OrderEvent,
+  Output,
+  OutputWithFee,
+  OutputsWithImplicitFee,
+  QuoteAccountRequest,
+  QuoteAccountResponse,
+  QuoteOrderRequest,
+  QuoteOrderResponse,
+  RecoverAccountsRequest,
+  RecoverAccountsResponse,
+  RegisterSidecarRequest,
+  RenewAccountRequest,
+  RenewAccountResponse,
+  SidecarTicket,
+  StopDaemonRequest,
+  StopDaemonResponse,
+  SubmitOrderRequest,
+  SubmitOrderResponse,
+  TokensRequest,
+  TokensResponse,
+  UpdatedEvent,
+  WithdrawAccountRequest,
+  WithdrawAccountResponse,
+} = proto.poolrpc;

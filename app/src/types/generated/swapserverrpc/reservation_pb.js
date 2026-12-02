@@ -14,7 +14,7 @@ var proto = { looprpc: {} };
 /* eslint-disable */
 // @ts-nocheck
 
-var jspb = require('google-protobuf');
+import jspb from 'google-protobuf';
 var goog = jspb;
 var global =
     (typeof globalThis !== 'undefined' && globalThis) ||
@@ -858,4 +858,10 @@ proto.looprpc.ReservationProtocolVersion = {
   RESERVATION_SERVER_NOTIFY: 1
 };
 
-goog.object.extend(exports, proto.looprpc);
+export const {
+  ReservationNotificationRequest,
+  ReservationProtocolVersion,
+  ServerOpenReservationRequest,
+  ServerOpenReservationResponse,
+  ServerReservationNotification,
+} = proto.looprpc;

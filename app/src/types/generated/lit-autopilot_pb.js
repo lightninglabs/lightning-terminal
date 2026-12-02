@@ -14,7 +14,7 @@ var proto = { litrpc: {} };
 /* eslint-disable */
 // @ts-nocheck
 
-var jspb = require('google-protobuf');
+import jspb from 'google-protobuf';
 var goog = jspb;
 var global =
     (typeof globalThis !== 'undefined' && globalThis) ||
@@ -24,7 +24,7 @@ var global =
     (function () { return this; }).call(null) ||
     Function('return this')();
 
-var lit$sessions_pb = require('./lit-sessions_pb.js');
+import * as lit$sessions_pb from './lit-sessions_pb.js';
 goog.object.extend(proto, lit$sessions_pb);
 goog.exportSymbol('proto.litrpc.AddAutopilotSessionRequest', null, global);
 goog.exportSymbol('proto.litrpc.AddAutopilotSessionResponse', null, global);
@@ -2663,4 +2663,17 @@ proto.litrpc.Permissions.prototype.clearOperationsList = function() {
 };
 
 
-goog.object.extend(exports, proto.litrpc);
+export const {
+  AddAutopilotSessionRequest,
+  AddAutopilotSessionResponse,
+  Feature,
+  FeatureConfig,
+  ListAutopilotFeaturesRequest,
+  ListAutopilotFeaturesResponse,
+  ListAutopilotSessionsRequest,
+  ListAutopilotSessionsResponse,
+  Permissions,
+  RevokeAutopilotSessionRequest,
+  RevokeAutopilotSessionResponse,
+  RuleValues,
+} = proto.litrpc;
