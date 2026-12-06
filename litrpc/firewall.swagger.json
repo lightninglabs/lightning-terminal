@@ -49,6 +49,39 @@
         ]
       }
     },
+    "/v1/firewall/actions/delete": {
+      "post": {
+        "summary": "litcli: `actions delete`\nDeleteActions permanently deletes all the actions that match the given\nfilters and returns the number of deleted actions. The filters behave the\nsame way as the ListActions filters, and if no filters are set, then all\nactions are deleted. Actions that were performed under an Autopilot\nsession are never deleted, since the rules of an Autopilot session, such\nas the rate-limit rule, are enforced based on those actions.",
+        "operationId": "Firewall_DeleteActions",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/litrpcDeleteActionsResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/litrpcDeleteActionsRequest"
+            }
+          }
+        ],
+        "tags": [
+          "Firewall"
+        ]
+      }
+    },
     "/v1/firewall/privacy_map/convert": {
       "post": {
         "summary": "litcli: `privacy`\nPrivacyMapConversion can be used map real values to their pseudo\ncounterpart and vice versa.",
@@ -150,6 +183,57 @@
       ],
       "default": "STATE_UNKNOWN",
       "description": " - STATE_UNKNOWN: No state was assigned to the action. This should never be the case.\n - STATE_PENDING: Pending means that the request resulting in the action being created\ncame through but that no response came back from the appropriate backend.\nThis means that the Action is either still being processed or that it\ndid not successfully complete.\n - STATE_DONE: Done means that the action successfully completed.\n - STATE_ERROR: Error means that the Action did not successfully complete."
+    },
+    "litrpcDeleteActionsRequest": {
+      "type": "object",
+      "properties": {
+        "feature_name": {
+          "type": "string",
+          "description": "The feature name to filter the actions to delete by. If left empty,\nactions of all features will be deleted."
+        },
+        "actor_name": {
+          "type": "string",
+          "description": "The actor name to filter the actions to delete by. If left empty, actions\nof all actors will be deleted."
+        },
+        "method_name": {
+          "type": "string",
+          "description": "The method name to filter the actions to delete by. If left empty, actions\nfor any method will be deleted."
+        },
+        "state": {
+          "$ref": "#/definitions/litrpcActionState",
+          "description": "The action state to filter the actions to delete by. If set to zero,\nactions in any state will be deleted."
+        },
+        "session_id": {
+          "type": "string",
+          "format": "byte",
+          "description": "The session ID to filter the actions to delete by. If left empty, actions\nof any session will be deleted."
+        },
+        "group_id": {
+          "type": "string",
+          "format": "byte",
+          "description": "If specified, then only actions under the given group will be deleted.\nThis is ignored if session_id is set."
+        },
+        "start_timestamp": {
+          "type": "string",
+          "format": "uint64",
+          "description": "If specified, then only actions created at or after the given unix\ntimestamp will be deleted."
+        },
+        "end_timestamp": {
+          "type": "string",
+          "format": "uint64",
+          "description": "If specified, then only actions created at or before the given unix\ntimestamp will be deleted."
+        }
+      }
+    },
+    "litrpcDeleteActionsResponse": {
+      "type": "object",
+      "properties": {
+        "num_deleted": {
+          "type": "string",
+          "format": "uint64",
+          "description": "The number of actions that were deleted."
+        }
+      }
     },
     "litrpcListActionsRequest": {
       "type": "object",

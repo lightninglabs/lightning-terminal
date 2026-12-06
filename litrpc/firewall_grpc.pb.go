@@ -30,6 +30,14 @@ type FirewallClient interface {
 	// URI and timestamp of the actions will be stored. The "full" mode will
 	// persist all request data for all actions.
 	ListActions(ctx context.Context, in *ListActionsRequest, opts ...grpc.CallOption) (*ListActionsResponse, error)
+	// litcli: `actions delete`
+	// DeleteActions permanently deletes all the actions that match the given
+	// filters and returns the number of deleted actions. The filters behave the
+	// same way as the ListActions filters, and if no filters are set, then all
+	// actions are deleted. Actions that were performed under an Autopilot
+	// session are never deleted, since the rules of an Autopilot session, such
+	// as the rate-limit rule, are enforced based on those actions.
+	DeleteActions(ctx context.Context, in *DeleteActionsRequest, opts ...grpc.CallOption) (*DeleteActionsResponse, error)
 	// litcli: `privacy`
 	// PrivacyMapConversion can be used map real values to their pseudo
 	// counterpart and vice versa.
@@ -47,6 +55,15 @@ func NewFirewallClient(cc grpc.ClientConnInterface) FirewallClient {
 func (c *firewallClient) ListActions(ctx context.Context, in *ListActionsRequest, opts ...grpc.CallOption) (*ListActionsResponse, error) {
 	out := new(ListActionsResponse)
 	err := c.cc.Invoke(ctx, "/litrpc.Firewall/ListActions", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *firewallClient) DeleteActions(ctx context.Context, in *DeleteActionsRequest, opts ...grpc.CallOption) (*DeleteActionsResponse, error) {
+	out := new(DeleteActionsResponse)
+	err := c.cc.Invoke(ctx, "/litrpc.Firewall/DeleteActions", in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -78,6 +95,14 @@ type FirewallServer interface {
 	// URI and timestamp of the actions will be stored. The "full" mode will
 	// persist all request data for all actions.
 	ListActions(context.Context, *ListActionsRequest) (*ListActionsResponse, error)
+	// litcli: `actions delete`
+	// DeleteActions permanently deletes all the actions that match the given
+	// filters and returns the number of deleted actions. The filters behave the
+	// same way as the ListActions filters, and if no filters are set, then all
+	// actions are deleted. Actions that were performed under an Autopilot
+	// session are never deleted, since the rules of an Autopilot session, such
+	// as the rate-limit rule, are enforced based on those actions.
+	DeleteActions(context.Context, *DeleteActionsRequest) (*DeleteActionsResponse, error)
 	// litcli: `privacy`
 	// PrivacyMapConversion can be used map real values to their pseudo
 	// counterpart and vice versa.
@@ -91,6 +116,9 @@ type UnimplementedFirewallServer struct {
 
 func (UnimplementedFirewallServer) ListActions(context.Context, *ListActionsRequest) (*ListActionsResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ListActions not implemented")
+}
+func (UnimplementedFirewallServer) DeleteActions(context.Context, *DeleteActionsRequest) (*DeleteActionsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method DeleteActions not implemented")
 }
 func (UnimplementedFirewallServer) PrivacyMapConversion(context.Context, *PrivacyMapConversionRequest) (*PrivacyMapConversionResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method PrivacyMapConversion not implemented")
@@ -126,6 +154,24 @@ func _Firewall_ListActions_Handler(srv interface{}, ctx context.Context, dec fun
 	return interceptor(ctx, in, info, handler)
 }
 
+func _Firewall_DeleteActions_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DeleteActionsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(FirewallServer).DeleteActions(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/litrpc.Firewall/DeleteActions",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(FirewallServer).DeleteActions(ctx, req.(*DeleteActionsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _Firewall_PrivacyMapConversion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(PrivacyMapConversionRequest)
 	if err := dec(in); err != nil {
@@ -154,6 +200,10 @@ var Firewall_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListActions",
 			Handler:    _Firewall_ListActions_Handler,
+		},
+		{
+			MethodName: "DeleteActions",
+			Handler:    _Firewall_DeleteActions_Handler,
 		},
 		{
 			MethodName: "PrivacyMapConversion",
