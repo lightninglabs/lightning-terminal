@@ -671,3 +671,170 @@ func deserializeActionLocator(r io.Reader) (*kvdbActionLocator, error) {
 		actionID:  actionID,
 	}, nil
 }
+
+// DeleteActions deletes all the Actions that match the given options and
+// returns the number of deleted actions. Actions that were performed under an
+// Autopilot session are never deleted.
+//
+// NOTE: the sequence numbers of the session and index buckets are left
+// untouched so that the IDs of deleted actions are never reused.
+func (db *BoltDB) DeleteActions(ctx context.Context,
+	options ...ListActionOption) (uint64, error) {
+
+	opts := newListActionOptions()
+	for _, o := range options {
+		o(opts)
+	}
+
+	// If the actions are filtered by session or group, then we only need
+	// to consider the actions of those sessions. As with ListActions, the
+	// session ID filter takes precedence over the group ID filter.
+	var sessionIDs map[session.ID]struct{}
+	switch {
+	case opts.sessionID != session.EmptyID:
+		sessionIDs = map[session.ID]struct{}{
+			opts.sessionID: {},
+		}
+
+	case opts.groupID != session.EmptyID:
+		ids, err := db.sessionIDIndex.GetSessionIDs(ctx, opts.groupID)
+		if err != nil {
+			return 0, err
+		}
+
+		sessionIDs = make(map[session.ID]struct{}, len(ids))
+		for _, id := range ids {
+			sessionIDs[id] = struct{}{}
+		}
+	}
+
+	// isAutopilot reports whether the given session ID belongs to an
+	// Autopilot session. The results are cached since many actions are
+	// usually performed under the same session.
+	autopilotSessions := make(map[session.ID]bool)
+	isAutopilot := func(id session.ID) (bool, error) {
+		if isAP, ok := autopilotSessions[id]; ok {
+			return isAP, nil
+		}
+
+		// The session ID of an action is derived from the macaroon
+		// that was used, so it doesn't necessarily belong to a known
+		// session.
+		var isAP bool
+		sess, err := db.sessionIDIndex.GetSession(ctx, id)
+		switch {
+		case errors.Is(err, session.ErrSessionNotFound):
+		case err != nil:
+			return false, err
+		default:
+			isAP = sess.Type == session.TypeAutopilot
+		}
+
+		autopilotSessions[id] = isAP
+
+		return isAP, nil
+	}
+
+	var numDeleted uint64
+	err := db.DB.Update(func(tx *bbolt.Tx) error {
+		// Reset the count in case the transaction is retried.
+		numDeleted = 0
+
+		mainActionsBucket, err := getBucket(tx, actionsBucketKey)
+		if err != nil {
+			return err
+		}
+
+		actionsBucket := mainActionsBucket.Bucket(actionsKey)
+		if actionsBucket == nil {
+			return ErrNoSuchKeyFound
+		}
+
+		actionsIndexBucket := mainActionsBucket.Bucket(actionsIndex)
+		if actionsIndexBucket == nil {
+			return ErrNoSuchKeyFound
+		}
+
+		// First collect the actions to delete, since a bucket must not
+		// be modified while it is being iterated over.
+		type actionToDelete struct {
+			indexKey []byte
+			locator  *kvdbActionLocator
+		}
+		var toDelete []actionToDelete
+
+		err = actionsIndexBucket.ForEach(func(k, v []byte) error {
+			locator, err := deserializeActionLocator(
+				bytes.NewReader(v),
+			)
+			if err != nil {
+				return err
+			}
+
+			if sessionIDs != nil {
+				_, ok := sessionIDs[locator.sessionID]
+				if !ok {
+					return nil
+				}
+			}
+
+			action, err := getAction(actionsBucket, locator)
+			if err != nil {
+				return err
+			}
+
+			if !opts.matches(action) {
+				return nil
+			}
+
+			isAP, err := isAutopilot(locator.sessionID)
+			if err != nil {
+				return err
+			}
+
+			if isAP {
+				return nil
+			}
+
+			toDelete = append(toDelete, actionToDelete{
+				indexKey: bytes.Clone(k),
+				locator:  locator,
+			})
+
+			return nil
+		})
+		if err != nil {
+			return err
+		}
+
+		for _, a := range toDelete {
+			sessID := a.locator.sessionID
+			sessBucket := actionsBucket.Bucket(sessID[:])
+			if sessBucket == nil {
+				return fmt.Errorf("session bucket for session "+
+					"ID %x does not exist", sessID)
+			}
+
+			var id [8]byte
+			byteOrder.PutUint64(id[:], a.locator.actionID)
+
+			if err := sessBucket.Delete(id[:]); err != nil {
+				return err
+			}
+
+			err := actionsIndexBucket.Delete(a.indexKey)
+			if err != nil {
+				return err
+			}
+		}
+
+		numDeleted = uint64(len(toDelete))
+
+		return nil
+	})
+	if err != nil {
+		return 0, err
+	}
+
+	return numDeleted, nil
+}
