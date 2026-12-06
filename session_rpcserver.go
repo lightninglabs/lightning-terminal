@@ -844,6 +844,71 @@ func (s *sessionRpcServer) ListActions(ctx context.Context,
 	}, nil
 }
 
+// DeleteActions permanently deletes all the actions that match the given
+// filters and returns the number of deleted actions. Actions that were
+// performed under an Autopilot session are never deleted, since the rules of
+// an Autopilot session, such as the rate-limit rule, are enforced based on
+// them.
+func (s *sessionRpcServer) DeleteActions(ctx context.Context,
+	req *litrpc.DeleteActionsRequest) (*litrpc.DeleteActionsResponse,
+	error) {
+
+	state, err := unmarshalActionState(req.State)
+	if err != nil {
+		return nil, err
+	}
+
+	opts := []firewalldb.ListActionOption{
+		firewalldb.WithActionFeatureName(req.FeatureName),
+		firewalldb.WithActionActorName(req.ActorName),
+		firewalldb.WithActionMethodName(req.MethodName),
+		firewalldb.WithActionState(state),
+	}
+
+	if len(req.SessionId) != 0 {
+		sessionID, err := session.IDFromBytes(req.SessionId)
+		if err != nil {
+			return nil, err
+		}
+		opts = append(opts, firewalldb.WithActionSessionID(sessionID))
+	} else if len(req.GroupId) != 0 {
+		groupID, err := session.IDFromBytes(req.GroupId)
+		if err != nil {
+			return nil, err
+		}
+		opts = append(opts, firewalldb.WithActionGroupID(groupID))
+	}
+
+	if req.StartTimestamp != 0 && req.EndTimestamp != 0 &&
+		req.StartTimestamp > req.EndTimestamp {
+
+		return nil, fmt.Errorf("start_timestamp (%d) must not be "+
+			"after end_timestamp (%d)", req.StartTimestamp,
+			req.EndTimestamp)
+	}
+
+	if req.StartTimestamp != 0 {
+		startTime := time.Unix(int64(req.StartTimestamp), 0).UTC()
+		opts = append(opts, firewalldb.WithActionStartTime(startTime))
+	}
+
+	if req.EndTimestamp != 0 {
+		endTime := time.Unix(int64(req.EndTimestamp), 0).UTC()
+		opts = append(opts, firewalldb.WithActionEndTime(endTime))
+	}
+
+	numDeleted, err := s.cfg.actionsDB.DeleteActions(ctx, opts...)
+	if err != nil {
+		return nil, err
+	}
+
+	log.Infof("Deleted %d actions", numDeleted)
+
+	return &litrpc.DeleteActionsResponse{
+		NumDeleted: numDeleted,
+	}, nil
+}
+
 // ListAutopilotFeatures fetches all the features supported by the autopilot
 // server along with the rules that we need to support in order to subscribe
 // to those features.
