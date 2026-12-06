@@ -130,6 +130,14 @@ type ActionDB interface {
 	ListActions(ctx context.Context, query *ListActionsQuery,
 		options ...ListActionOption) ([]*Action, uint64, uint64, error)
 
+	// DeleteActions deletes all the Actions that match the given options
+	// and returns the number of deleted actions. Actions that were
+	// performed under an Autopilot session are never deleted, since the
+	// rules of an Autopilot session, such as the rate-limit rule, are
+	// enforced based on them.
+	DeleteActions(ctx context.Context, options ...ListActionOption) (
+		uint64, error)
+
 	// GetActionsReadDB produces an ActionReadDB using the given group ID
 	// and feature name.
 	GetActionsReadDB(groupID session.ID, featureName string) ActionsReadDB
