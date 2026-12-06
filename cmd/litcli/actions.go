@@ -13,6 +13,9 @@ var listActionsCommand = cli.Command{
 	Usage:    "List actions performed on the Litd server",
 	Category: "Firewall",
 	Action:   listActions,
+	Subcommands: []cli.Command{
+		deleteActionsCommand,
+	},
 	Flags: []cli.Flag{
 		cli.StringFlag{
 			Name: "feature",
@@ -167,4 +170,150 @@ func parseActionState(actionStr string) (litrpc.ActionState, error) {
 		return 0, fmt.Errorf("unknown action state %s. Valid options "+
 			"include 'pending', 'done' and 'error'", actionStr)
 	}
+}
+
+var deleteActionsCommand = cli.Command{
+	Name:      "delete",
+	ShortName: "d",
+	Usage:     "Permanently delete actions performed on the Litd server",
+	Description: "Permanently deletes all the actions that match the " +
+		"given filters. If no filters are set, then all actions " +
+		"are deleted. Actions that were performed under an " +
+		"Autopilot session are never deleted, since the rules of " +
+		"an Autopilot session, such as the rate-limit rule, are " +
+		"enforced based on them.",
+	Action: deleteActions,
+	Flags: []cli.Flag{
+		cli.StringFlag{
+			Name: "feature",
+			Usage: "Only delete the actions of the given " +
+				"feature.",
+		},
+		cli.StringFlag{
+			Name:  "actor",
+			Usage: "Only delete the actions of the given actor.",
+		},
+		cli.StringFlag{
+			Name: "method",
+			Usage: "Only delete the actions that called the " +
+				"given method.",
+		},
+		cli.StringFlag{
+			Name: "session_id",
+			Usage: "Only delete the actions of the session with " +
+				"the given hex encoded ID.",
+		},
+		cli.StringFlag{
+			Name: "group_id",
+			Usage: "Only delete the actions of the sessions in " +
+				"the group with the given hex encoded ID. " +
+				"This flag will be ignored if the " +
+				"session_id flag is set.",
+		},
+		cli.Uint64Flag{
+			Name: "start_timestamp",
+			Usage: "Only delete the actions created at or after " +
+				"this unix timestamp.",
+		},
+		cli.Uint64Flag{
+			Name: "end_timestamp",
+			Usage: "Only delete the actions created at or before " +
+				"this unix timestamp.",
+		},
+		cli.StringFlag{
+			Name: "state",
+			Usage: "Only delete the actions in the given state. " +
+				"Options include: 'pending', 'done' and " +
+				"'error'.",
+		},
+		cli.BoolFlag{
+			Name:  "force",
+			Usage: "Skip the confirmation prompt.",
+		},
+	},
+}
+
+func deleteActions(cli *cli.Context) error {
+	ctx := getContext()
+
+	req, err := parseDeleteActionsRequest(cli)
+	if err != nil {
+		return err
+	}
+
+	if !cli.Bool("force") {
+		fmt.Println(deleteActionsPrompt(cli.NumFlags() == 0))
+		if !promptForConfirmation("Confirm deletion (yes/no): ") {
+			return fmt.Errorf("deletion cancelled")
+		}
+	}
+
+	clientConn, cleanup, err := connectClient(cli, false)
+	if err != nil {
+		return err
+	}
+	defer cleanup()
+	client := litrpc.NewFirewallClient(clientConn)
+
+	resp, err := client.DeleteActions(ctx, req)
+	if err != nil {
+		return err
+	}
+
+	printRespJSON(resp)
+
+	return nil
+}
+
+// parseDeleteActionsRequest builds a DeleteActionsRequest from the flags of
+// the delete actions command.
+func parseDeleteActionsRequest(
+	cli *cli.Context) (*litrpc.DeleteActionsRequest, error) {
+
+	state, err := parseActionState(cli.String("state"))
+	if err != nil {
+		return nil, err
+	}
+
+	var sessionID []byte
+	if cli.String("session_id") != "" {
+		sessionID, err = hex.DecodeString(cli.String("session_id"))
+		if err != nil {
+			return nil, fmt.Errorf("invalid session_id: %w", err)
+		}
+	}
+
+	var groupID []byte
+	if cli.String("group_id") != "" {
+		groupID, err = hex.DecodeString(cli.String("group_id"))
+		if err != nil {
+			return nil, fmt.Errorf("invalid group_id: %w", err)
+		}
+	}
+
+	return &litrpc.DeleteActionsRequest{
+		FeatureName:    cli.String("feature"),
+		ActorName:      cli.String("actor"),
+		MethodName:     cli.String("method"),
+		State:          state,
+		SessionId:      sessionID,
+		GroupId:        groupID,
+		StartTimestamp: cli.Uint64("start_timestamp"),
+		EndTimestamp:   cli.Uint64("end_timestamp"),
+	}, nil
+}
+
+// deleteActionsPrompt returns the warning that is shown before actions are
+// deleted. A stronger warning is returned if no filters are set, since all
+// non-Autopilot actions will then be deleted.
+func deleteActionsPrompt(noFilters bool) string {
+	if noFilters {
+		return "No filters were set, so this will permanently " +
+			"delete all actions, except for the actions " +
+			"performed under an Autopilot session."
+	}
+
+	return "This will permanently delete all the actions matching " +
+		"the given filters, except for the actions performed " +
+		"under an Autopilot session."
 }
