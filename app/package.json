@@ -14,7 +14,7 @@
     "lint": "eslint .",
     "tsc": "tsc --noEmit",
     "protos": "node ./scripts/build-protos.js",
-    "storybook": "storybook dev -p 9009",
+    "storybook": "storybook dev -p 9009 --open",
     "build-storybook": "storybook build"
   },
   "dependencies": {
@@ -57,9 +57,9 @@
   },
   "devDependencies": {
     "@eslint/compat": "2.1.1",
-    "@storybook/addon-docs": "10.6.10",
-    "@storybook/addon-links": "10.6.10",
-    "@storybook/react-vite": "10.6.10",
+    "@storybook/addon-docs": "11.0.3",
+    "@storybook/addon-links": "11.0.3",
+    "@storybook/react-vite": "11.0.3",
     "@testing-library/dom": "10.4.2",
     "@testing-library/jest-dom": "6.6.3",
     "@testing-library/react": "16.3.3",
@@ -88,7 +88,7 @@
     "prettier": "2.1.2",
     "protoc-gen-js": "3.21.4",
     "sass": "1.108.2",
-    "storybook": "10.6.10",
+    "storybook": "11.0.3",
     "ts-protoc-gen": "0.15.0",
     "typescript": "5.9.3",
     "typescript-eslint": "8.75.0",
@@ -98,7 +98,6 @@
     "vitest-canvas-mock": "1.2.0"
   },
   "resolutions": {
-    "@joshwooding/vite-plugin-react-docgen-typescript": "0.9.1",
     "adm-zip": "0.6.1",
     "esbuild": "0.25.12"
   }
