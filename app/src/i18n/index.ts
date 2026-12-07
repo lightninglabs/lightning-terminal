@@ -24,7 +24,7 @@ const resources = Object.keys(languages).reduce((acc: { [key: string]: any }, la
 /**
  * create an array of allowed languages
  */
-const whitelist = Object.keys(languages).reduce((acc: string[], lang) => {
+const supportedLngs = Object.keys(languages).reduce((acc: string[], lang) => {
   acc.push(lang);
 
   if (lang.includes('-')) {
@@ -37,7 +37,7 @@ const whitelist = Object.keys(languages).reduce((acc: string[], lang) => {
 const config: InitOptions = {
   lng: defaultLanguage,
   resources,
-  whitelist,
+  supportedLngs,
   fallbackLng: defaultLanguage,
   keySeparator: false,
   interpolation: {
