@@ -167,10 +167,10 @@ proto.litrpc.PrivacyMapConversionRequest.prototype.toObject = function(opt_inclu
  */
 proto.litrpc.PrivacyMapConversionRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    realToPseudo: jspb.Message.getBooleanFieldWithDefault(msg, 1, false),
-    sessionId: msg.getSessionId_asB64(),
-    input: jspb.Message.getFieldWithDefault(msg, 3, ""),
-    groupId: msg.getGroupId_asB64()
+realToPseudo: jspb.Message.getBooleanFieldWithDefault(msg, 1, false),
+sessionId: msg.getSessionId_asB64(),
+input: jspb.Message.getFieldWithDefault(msg, 3, ""),
+groupId: msg.getGroupId_asB64()
   };
 
   if (includeInstance) {
@@ -435,7 +435,7 @@ proto.litrpc.PrivacyMapConversionResponse.prototype.toObject = function(opt_incl
  */
 proto.litrpc.PrivacyMapConversionResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    output: jspb.Message.getFieldWithDefault(msg, 1, "")
+output: jspb.Message.getFieldWithDefault(msg, 1, "")
   };
 
   if (includeInstance) {
@@ -565,18 +565,18 @@ proto.litrpc.ListActionsRequest.prototype.toObject = function(opt_includeInstanc
  */
 proto.litrpc.ListActionsRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    featureName: jspb.Message.getFieldWithDefault(msg, 1, ""),
-    actorName: jspb.Message.getFieldWithDefault(msg, 2, ""),
-    methodName: jspb.Message.getFieldWithDefault(msg, 3, ""),
-    state: jspb.Message.getFieldWithDefault(msg, 4, 0),
-    indexOffset: jspb.Message.getFieldWithDefault(msg, 5, "0"),
-    maxNumActions: jspb.Message.getFieldWithDefault(msg, 6, "0"),
-    reversed: jspb.Message.getBooleanFieldWithDefault(msg, 7, false),
-    countTotal: jspb.Message.getBooleanFieldWithDefault(msg, 8, false),
-    sessionId: msg.getSessionId_asB64(),
-    startTimestamp: jspb.Message.getFieldWithDefault(msg, 10, "0"),
-    endTimestamp: jspb.Message.getFieldWithDefault(msg, 11, "0"),
-    groupId: msg.getGroupId_asB64()
+featureName: jspb.Message.getFieldWithDefault(msg, 1, ""),
+actorName: jspb.Message.getFieldWithDefault(msg, 2, ""),
+methodName: jspb.Message.getFieldWithDefault(msg, 3, ""),
+state: jspb.Message.getFieldWithDefault(msg, 4, 0),
+indexOffset: jspb.Message.getFieldWithDefault(msg, 5, "0"),
+maxNumActions: jspb.Message.getFieldWithDefault(msg, 6, "0"),
+reversed: jspb.Message.getBooleanFieldWithDefault(msg, 7, false),
+countTotal: jspb.Message.getBooleanFieldWithDefault(msg, 8, false),
+sessionId: msg.getSessionId_asB64(),
+startTimestamp: jspb.Message.getFieldWithDefault(msg, 10, "0"),
+endTimestamp: jspb.Message.getFieldWithDefault(msg, 11, "0"),
+groupId: msg.getGroupId_asB64()
   };
 
   if (includeInstance) {
@@ -1080,10 +1080,10 @@ proto.litrpc.ListActionsResponse.prototype.toObject = function(opt_includeInstan
  */
 proto.litrpc.ListActionsResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    actionsList: jspb.Message.toObjectList(msg.getActionsList(),
+actionsList: jspb.Message.toObjectList(msg.getActionsList(),
     proto.litrpc.Action.toObject, includeInstance),
-    lastIndexOffset: jspb.Message.getFieldWithDefault(msg, 2, "0"),
-    totalCount: jspb.Message.getFieldWithDefault(msg, 3, "0")
+lastIndexOffset: jspb.Message.getFieldWithDefault(msg, 2, "0"),
+totalCount: jspb.Message.getFieldWithDefault(msg, 3, "0")
   };
 
   if (includeInstance) {
@@ -1293,18 +1293,18 @@ proto.litrpc.Action.prototype.toObject = function(opt_includeInstance) {
  */
 proto.litrpc.Action.toObject = function(includeInstance, msg) {
   var f, obj = {
-    actorName: jspb.Message.getFieldWithDefault(msg, 1, ""),
-    featureName: jspb.Message.getFieldWithDefault(msg, 2, ""),
-    trigger: jspb.Message.getFieldWithDefault(msg, 3, ""),
-    intent: jspb.Message.getFieldWithDefault(msg, 4, ""),
-    structuredJsonData: jspb.Message.getFieldWithDefault(msg, 5, ""),
-    rpcMethod: jspb.Message.getFieldWithDefault(msg, 6, ""),
-    rpcParamsJson: jspb.Message.getFieldWithDefault(msg, 7, ""),
-    timestamp: jspb.Message.getFieldWithDefault(msg, 8, "0"),
-    state: jspb.Message.getFieldWithDefault(msg, 9, 0),
-    errorReason: jspb.Message.getFieldWithDefault(msg, 10, ""),
-    sessionId: msg.getSessionId_asB64(),
-    macaroonIdentifier: msg.getMacaroonIdentifier_asB64()
+actorName: jspb.Message.getFieldWithDefault(msg, 1, ""),
+featureName: jspb.Message.getFieldWithDefault(msg, 2, ""),
+trigger: jspb.Message.getFieldWithDefault(msg, 3, ""),
+intent: jspb.Message.getFieldWithDefault(msg, 4, ""),
+structuredJsonData: jspb.Message.getFieldWithDefault(msg, 5, ""),
+rpcMethod: jspb.Message.getFieldWithDefault(msg, 6, ""),
+rpcParamsJson: jspb.Message.getFieldWithDefault(msg, 7, ""),
+timestamp: jspb.Message.getFieldWithDefault(msg, 8, "0"),
+state: jspb.Message.getFieldWithDefault(msg, 9, 0),
+errorReason: jspb.Message.getFieldWithDefault(msg, 10, ""),
+sessionId: msg.getSessionId_asB64(),
+macaroonIdentifier: msg.getMacaroonIdentifier_asB64()
   };
 
   if (includeInstance) {

@@ -455,9 +455,9 @@ proto.litrpc.CreateAccountRequest.prototype.toObject = function(opt_includeInsta
  */
 proto.litrpc.CreateAccountRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    accountBalance: jspb.Message.getFieldWithDefault(msg, 1, "0"),
-    expirationDate: jspb.Message.getFieldWithDefault(msg, 2, "0"),
-    label: jspb.Message.getFieldWithDefault(msg, 3, "")
+accountBalance: jspb.Message.getFieldWithDefault(msg, 1, "0"),
+expirationDate: jspb.Message.getFieldWithDefault(msg, 2, "0"),
+label: jspb.Message.getFieldWithDefault(msg, 3, "")
   };
 
   if (includeInstance) {
@@ -645,8 +645,8 @@ proto.litrpc.CreateAccountResponse.prototype.toObject = function(opt_includeInst
  */
 proto.litrpc.CreateAccountResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    account: (f = msg.getAccount()) && proto.litrpc.Account.toObject(includeInstance, f),
-    macaroon: msg.getMacaroon_asB64()
+account: (f = msg.getAccount()) && proto.litrpc.Account.toObject(includeInstance, f),
+macaroon: msg.getMacaroon_asB64()
   };
 
   if (includeInstance) {
@@ -857,16 +857,16 @@ proto.litrpc.Account.prototype.toObject = function(opt_includeInstance) {
  */
 proto.litrpc.Account.toObject = function(includeInstance, msg) {
   var f, obj = {
-    id: jspb.Message.getFieldWithDefault(msg, 1, ""),
-    initialBalance: jspb.Message.getFieldWithDefault(msg, 2, "0"),
-    currentBalance: jspb.Message.getFieldWithDefault(msg, 3, "0"),
-    lastUpdate: jspb.Message.getFieldWithDefault(msg, 4, "0"),
-    expirationDate: jspb.Message.getFieldWithDefault(msg, 5, "0"),
-    invoicesList: jspb.Message.toObjectList(msg.getInvoicesList(),
+id: jspb.Message.getFieldWithDefault(msg, 1, ""),
+initialBalance: jspb.Message.getFieldWithDefault(msg, 2, "0"),
+currentBalance: jspb.Message.getFieldWithDefault(msg, 3, "0"),
+lastUpdate: jspb.Message.getFieldWithDefault(msg, 4, "0"),
+expirationDate: jspb.Message.getFieldWithDefault(msg, 5, "0"),
+invoicesList: jspb.Message.toObjectList(msg.getInvoicesList(),
     proto.litrpc.AccountInvoice.toObject, includeInstance),
-    paymentsList: jspb.Message.toObjectList(msg.getPaymentsList(),
+paymentsList: jspb.Message.toObjectList(msg.getPaymentsList(),
     proto.litrpc.AccountPayment.toObject, includeInstance),
-    label: jspb.Message.getFieldWithDefault(msg, 8, "")
+label: jspb.Message.getFieldWithDefault(msg, 8, "")
   };
 
   if (includeInstance) {
@@ -1243,7 +1243,7 @@ proto.litrpc.AccountInvoice.prototype.toObject = function(opt_includeInstance) {
  */
 proto.litrpc.AccountInvoice.toObject = function(includeInstance, msg) {
   var f, obj = {
-    hash: msg.getHash_asB64()
+hash: msg.getHash_asB64()
   };
 
   if (includeInstance) {
@@ -1397,9 +1397,9 @@ proto.litrpc.AccountPayment.prototype.toObject = function(opt_includeInstance) {
  */
 proto.litrpc.AccountPayment.toObject = function(includeInstance, msg) {
   var f, obj = {
-    hash: msg.getHash_asB64(),
-    state: jspb.Message.getFieldWithDefault(msg, 2, ""),
-    fullAmount: jspb.Message.getFieldWithDefault(msg, 3, "0")
+hash: msg.getHash_asB64(),
+state: jspb.Message.getFieldWithDefault(msg, 2, ""),
+fullAmount: jspb.Message.getFieldWithDefault(msg, 3, "0")
   };
 
   if (includeInstance) {
@@ -1611,11 +1611,11 @@ proto.litrpc.UpdateAccountRequest.prototype.toObject = function(opt_includeInsta
  */
 proto.litrpc.UpdateAccountRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    id: jspb.Message.getFieldWithDefault(msg, 1, ""),
-    accountBalance: jspb.Message.getFieldWithDefault(msg, 2, "0"),
-    expirationDate: jspb.Message.getFieldWithDefault(msg, 3, "0"),
-    label: jspb.Message.getFieldWithDefault(msg, 4, ""),
-    newLabel: jspb.Message.getFieldWithDefault(msg, 5, "")
+id: jspb.Message.getFieldWithDefault(msg, 1, ""),
+accountBalance: jspb.Message.getFieldWithDefault(msg, 2, "0"),
+expirationDate: jspb.Message.getFieldWithDefault(msg, 3, "0"),
+label: jspb.Message.getFieldWithDefault(msg, 4, ""),
+newLabel: jspb.Message.getFieldWithDefault(msg, 5, "")
   };
 
   if (includeInstance) {
@@ -1861,8 +1861,8 @@ proto.litrpc.CreditAccountRequest.prototype.toObject = function(opt_includeInsta
  */
 proto.litrpc.CreditAccountRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    account: (f = msg.getAccount()) && proto.litrpc.AccountIdentifier.toObject(includeInstance, f),
-    amount: jspb.Message.getFieldWithDefault(msg, 2, "0")
+account: (f = msg.getAccount()) && proto.litrpc.AccountIdentifier.toObject(includeInstance, f),
+amount: jspb.Message.getFieldWithDefault(msg, 2, "0")
   };
 
   if (includeInstance) {
@@ -2042,7 +2042,7 @@ proto.litrpc.CreditAccountResponse.prototype.toObject = function(opt_includeInst
  */
 proto.litrpc.CreditAccountResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    account: (f = msg.getAccount()) && proto.litrpc.Account.toObject(includeInstance, f)
+account: (f = msg.getAccount()) && proto.litrpc.Account.toObject(includeInstance, f)
   };
 
   if (includeInstance) {
@@ -2193,8 +2193,8 @@ proto.litrpc.DebitAccountRequest.prototype.toObject = function(opt_includeInstan
  */
 proto.litrpc.DebitAccountRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    account: (f = msg.getAccount()) && proto.litrpc.AccountIdentifier.toObject(includeInstance, f),
-    amount: jspb.Message.getFieldWithDefault(msg, 3, "0")
+account: (f = msg.getAccount()) && proto.litrpc.AccountIdentifier.toObject(includeInstance, f),
+amount: jspb.Message.getFieldWithDefault(msg, 3, "0")
   };
 
   if (includeInstance) {
@@ -2374,7 +2374,7 @@ proto.litrpc.DebitAccountResponse.prototype.toObject = function(opt_includeInsta
  */
 proto.litrpc.DebitAccountResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    account: (f = msg.getAccount()) && proto.litrpc.Account.toObject(includeInstance, f)
+account: (f = msg.getAccount()) && proto.litrpc.Account.toObject(includeInstance, f)
   };
 
   if (includeInstance) {
@@ -2633,7 +2633,7 @@ proto.litrpc.ListAccountsResponse.prototype.toObject = function(opt_includeInsta
  */
 proto.litrpc.ListAccountsResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    accountsList: jspb.Message.toObjectList(msg.getAccountsList(),
+accountsList: jspb.Message.toObjectList(msg.getAccountsList(),
     proto.litrpc.Account.toObject, includeInstance)
   };
 
@@ -2786,8 +2786,8 @@ proto.litrpc.AccountInfoRequest.prototype.toObject = function(opt_includeInstanc
  */
 proto.litrpc.AccountInfoRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    id: jspb.Message.getFieldWithDefault(msg, 1, ""),
-    label: jspb.Message.getFieldWithDefault(msg, 2, "")
+id: jspb.Message.getFieldWithDefault(msg, 1, ""),
+label: jspb.Message.getFieldWithDefault(msg, 2, "")
   };
 
   if (includeInstance) {
@@ -2946,8 +2946,8 @@ proto.litrpc.RemoveAccountRequest.prototype.toObject = function(opt_includeInsta
  */
 proto.litrpc.RemoveAccountRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    id: jspb.Message.getFieldWithDefault(msg, 1, ""),
-    label: jspb.Message.getFieldWithDefault(msg, 2, "")
+id: jspb.Message.getFieldWithDefault(msg, 1, ""),
+label: jspb.Message.getFieldWithDefault(msg, 2, "")
   };
 
   if (includeInstance) {
@@ -3233,8 +3233,8 @@ proto.litrpc.AccountIdentifier.prototype.toObject = function(opt_includeInstance
  */
 proto.litrpc.AccountIdentifier.toObject = function(includeInstance, msg) {
   var f, obj = {
-    id: jspb.Message.getFieldWithDefault(msg, 1, ""),
-    label: jspb.Message.getFieldWithDefault(msg, 2, "")
+id: (f = jspb.Message.getField(msg, 1)) == null ? undefined : f,
+label: (f = jspb.Message.getField(msg, 2)) == null ? undefined : f
   };
 
   if (includeInstance) {
@@ -3429,10 +3429,10 @@ proto.litrpc.AccountPaymentsRequest.prototype.toObject = function(opt_includeIns
  */
 proto.litrpc.AccountPaymentsRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    account: (f = msg.getAccount()) && proto.litrpc.AccountIdentifier.toObject(includeInstance, f),
-    maxPayments: jspb.Message.getFieldWithDefault(msg, 2, "0"),
-    indexOffset: jspb.Message.getFieldWithDefault(msg, 3, "0"),
-    countTotalPayments: jspb.Message.getBooleanFieldWithDefault(msg, 4, false)
+account: (f = msg.getAccount()) && proto.litrpc.AccountIdentifier.toObject(includeInstance, f),
+maxPayments: jspb.Message.getFieldWithDefault(msg, 2, "0"),
+indexOffset: jspb.Message.getFieldWithDefault(msg, 3, "0"),
+countTotalPayments: jspb.Message.getBooleanFieldWithDefault(msg, 4, false)
   };
 
   if (includeInstance) {
@@ -3677,11 +3677,11 @@ proto.litrpc.AccountPaymentsResponse.prototype.toObject = function(opt_includeIn
  */
 proto.litrpc.AccountPaymentsResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    paymentsList: jspb.Message.toObjectList(msg.getPaymentsList(),
+paymentsList: jspb.Message.toObjectList(msg.getPaymentsList(),
     lnd_pb.Payment.toObject, includeInstance),
-    firstIndexOffset: jspb.Message.getFieldWithDefault(msg, 2, "0"),
-    lastIndexOffset: jspb.Message.getFieldWithDefault(msg, 3, "0"),
-    totalNumPayments: jspb.Message.getFieldWithDefault(msg, 4, "0")
+firstIndexOffset: jspb.Message.getFieldWithDefault(msg, 2, "0"),
+lastIndexOffset: jspb.Message.getFieldWithDefault(msg, 3, "0"),
+totalNumPayments: jspb.Message.getFieldWithDefault(msg, 4, "0")
   };
 
   if (includeInstance) {

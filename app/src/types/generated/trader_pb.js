@@ -1590,13 +1590,13 @@ proto.poolrpc.InitAccountRequest.prototype.toObject = function(opt_includeInstan
  */
 proto.poolrpc.InitAccountRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    accountValue: jspb.Message.getFieldWithDefault(msg, 1, "0"),
-    absoluteHeight: jspb.Message.getFieldWithDefault(msg, 2, 0),
-    relativeHeight: jspb.Message.getFieldWithDefault(msg, 3, 0),
-    confTarget: jspb.Message.getFieldWithDefault(msg, 4, 0),
-    feeRateSatPerKw: jspb.Message.getFieldWithDefault(msg, 6, "0"),
-    initiator: jspb.Message.getFieldWithDefault(msg, 5, ""),
-    version: jspb.Message.getFieldWithDefault(msg, 7, 0)
+accountValue: jspb.Message.getFieldWithDefault(msg, 1, "0"),
+absoluteHeight: (f = jspb.Message.getField(msg, 2)) == null ? undefined : f,
+relativeHeight: (f = jspb.Message.getField(msg, 3)) == null ? undefined : f,
+confTarget: (f = jspb.Message.getField(msg, 4)) == null ? undefined : f,
+feeRateSatPerKw: (f = jspb.Message.getField(msg, 6)) == null ? undefined : f,
+initiator: jspb.Message.getFieldWithDefault(msg, 5, ""),
+version: jspb.Message.getFieldWithDefault(msg, 7, 0)
   };
 
   if (includeInstance) {
@@ -1997,8 +1997,8 @@ proto.poolrpc.QuoteAccountRequest.prototype.toObject = function(opt_includeInsta
  */
 proto.poolrpc.QuoteAccountRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    accountValue: jspb.Message.getFieldWithDefault(msg, 1, "0"),
-    confTarget: jspb.Message.getFieldWithDefault(msg, 2, 0)
+accountValue: jspb.Message.getFieldWithDefault(msg, 1, "0"),
+confTarget: (f = jspb.Message.getField(msg, 2)) == null ? undefined : f
   };
 
   if (includeInstance) {
@@ -2175,8 +2175,8 @@ proto.poolrpc.QuoteAccountResponse.prototype.toObject = function(opt_includeInst
  */
 proto.poolrpc.QuoteAccountResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    minerFeeRateSatPerKw: jspb.Message.getFieldWithDefault(msg, 1, "0"),
-    minerFeeTotal: jspb.Message.getFieldWithDefault(msg, 2, "0")
+minerFeeRateSatPerKw: jspb.Message.getFieldWithDefault(msg, 1, "0"),
+minerFeeTotal: jspb.Message.getFieldWithDefault(msg, 2, "0")
   };
 
   if (includeInstance) {
@@ -2335,7 +2335,7 @@ proto.poolrpc.ListAccountsRequest.prototype.toObject = function(opt_includeInsta
  */
 proto.poolrpc.ListAccountsRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    activeOnly: jspb.Message.getBooleanFieldWithDefault(msg, 1, false)
+activeOnly: jspb.Message.getBooleanFieldWithDefault(msg, 1, false)
   };
 
   if (includeInstance) {
@@ -2472,7 +2472,7 @@ proto.poolrpc.ListAccountsResponse.prototype.toObject = function(opt_includeInst
  */
 proto.poolrpc.ListAccountsResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    accountsList: jspb.Message.toObjectList(msg.getAccountsList(),
+accountsList: jspb.Message.toObjectList(msg.getAccountsList(),
     proto.poolrpc.Account.toObject, includeInstance)
   };
 
@@ -2625,8 +2625,8 @@ proto.poolrpc.Output.prototype.toObject = function(opt_includeInstance) {
  */
 proto.poolrpc.Output.toObject = function(includeInstance, msg) {
   var f, obj = {
-    valueSat: jspb.Message.getFieldWithDefault(msg, 1, "0"),
-    address: jspb.Message.getFieldWithDefault(msg, 2, "")
+valueSat: jspb.Message.getFieldWithDefault(msg, 1, "0"),
+address: jspb.Message.getFieldWithDefault(msg, 2, "")
   };
 
   if (includeInstance) {
@@ -2811,9 +2811,9 @@ proto.poolrpc.OutputWithFee.prototype.toObject = function(opt_includeInstance) {
  */
 proto.poolrpc.OutputWithFee.toObject = function(includeInstance, msg) {
   var f, obj = {
-    address: jspb.Message.getFieldWithDefault(msg, 1, ""),
-    confTarget: jspb.Message.getFieldWithDefault(msg, 2, 0),
-    feeRateSatPerKw: jspb.Message.getFieldWithDefault(msg, 3, "0")
+address: jspb.Message.getFieldWithDefault(msg, 1, ""),
+confTarget: (f = jspb.Message.getField(msg, 2)) == null ? undefined : f,
+feeRateSatPerKw: (f = jspb.Message.getField(msg, 3)) == null ? undefined : f
   };
 
   if (includeInstance) {
@@ -3044,7 +3044,7 @@ proto.poolrpc.OutputsWithImplicitFee.prototype.toObject = function(opt_includeIn
  */
 proto.poolrpc.OutputsWithImplicitFee.toObject = function(includeInstance, msg) {
   var f, obj = {
-    outputsList: jspb.Message.toObjectList(msg.getOutputsList(),
+outputsList: jspb.Message.toObjectList(msg.getOutputsList(),
     proto.poolrpc.Output.toObject, includeInstance)
   };
 
@@ -3223,9 +3223,9 @@ proto.poolrpc.CloseAccountRequest.prototype.toObject = function(opt_includeInsta
  */
 proto.poolrpc.CloseAccountRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    traderKey: msg.getTraderKey_asB64(),
-    outputWithFee: (f = msg.getOutputWithFee()) && proto.poolrpc.OutputWithFee.toObject(includeInstance, f),
-    outputs: (f = msg.getOutputs()) && proto.poolrpc.OutputsWithImplicitFee.toObject(includeInstance, f)
+traderKey: msg.getTraderKey_asB64(),
+outputWithFee: (f = msg.getOutputWithFee()) && proto.poolrpc.OutputWithFee.toObject(includeInstance, f),
+outputs: (f = msg.getOutputs()) && proto.poolrpc.OutputsWithImplicitFee.toObject(includeInstance, f)
   };
 
   if (includeInstance) {
@@ -3479,7 +3479,7 @@ proto.poolrpc.CloseAccountResponse.prototype.toObject = function(opt_includeInst
  */
 proto.poolrpc.CloseAccountResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    closeTxid: msg.getCloseTxid_asB64()
+closeTxid: msg.getCloseTxid_asB64()
   };
 
   if (includeInstance) {
@@ -3666,13 +3666,13 @@ proto.poolrpc.WithdrawAccountRequest.prototype.toObject = function(opt_includeIn
  */
 proto.poolrpc.WithdrawAccountRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    traderKey: msg.getTraderKey_asB64(),
-    outputsList: jspb.Message.toObjectList(msg.getOutputsList(),
+traderKey: msg.getTraderKey_asB64(),
+outputsList: jspb.Message.toObjectList(msg.getOutputsList(),
     proto.poolrpc.Output.toObject, includeInstance),
-    feeRateSatPerKw: jspb.Message.getFieldWithDefault(msg, 3, "0"),
-    absoluteExpiry: jspb.Message.getFieldWithDefault(msg, 4, 0),
-    relativeExpiry: jspb.Message.getFieldWithDefault(msg, 5, 0),
-    newVersion: jspb.Message.getFieldWithDefault(msg, 6, 0)
+feeRateSatPerKw: jspb.Message.getFieldWithDefault(msg, 3, "0"),
+absoluteExpiry: (f = jspb.Message.getField(msg, 4)) == null ? undefined : f,
+relativeExpiry: (f = jspb.Message.getField(msg, 5)) == null ? undefined : f,
+newVersion: jspb.Message.getFieldWithDefault(msg, 6, 0)
   };
 
   if (includeInstance) {
@@ -4029,8 +4029,8 @@ proto.poolrpc.WithdrawAccountResponse.prototype.toObject = function(opt_includeI
  */
 proto.poolrpc.WithdrawAccountResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    account: (f = msg.getAccount()) && proto.poolrpc.Account.toObject(includeInstance, f),
-    withdrawTxid: msg.getWithdrawTxid_asB64()
+account: (f = msg.getAccount()) && proto.poolrpc.Account.toObject(includeInstance, f),
+withdrawTxid: msg.getWithdrawTxid_asB64()
   };
 
   if (includeInstance) {
@@ -4260,12 +4260,12 @@ proto.poolrpc.DepositAccountRequest.prototype.toObject = function(opt_includeIns
  */
 proto.poolrpc.DepositAccountRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    traderKey: msg.getTraderKey_asB64(),
-    amountSat: jspb.Message.getFieldWithDefault(msg, 2, "0"),
-    feeRateSatPerKw: jspb.Message.getFieldWithDefault(msg, 3, "0"),
-    absoluteExpiry: jspb.Message.getFieldWithDefault(msg, 4, 0),
-    relativeExpiry: jspb.Message.getFieldWithDefault(msg, 5, 0),
-    newVersion: jspb.Message.getFieldWithDefault(msg, 6, 0)
+traderKey: msg.getTraderKey_asB64(),
+amountSat: jspb.Message.getFieldWithDefault(msg, 2, "0"),
+feeRateSatPerKw: jspb.Message.getFieldWithDefault(msg, 3, "0"),
+absoluteExpiry: (f = jspb.Message.getField(msg, 4)) == null ? undefined : f,
+relativeExpiry: (f = jspb.Message.getField(msg, 5)) == null ? undefined : f,
+newVersion: jspb.Message.getFieldWithDefault(msg, 6, 0)
   };
 
   if (includeInstance) {
@@ -4600,8 +4600,8 @@ proto.poolrpc.DepositAccountResponse.prototype.toObject = function(opt_includeIn
  */
 proto.poolrpc.DepositAccountResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    account: (f = msg.getAccount()) && proto.poolrpc.Account.toObject(includeInstance, f),
-    depositTxid: msg.getDepositTxid_asB64()
+account: (f = msg.getAccount()) && proto.poolrpc.Account.toObject(includeInstance, f),
+depositTxid: msg.getDepositTxid_asB64()
   };
 
   if (includeInstance) {
@@ -4831,11 +4831,11 @@ proto.poolrpc.RenewAccountRequest.prototype.toObject = function(opt_includeInsta
  */
 proto.poolrpc.RenewAccountRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    accountKey: msg.getAccountKey_asB64(),
-    absoluteExpiry: jspb.Message.getFieldWithDefault(msg, 2, 0),
-    relativeExpiry: jspb.Message.getFieldWithDefault(msg, 3, 0),
-    feeRateSatPerKw: jspb.Message.getFieldWithDefault(msg, 4, "0"),
-    newVersion: jspb.Message.getFieldWithDefault(msg, 5, 0)
+accountKey: msg.getAccountKey_asB64(),
+absoluteExpiry: (f = jspb.Message.getField(msg, 2)) == null ? undefined : f,
+relativeExpiry: (f = jspb.Message.getField(msg, 3)) == null ? undefined : f,
+feeRateSatPerKw: jspb.Message.getFieldWithDefault(msg, 4, "0"),
+newVersion: jspb.Message.getFieldWithDefault(msg, 5, 0)
   };
 
   if (includeInstance) {
@@ -5141,8 +5141,8 @@ proto.poolrpc.RenewAccountResponse.prototype.toObject = function(opt_includeInst
  */
 proto.poolrpc.RenewAccountResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    account: (f = msg.getAccount()) && proto.poolrpc.Account.toObject(includeInstance, f),
-    renewalTxid: msg.getRenewalTxid_asB64()
+account: (f = msg.getAccount()) && proto.poolrpc.Account.toObject(includeInstance, f),
+renewalTxid: msg.getRenewalTxid_asB64()
   };
 
   if (includeInstance) {
@@ -5346,8 +5346,8 @@ proto.poolrpc.BumpAccountFeeRequest.prototype.toObject = function(opt_includeIns
  */
 proto.poolrpc.BumpAccountFeeRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    traderKey: msg.getTraderKey_asB64(),
-    feeRateSatPerKw: jspb.Message.getFieldWithDefault(msg, 2, "0")
+traderKey: msg.getTraderKey_asB64(),
+feeRateSatPerKw: jspb.Message.getFieldWithDefault(msg, 2, "0")
   };
 
   if (includeInstance) {
@@ -5631,14 +5631,14 @@ proto.poolrpc.Account.prototype.toObject = function(opt_includeInstance) {
  */
 proto.poolrpc.Account.toObject = function(includeInstance, msg) {
   var f, obj = {
-    traderKey: msg.getTraderKey_asB64(),
-    outpoint: (f = msg.getOutpoint()) && auctioneerrpc_auctioneer_pb.OutPoint.toObject(includeInstance, f),
-    value: jspb.Message.getFieldWithDefault(msg, 3, "0"),
-    availableBalance: jspb.Message.getFieldWithDefault(msg, 4, "0"),
-    expirationHeight: jspb.Message.getFieldWithDefault(msg, 5, 0),
-    state: jspb.Message.getFieldWithDefault(msg, 6, 0),
-    latestTxid: msg.getLatestTxid_asB64(),
-    version: jspb.Message.getFieldWithDefault(msg, 8, 0)
+traderKey: msg.getTraderKey_asB64(),
+outpoint: (f = msg.getOutpoint()) && auctioneerrpc_auctioneer_pb.OutPoint.toObject(includeInstance, f),
+value: jspb.Message.getFieldWithDefault(msg, 3, "0"),
+availableBalance: jspb.Message.getFieldWithDefault(msg, 4, "0"),
+expirationHeight: jspb.Message.getFieldWithDefault(msg, 5, 0),
+state: jspb.Message.getFieldWithDefault(msg, 6, 0),
+latestTxid: msg.getLatestTxid_asB64(),
+version: jspb.Message.getFieldWithDefault(msg, 8, 0)
   };
 
   if (includeInstance) {
@@ -6066,9 +6066,9 @@ proto.poolrpc.SubmitOrderRequest.prototype.toObject = function(opt_includeInstan
  */
 proto.poolrpc.SubmitOrderRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    ask: (f = msg.getAsk()) && proto.poolrpc.Ask.toObject(includeInstance, f),
-    bid: (f = msg.getBid()) && proto.poolrpc.Bid.toObject(includeInstance, f),
-    initiator: jspb.Message.getFieldWithDefault(msg, 3, "")
+ask: (f = msg.getAsk()) && proto.poolrpc.Ask.toObject(includeInstance, f),
+bid: (f = msg.getBid()) && proto.poolrpc.Bid.toObject(includeInstance, f),
+initiator: jspb.Message.getFieldWithDefault(msg, 3, "")
   };
 
   if (includeInstance) {
@@ -6324,9 +6324,9 @@ proto.poolrpc.SubmitOrderResponse.prototype.toObject = function(opt_includeInsta
  */
 proto.poolrpc.SubmitOrderResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    invalidOrder: (f = msg.getInvalidOrder()) && auctioneerrpc_auctioneer_pb.InvalidOrder.toObject(includeInstance, f),
-    acceptedOrderNonce: msg.getAcceptedOrderNonce_asB64(),
-    updatedSidecarTicket: jspb.Message.getFieldWithDefault(msg, 3, "")
+invalidOrder: (f = msg.getInvalidOrder()) && auctioneerrpc_auctioneer_pb.InvalidOrder.toObject(includeInstance, f),
+acceptedOrderNonce: msg.getAcceptedOrderNonce_asB64(),
+updatedSidecarTicket: jspb.Message.getFieldWithDefault(msg, 3, "")
   };
 
   if (includeInstance) {
@@ -6577,8 +6577,8 @@ proto.poolrpc.ListOrdersRequest.prototype.toObject = function(opt_includeInstanc
  */
 proto.poolrpc.ListOrdersRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    verbose: jspb.Message.getBooleanFieldWithDefault(msg, 1, false),
-    activeOnly: jspb.Message.getBooleanFieldWithDefault(msg, 2, false)
+verbose: jspb.Message.getBooleanFieldWithDefault(msg, 1, false),
+activeOnly: jspb.Message.getBooleanFieldWithDefault(msg, 2, false)
   };
 
   if (includeInstance) {
@@ -6744,9 +6744,9 @@ proto.poolrpc.ListOrdersResponse.prototype.toObject = function(opt_includeInstan
  */
 proto.poolrpc.ListOrdersResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    asksList: jspb.Message.toObjectList(msg.getAsksList(),
+asksList: jspb.Message.toObjectList(msg.getAsksList(),
     proto.poolrpc.Ask.toObject, includeInstance),
-    bidsList: jspb.Message.toObjectList(msg.getBidsList(),
+bidsList: jspb.Message.toObjectList(msg.getBidsList(),
     proto.poolrpc.Bid.toObject, includeInstance)
   };
 
@@ -6950,7 +6950,7 @@ proto.poolrpc.CancelOrderRequest.prototype.toObject = function(opt_includeInstan
  */
 proto.poolrpc.CancelOrderRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    orderNonce: msg.getOrderNonce_asB64()
+orderNonce: msg.getOrderNonce_asB64()
   };
 
   if (includeInstance) {
@@ -7212,24 +7212,24 @@ proto.poolrpc.Order.prototype.toObject = function(opt_includeInstance) {
  */
 proto.poolrpc.Order.toObject = function(includeInstance, msg) {
   var f, obj = {
-    traderKey: msg.getTraderKey_asB64(),
-    rateFixed: jspb.Message.getFieldWithDefault(msg, 2, 0),
-    amt: jspb.Message.getFieldWithDefault(msg, 3, "0"),
-    maxBatchFeeRateSatPerKw: jspb.Message.getFieldWithDefault(msg, 4, "0"),
-    orderNonce: msg.getOrderNonce_asB64(),
-    state: jspb.Message.getFieldWithDefault(msg, 6, 0),
-    units: jspb.Message.getFieldWithDefault(msg, 7, 0),
-    unitsUnfulfilled: jspb.Message.getFieldWithDefault(msg, 8, 0),
-    reservedValueSat: jspb.Message.getFieldWithDefault(msg, 9, "0"),
-    creationTimestampNs: jspb.Message.getFieldWithDefault(msg, 10, "0"),
-    eventsList: jspb.Message.toObjectList(msg.getEventsList(),
+traderKey: msg.getTraderKey_asB64(),
+rateFixed: jspb.Message.getFieldWithDefault(msg, 2, 0),
+amt: jspb.Message.getFieldWithDefault(msg, 3, "0"),
+maxBatchFeeRateSatPerKw: jspb.Message.getFieldWithDefault(msg, 4, "0"),
+orderNonce: msg.getOrderNonce_asB64(),
+state: jspb.Message.getFieldWithDefault(msg, 6, 0),
+units: jspb.Message.getFieldWithDefault(msg, 7, 0),
+unitsUnfulfilled: jspb.Message.getFieldWithDefault(msg, 8, 0),
+reservedValueSat: jspb.Message.getFieldWithDefault(msg, 9, "0"),
+creationTimestampNs: jspb.Message.getFieldWithDefault(msg, 10, "0"),
+eventsList: jspb.Message.toObjectList(msg.getEventsList(),
     proto.poolrpc.OrderEvent.toObject, includeInstance),
-    minUnitsMatch: jspb.Message.getFieldWithDefault(msg, 12, 0),
-    channelType: jspb.Message.getFieldWithDefault(msg, 13, 0),
-    allowedNodeIdsList: msg.getAllowedNodeIdsList_asB64(),
-    notAllowedNodeIdsList: msg.getNotAllowedNodeIdsList_asB64(),
-    auctionType: jspb.Message.getFieldWithDefault(msg, 16, 0),
-    isPublic: jspb.Message.getBooleanFieldWithDefault(msg, 17, false)
+minUnitsMatch: jspb.Message.getFieldWithDefault(msg, 12, 0),
+channelType: jspb.Message.getFieldWithDefault(msg, 13, 0),
+allowedNodeIdsList: msg.getAllowedNodeIdsList_asB64(),
+notAllowedNodeIdsList: msg.getNotAllowedNodeIdsList_asB64(),
+auctionType: jspb.Message.getFieldWithDefault(msg, 16, 0),
+isPublic: jspb.Message.getBooleanFieldWithDefault(msg, 17, false)
   };
 
   if (includeInstance) {
@@ -7979,14 +7979,14 @@ proto.poolrpc.Bid.prototype.toObject = function(opt_includeInstance) {
  */
 proto.poolrpc.Bid.toObject = function(includeInstance, msg) {
   var f, obj = {
-    details: (f = msg.getDetails()) && proto.poolrpc.Order.toObject(includeInstance, f),
-    leaseDurationBlocks: jspb.Message.getFieldWithDefault(msg, 2, 0),
-    version: jspb.Message.getFieldWithDefault(msg, 3, 0),
-    minNodeTier: jspb.Message.getFieldWithDefault(msg, 4, 0),
-    selfChanBalance: jspb.Message.getFieldWithDefault(msg, 5, "0"),
-    sidecarTicket: jspb.Message.getFieldWithDefault(msg, 6, ""),
-    unannouncedChannel: jspb.Message.getBooleanFieldWithDefault(msg, 7, false),
-    zeroConfChannel: jspb.Message.getBooleanFieldWithDefault(msg, 8, false)
+details: (f = msg.getDetails()) && proto.poolrpc.Order.toObject(includeInstance, f),
+leaseDurationBlocks: jspb.Message.getFieldWithDefault(msg, 2, 0),
+version: jspb.Message.getFieldWithDefault(msg, 3, 0),
+minNodeTier: jspb.Message.getFieldWithDefault(msg, 4, 0),
+selfChanBalance: jspb.Message.getFieldWithDefault(msg, 5, "0"),
+sidecarTicket: jspb.Message.getFieldWithDefault(msg, 6, ""),
+unannouncedChannel: jspb.Message.getBooleanFieldWithDefault(msg, 7, false),
+zeroConfChannel: jspb.Message.getBooleanFieldWithDefault(msg, 8, false)
   };
 
   if (includeInstance) {
@@ -8340,11 +8340,11 @@ proto.poolrpc.Ask.prototype.toObject = function(opt_includeInstance) {
  */
 proto.poolrpc.Ask.toObject = function(includeInstance, msg) {
   var f, obj = {
-    details: (f = msg.getDetails()) && proto.poolrpc.Order.toObject(includeInstance, f),
-    leaseDurationBlocks: jspb.Message.getFieldWithDefault(msg, 2, 0),
-    version: jspb.Message.getFieldWithDefault(msg, 3, 0),
-    announcementConstraints: jspb.Message.getFieldWithDefault(msg, 4, 0),
-    confirmationConstraints: jspb.Message.getFieldWithDefault(msg, 5, 0)
+details: (f = msg.getDetails()) && proto.poolrpc.Order.toObject(includeInstance, f),
+leaseDurationBlocks: jspb.Message.getFieldWithDefault(msg, 2, 0),
+version: jspb.Message.getFieldWithDefault(msg, 3, 0),
+announcementConstraints: jspb.Message.getFieldWithDefault(msg, 4, 0),
+confirmationConstraints: jspb.Message.getFieldWithDefault(msg, 5, 0)
   };
 
   if (includeInstance) {
@@ -8611,11 +8611,11 @@ proto.poolrpc.QuoteOrderRequest.prototype.toObject = function(opt_includeInstanc
  */
 proto.poolrpc.QuoteOrderRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    amt: jspb.Message.getFieldWithDefault(msg, 1, "0"),
-    rateFixed: jspb.Message.getFieldWithDefault(msg, 2, 0),
-    leaseDurationBlocks: jspb.Message.getFieldWithDefault(msg, 3, 0),
-    maxBatchFeeRateSatPerKw: jspb.Message.getFieldWithDefault(msg, 4, "0"),
-    minUnitsMatch: jspb.Message.getFieldWithDefault(msg, 5, 0)
+amt: jspb.Message.getFieldWithDefault(msg, 1, "0"),
+rateFixed: jspb.Message.getFieldWithDefault(msg, 2, 0),
+leaseDurationBlocks: jspb.Message.getFieldWithDefault(msg, 3, 0),
+maxBatchFeeRateSatPerKw: jspb.Message.getFieldWithDefault(msg, 4, "0"),
+minUnitsMatch: jspb.Message.getFieldWithDefault(msg, 5, 0)
   };
 
   if (includeInstance) {
@@ -8861,11 +8861,11 @@ proto.poolrpc.QuoteOrderResponse.prototype.toObject = function(opt_includeInstan
  */
 proto.poolrpc.QuoteOrderResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    totalPremiumSat: jspb.Message.getFieldWithDefault(msg, 1, "0"),
-    ratePerBlock: jspb.Message.getFloatingPointFieldWithDefault(msg, 2, 0.0),
-    ratePercent: jspb.Message.getFloatingPointFieldWithDefault(msg, 3, 0.0),
-    totalExecutionFeeSat: jspb.Message.getFieldWithDefault(msg, 4, "0"),
-    worstCaseChainFeeSat: jspb.Message.getFieldWithDefault(msg, 5, "0")
+totalPremiumSat: jspb.Message.getFieldWithDefault(msg, 1, "0"),
+ratePerBlock: jspb.Message.getFloatingPointFieldWithDefault(msg, 2, 0.0),
+ratePercent: jspb.Message.getFloatingPointFieldWithDefault(msg, 3, 0.0),
+totalExecutionFeeSat: jspb.Message.getFieldWithDefault(msg, 4, "0"),
+worstCaseChainFeeSat: jspb.Message.getFieldWithDefault(msg, 5, "0")
   };
 
   if (includeInstance) {
@@ -9137,10 +9137,10 @@ proto.poolrpc.OrderEvent.prototype.toObject = function(opt_includeInstance) {
  */
 proto.poolrpc.OrderEvent.toObject = function(includeInstance, msg) {
   var f, obj = {
-    timestampNs: jspb.Message.getFieldWithDefault(msg, 1, "0"),
-    eventStr: jspb.Message.getFieldWithDefault(msg, 2, ""),
-    stateChange: (f = msg.getStateChange()) && proto.poolrpc.UpdatedEvent.toObject(includeInstance, f),
-    matched: (f = msg.getMatched()) && proto.poolrpc.MatchEvent.toObject(includeInstance, f)
+timestampNs: jspb.Message.getFieldWithDefault(msg, 1, "0"),
+eventStr: jspb.Message.getFieldWithDefault(msg, 2, ""),
+stateChange: (f = msg.getStateChange()) && proto.poolrpc.UpdatedEvent.toObject(includeInstance, f),
+matched: (f = msg.getMatched()) && proto.poolrpc.MatchEvent.toObject(includeInstance, f)
   };
 
   if (includeInstance) {
@@ -9399,9 +9399,9 @@ proto.poolrpc.UpdatedEvent.prototype.toObject = function(opt_includeInstance) {
  */
 proto.poolrpc.UpdatedEvent.toObject = function(includeInstance, msg) {
   var f, obj = {
-    previousState: jspb.Message.getFieldWithDefault(msg, 1, 0),
-    newState: jspb.Message.getFieldWithDefault(msg, 2, 0),
-    unitsFilled: jspb.Message.getFieldWithDefault(msg, 3, 0)
+previousState: jspb.Message.getFieldWithDefault(msg, 1, 0),
+newState: jspb.Message.getFieldWithDefault(msg, 2, 0),
+unitsFilled: jspb.Message.getFieldWithDefault(msg, 3, 0)
   };
 
   if (includeInstance) {
@@ -9589,10 +9589,10 @@ proto.poolrpc.MatchEvent.prototype.toObject = function(opt_includeInstance) {
  */
 proto.poolrpc.MatchEvent.toObject = function(includeInstance, msg) {
   var f, obj = {
-    matchState: jspb.Message.getFieldWithDefault(msg, 1, 0),
-    unitsFilled: jspb.Message.getFieldWithDefault(msg, 2, 0),
-    matchedOrder: msg.getMatchedOrder_asB64(),
-    rejectReason: jspb.Message.getFieldWithDefault(msg, 4, 0)
+matchState: jspb.Message.getFieldWithDefault(msg, 1, 0),
+unitsFilled: jspb.Message.getFieldWithDefault(msg, 2, 0),
+matchedOrder: msg.getMatchedOrder_asB64(),
+rejectReason: jspb.Message.getFieldWithDefault(msg, 4, 0)
   };
 
   if (includeInstance) {
@@ -9833,16 +9833,16 @@ proto.poolrpc.RecoverAccountsRequest.prototype.toObject = function(opt_includeIn
  */
 proto.poolrpc.RecoverAccountsRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    fullClient: jspb.Message.getBooleanFieldWithDefault(msg, 1, false),
-    accountTarget: jspb.Message.getFieldWithDefault(msg, 2, 0),
-    auctioneerKey: jspb.Message.getFieldWithDefault(msg, 3, ""),
-    heightHint: jspb.Message.getFieldWithDefault(msg, 4, 0),
-    bitcoinHost: jspb.Message.getFieldWithDefault(msg, 5, ""),
-    bitcoinUser: jspb.Message.getFieldWithDefault(msg, 6, ""),
-    bitcoinPassword: jspb.Message.getFieldWithDefault(msg, 7, ""),
-    bitcoinHttppostmode: jspb.Message.getBooleanFieldWithDefault(msg, 8, false),
-    bitcoinUsetls: jspb.Message.getBooleanFieldWithDefault(msg, 9, false),
-    bitcoinTlspath: jspb.Message.getFieldWithDefault(msg, 10, "")
+fullClient: jspb.Message.getBooleanFieldWithDefault(msg, 1, false),
+accountTarget: jspb.Message.getFieldWithDefault(msg, 2, 0),
+auctioneerKey: jspb.Message.getFieldWithDefault(msg, 3, ""),
+heightHint: jspb.Message.getFieldWithDefault(msg, 4, 0),
+bitcoinHost: jspb.Message.getFieldWithDefault(msg, 5, ""),
+bitcoinUser: jspb.Message.getFieldWithDefault(msg, 6, ""),
+bitcoinPassword: jspb.Message.getFieldWithDefault(msg, 7, ""),
+bitcoinHttppostmode: jspb.Message.getBooleanFieldWithDefault(msg, 8, false),
+bitcoinUsetls: jspb.Message.getBooleanFieldWithDefault(msg, 9, false),
+bitcoinTlspath: jspb.Message.getFieldWithDefault(msg, 10, "")
   };
 
   if (includeInstance) {
@@ -10233,7 +10233,7 @@ proto.poolrpc.RecoverAccountsResponse.prototype.toObject = function(opt_includeI
  */
 proto.poolrpc.RecoverAccountsResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    numRecoveredAccounts: jspb.Message.getFieldWithDefault(msg, 1, 0)
+numRecoveredAccounts: jspb.Message.getFieldWithDefault(msg, 1, 0)
   };
 
   if (includeInstance) {
@@ -10490,13 +10490,13 @@ proto.poolrpc.AccountModificationFee.prototype.toObject = function(opt_includeIn
  */
 proto.poolrpc.AccountModificationFee.toObject = function(includeInstance, msg) {
   var f, obj = {
-    action: jspb.Message.getFieldWithDefault(msg, 1, ""),
-    txid: jspb.Message.getFieldWithDefault(msg, 2, ""),
-    blockHeight: jspb.Message.getFieldWithDefault(msg, 3, 0),
-    timestamp: jspb.Message.getFieldWithDefault(msg, 4, "0"),
-    outputAmount: jspb.Message.getFieldWithDefault(msg, 5, "0"),
-    feeNull: jspb.Message.getBooleanFieldWithDefault(msg, 6, false),
-    feeValue: jspb.Message.getFieldWithDefault(msg, 7, "0")
+action: jspb.Message.getFieldWithDefault(msg, 1, ""),
+txid: jspb.Message.getFieldWithDefault(msg, 2, ""),
+blockHeight: jspb.Message.getFieldWithDefault(msg, 3, 0),
+timestamp: jspb.Message.getFieldWithDefault(msg, 4, "0"),
+outputAmount: jspb.Message.getFieldWithDefault(msg, 5, "0"),
+feeNull: (f = jspb.Message.getBooleanField(msg, 6)) == null ? undefined : f,
+feeValue: (f = jspb.Message.getField(msg, 7)) == null ? undefined : f
   };
 
   if (includeInstance) {
@@ -10843,7 +10843,7 @@ proto.poolrpc.ListOfAccountModificationFees.prototype.toObject = function(opt_in
  */
 proto.poolrpc.ListOfAccountModificationFees.toObject = function(includeInstance, msg) {
   var f, obj = {
-    modificationFeesList: jspb.Message.toObjectList(msg.getModificationFeesList(),
+modificationFeesList: jspb.Message.toObjectList(msg.getModificationFeesList(),
     proto.poolrpc.AccountModificationFee.toObject, includeInstance)
   };
 
@@ -10996,7 +10996,7 @@ proto.poolrpc.AccountModificationFeesResponse.prototype.toObject = function(opt_
  */
 proto.poolrpc.AccountModificationFeesResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    accountsMap: (f = msg.getAccountsMap()) ? f.toObject(includeInstance, proto.poolrpc.ListOfAccountModificationFees.toObject) : []
+accountsMap: (f = msg.getAccountsMap()) ? f.toObject(includeInstance, proto.poolrpc.ListOfAccountModificationFees.toObject) : []
   };
 
   if (includeInstance) {
@@ -11231,7 +11231,7 @@ proto.poolrpc.AuctionFeeResponse.prototype.toObject = function(opt_includeInstan
  */
 proto.poolrpc.AuctionFeeResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    executionFee: (f = msg.getExecutionFee()) && auctioneerrpc_auctioneer_pb.ExecutionFee.toObject(includeInstance, f)
+executionFee: (f = msg.getExecutionFee()) && auctioneerrpc_auctioneer_pb.ExecutionFee.toObject(includeInstance, f)
   };
 
   if (includeInstance) {
@@ -11382,22 +11382,22 @@ proto.poolrpc.Lease.prototype.toObject = function(opt_includeInstance) {
  */
 proto.poolrpc.Lease.toObject = function(includeInstance, msg) {
   var f, obj = {
-    channelPoint: (f = msg.getChannelPoint()) && auctioneerrpc_auctioneer_pb.OutPoint.toObject(includeInstance, f),
-    channelAmtSat: jspb.Message.getFieldWithDefault(msg, 2, "0"),
-    channelDurationBlocks: jspb.Message.getFieldWithDefault(msg, 3, 0),
-    channelLeaseExpiry: jspb.Message.getFieldWithDefault(msg, 4, 0),
-    premiumSat: jspb.Message.getFieldWithDefault(msg, 5, "0"),
-    executionFeeSat: jspb.Message.getFieldWithDefault(msg, 6, "0"),
-    chainFeeSat: jspb.Message.getFieldWithDefault(msg, 7, "0"),
-    clearingRatePrice: jspb.Message.getFieldWithDefault(msg, 8, "0"),
-    orderFixedRate: jspb.Message.getFieldWithDefault(msg, 9, "0"),
-    orderNonce: msg.getOrderNonce_asB64(),
-    matchedOrderNonce: msg.getMatchedOrderNonce_asB64(),
-    purchased: jspb.Message.getBooleanFieldWithDefault(msg, 11, false),
-    channelRemoteNodeKey: msg.getChannelRemoteNodeKey_asB64(),
-    channelNodeTier: jspb.Message.getFieldWithDefault(msg, 13, 0),
-    selfChanBalance: jspb.Message.getFieldWithDefault(msg, 14, "0"),
-    sidecarChannel: jspb.Message.getBooleanFieldWithDefault(msg, 15, false)
+channelPoint: (f = msg.getChannelPoint()) && auctioneerrpc_auctioneer_pb.OutPoint.toObject(includeInstance, f),
+channelAmtSat: jspb.Message.getFieldWithDefault(msg, 2, "0"),
+channelDurationBlocks: jspb.Message.getFieldWithDefault(msg, 3, 0),
+channelLeaseExpiry: jspb.Message.getFieldWithDefault(msg, 4, 0),
+premiumSat: jspb.Message.getFieldWithDefault(msg, 5, "0"),
+executionFeeSat: jspb.Message.getFieldWithDefault(msg, 6, "0"),
+chainFeeSat: jspb.Message.getFieldWithDefault(msg, 7, "0"),
+clearingRatePrice: jspb.Message.getFieldWithDefault(msg, 8, "0"),
+orderFixedRate: jspb.Message.getFieldWithDefault(msg, 9, "0"),
+orderNonce: msg.getOrderNonce_asB64(),
+matchedOrderNonce: msg.getMatchedOrderNonce_asB64(),
+purchased: jspb.Message.getBooleanFieldWithDefault(msg, 11, false),
+channelRemoteNodeKey: msg.getChannelRemoteNodeKey_asB64(),
+channelNodeTier: jspb.Message.getFieldWithDefault(msg, 13, 0),
+selfChanBalance: jspb.Message.getFieldWithDefault(msg, 14, "0"),
+sidecarChannel: jspb.Message.getBooleanFieldWithDefault(msg, 15, false)
   };
 
   if (includeInstance) {
@@ -12062,8 +12062,8 @@ proto.poolrpc.LeasesRequest.prototype.toObject = function(opt_includeInstance) {
  */
 proto.poolrpc.LeasesRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    batchIdsList: msg.getBatchIdsList_asB64(),
-    accountsList: msg.getAccountsList_asB64()
+batchIdsList: msg.getBatchIdsList_asB64(),
+accountsList: msg.getAccountsList_asB64()
   };
 
   if (includeInstance) {
@@ -12315,10 +12315,10 @@ proto.poolrpc.LeasesResponse.prototype.toObject = function(opt_includeInstance) 
  */
 proto.poolrpc.LeasesResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    leasesList: jspb.Message.toObjectList(msg.getLeasesList(),
+leasesList: jspb.Message.toObjectList(msg.getLeasesList(),
     proto.poolrpc.Lease.toObject, includeInstance),
-    totalAmtEarnedSat: jspb.Message.getFieldWithDefault(msg, 2, "0"),
-    totalAmtPaidSat: jspb.Message.getFieldWithDefault(msg, 3, "0")
+totalAmtEarnedSat: jspb.Message.getFieldWithDefault(msg, 2, "0"),
+totalAmtPaidSat: jspb.Message.getFieldWithDefault(msg, 3, "0")
   };
 
   if (includeInstance) {
@@ -12636,7 +12636,7 @@ proto.poolrpc.TokensResponse.prototype.toObject = function(opt_includeInstance) 
  */
 proto.poolrpc.TokensResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    tokensList: jspb.Message.toObjectList(msg.getTokensList(),
+tokensList: jspb.Message.toObjectList(msg.getTokensList(),
     proto.poolrpc.LsatToken.toObject, includeInstance)
   };
 
@@ -12789,14 +12789,14 @@ proto.poolrpc.LsatToken.prototype.toObject = function(opt_includeInstance) {
  */
 proto.poolrpc.LsatToken.toObject = function(includeInstance, msg) {
   var f, obj = {
-    baseMacaroon: msg.getBaseMacaroon_asB64(),
-    paymentHash: msg.getPaymentHash_asB64(),
-    paymentPreimage: msg.getPaymentPreimage_asB64(),
-    amountPaidMsat: jspb.Message.getFieldWithDefault(msg, 4, "0"),
-    routingFeePaidMsat: jspb.Message.getFieldWithDefault(msg, 5, "0"),
-    timeCreated: jspb.Message.getFieldWithDefault(msg, 6, "0"),
-    expired: jspb.Message.getBooleanFieldWithDefault(msg, 7, false),
-    storageName: jspb.Message.getFieldWithDefault(msg, 8, "")
+baseMacaroon: msg.getBaseMacaroon_asB64(),
+paymentHash: msg.getPaymentHash_asB64(),
+paymentPreimage: msg.getPaymentPreimage_asB64(),
+amountPaidMsat: jspb.Message.getFieldWithDefault(msg, 4, "0"),
+routingFeePaidMsat: jspb.Message.getFieldWithDefault(msg, 5, "0"),
+timeCreated: jspb.Message.getFieldWithDefault(msg, 6, "0"),
+expired: jspb.Message.getBooleanFieldWithDefault(msg, 7, false),
+storageName: jspb.Message.getFieldWithDefault(msg, 8, "")
   };
 
   if (includeInstance) {
@@ -13302,8 +13302,8 @@ proto.poolrpc.LeaseDurationResponse.prototype.toObject = function(opt_includeIns
  */
 proto.poolrpc.LeaseDurationResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    leaseDurationsMap: (f = msg.getLeaseDurationsMap()) ? f.toObject(includeInstance, undefined) : [],
-    leaseDurationBucketsMap: (f = msg.getLeaseDurationBucketsMap()) ? f.toObject(includeInstance, undefined) : []
+leaseDurationsMap: (f = msg.getLeaseDurationsMap()) ? f.toObject(includeInstance, undefined) : [],
+leaseDurationBucketsMap: (f = msg.getLeaseDurationBucketsMap()) ? f.toObject(includeInstance, undefined) : []
   };
 
   if (includeInstance) {
@@ -13571,10 +13571,10 @@ proto.poolrpc.NextBatchInfoResponse.prototype.toObject = function(opt_includeIns
  */
 proto.poolrpc.NextBatchInfoResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    confTarget: jspb.Message.getFieldWithDefault(msg, 5, 0),
-    feeRateSatPerKw: jspb.Message.getFieldWithDefault(msg, 6, "0"),
-    clearTimestamp: jspb.Message.getFieldWithDefault(msg, 7, "0"),
-    autoRenewExtensionBlocks: jspb.Message.getFieldWithDefault(msg, 8, 0)
+confTarget: jspb.Message.getFieldWithDefault(msg, 5, 0),
+feeRateSatPerKw: jspb.Message.getFieldWithDefault(msg, 6, "0"),
+clearTimestamp: jspb.Message.getFieldWithDefault(msg, 7, "0"),
+autoRenewExtensionBlocks: jspb.Message.getFieldWithDefault(msg, 8, 0)
   };
 
   if (includeInstance) {
@@ -13798,7 +13798,7 @@ proto.poolrpc.NodeRatingRequest.prototype.toObject = function(opt_includeInstanc
  */
 proto.poolrpc.NodeRatingRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    nodePubkeysList: msg.getNodePubkeysList_asB64()
+nodePubkeysList: msg.getNodePubkeysList_asB64()
   };
 
   if (includeInstance) {
@@ -13978,7 +13978,7 @@ proto.poolrpc.NodeRatingResponse.prototype.toObject = function(opt_includeInstan
  */
 proto.poolrpc.NodeRatingResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    nodeRatingsList: jspb.Message.toObjectList(msg.getNodeRatingsList(),
+nodeRatingsList: jspb.Message.toObjectList(msg.getNodeRatingsList(),
     auctioneerrpc_auctioneer_pb.NodeRating.toObject, includeInstance)
   };
 
@@ -14232,20 +14232,20 @@ proto.poolrpc.GetInfoResponse.prototype.toObject = function(opt_includeInstance)
  */
 proto.poolrpc.GetInfoResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    version: jspb.Message.getFieldWithDefault(msg, 1, ""),
-    accountsTotal: jspb.Message.getFieldWithDefault(msg, 2, 0),
-    accountsActive: jspb.Message.getFieldWithDefault(msg, 3, 0),
-    accountsActiveExpired: jspb.Message.getFieldWithDefault(msg, 4, 0),
-    accountsArchived: jspb.Message.getFieldWithDefault(msg, 5, 0),
-    ordersTotal: jspb.Message.getFieldWithDefault(msg, 6, 0),
-    ordersActive: jspb.Message.getFieldWithDefault(msg, 7, 0),
-    ordersArchived: jspb.Message.getFieldWithDefault(msg, 8, 0),
-    currentBlockHeight: jspb.Message.getFieldWithDefault(msg, 9, 0),
-    batchesInvolved: jspb.Message.getFieldWithDefault(msg, 10, 0),
-    nodeRating: (f = msg.getNodeRating()) && auctioneerrpc_auctioneer_pb.NodeRating.toObject(includeInstance, f),
-    lsatTokens: jspb.Message.getFieldWithDefault(msg, 12, 0),
-    subscribedToAuctioneer: jspb.Message.getBooleanFieldWithDefault(msg, 13, false),
-    newNodesOnly: jspb.Message.getBooleanFieldWithDefault(msg, 14, false)
+version: jspb.Message.getFieldWithDefault(msg, 1, ""),
+accountsTotal: jspb.Message.getFieldWithDefault(msg, 2, 0),
+accountsActive: jspb.Message.getFieldWithDefault(msg, 3, 0),
+accountsActiveExpired: jspb.Message.getFieldWithDefault(msg, 4, 0),
+accountsArchived: jspb.Message.getFieldWithDefault(msg, 5, 0),
+ordersTotal: jspb.Message.getFieldWithDefault(msg, 6, 0),
+ordersActive: jspb.Message.getFieldWithDefault(msg, 7, 0),
+ordersArchived: jspb.Message.getFieldWithDefault(msg, 8, 0),
+currentBlockHeight: jspb.Message.getFieldWithDefault(msg, 9, 0),
+batchesInvolved: jspb.Message.getFieldWithDefault(msg, 10, 0),
+nodeRating: (f = msg.getNodeRating()) && auctioneerrpc_auctioneer_pb.NodeRating.toObject(includeInstance, f),
+lsatTokens: jspb.Message.getFieldWithDefault(msg, 12, 0),
+subscribedToAuctioneer: jspb.Message.getBooleanFieldWithDefault(msg, 13, false),
+newNodesOnly: jspb.Message.getBooleanFieldWithDefault(msg, 14, false)
   };
 
   if (includeInstance) {
@@ -14975,8 +14975,8 @@ proto.poolrpc.OfferSidecarRequest.prototype.toObject = function(opt_includeInsta
  */
 proto.poolrpc.OfferSidecarRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    autoNegotiate: jspb.Message.getBooleanFieldWithDefault(msg, 1, false),
-    bid: (f = msg.getBid()) && proto.poolrpc.Bid.toObject(includeInstance, f)
+autoNegotiate: jspb.Message.getBooleanFieldWithDefault(msg, 1, false),
+bid: (f = msg.getBid()) && proto.poolrpc.Bid.toObject(includeInstance, f)
   };
 
   if (includeInstance) {
@@ -15156,7 +15156,7 @@ proto.poolrpc.SidecarTicket.prototype.toObject = function(opt_includeInstance) {
  */
 proto.poolrpc.SidecarTicket.toObject = function(includeInstance, msg) {
   var f, obj = {
-    ticket: jspb.Message.getFieldWithDefault(msg, 1, "")
+ticket: jspb.Message.getFieldWithDefault(msg, 1, "")
   };
 
   if (includeInstance) {
@@ -15286,24 +15286,24 @@ proto.poolrpc.DecodedSidecarTicket.prototype.toObject = function(opt_includeInst
  */
 proto.poolrpc.DecodedSidecarTicket.toObject = function(includeInstance, msg) {
   var f, obj = {
-    id: msg.getId_asB64(),
-    version: jspb.Message.getFieldWithDefault(msg, 2, 0),
-    state: jspb.Message.getFieldWithDefault(msg, 3, ""),
-    offerCapacity: jspb.Message.getFieldWithDefault(msg, 4, "0"),
-    offerPushAmount: jspb.Message.getFieldWithDefault(msg, 5, "0"),
-    offerLeaseDurationBlocks: jspb.Message.getFieldWithDefault(msg, 6, 0),
-    offerSignPubkey: msg.getOfferSignPubkey_asB64(),
-    offerSignature: msg.getOfferSignature_asB64(),
-    offerAuto: jspb.Message.getBooleanFieldWithDefault(msg, 9, false),
-    recipientNodePubkey: msg.getRecipientNodePubkey_asB64(),
-    recipientMultisigPubkey: msg.getRecipientMultisigPubkey_asB64(),
-    recipientMultisigPubkeyIndex: jspb.Message.getFieldWithDefault(msg, 12, 0),
-    orderBidNonce: msg.getOrderBidNonce_asB64(),
-    orderSignature: msg.getOrderSignature_asB64(),
-    executionPendingChannelId: msg.getExecutionPendingChannelId_asB64(),
-    encodedTicket: jspb.Message.getFieldWithDefault(msg, 16, ""),
-    offerUnannouncedChannel: jspb.Message.getBooleanFieldWithDefault(msg, 17, false),
-    offerZeroConfChannel: jspb.Message.getBooleanFieldWithDefault(msg, 18, false)
+id: msg.getId_asB64(),
+version: jspb.Message.getFieldWithDefault(msg, 2, 0),
+state: jspb.Message.getFieldWithDefault(msg, 3, ""),
+offerCapacity: jspb.Message.getFieldWithDefault(msg, 4, "0"),
+offerPushAmount: jspb.Message.getFieldWithDefault(msg, 5, "0"),
+offerLeaseDurationBlocks: jspb.Message.getFieldWithDefault(msg, 6, 0),
+offerSignPubkey: msg.getOfferSignPubkey_asB64(),
+offerSignature: msg.getOfferSignature_asB64(),
+offerAuto: jspb.Message.getBooleanFieldWithDefault(msg, 9, false),
+recipientNodePubkey: msg.getRecipientNodePubkey_asB64(),
+recipientMultisigPubkey: msg.getRecipientMultisigPubkey_asB64(),
+recipientMultisigPubkeyIndex: jspb.Message.getFieldWithDefault(msg, 12, 0),
+orderBidNonce: msg.getOrderBidNonce_asB64(),
+orderSignature: msg.getOrderSignature_asB64(),
+executionPendingChannelId: msg.getExecutionPendingChannelId_asB64(),
+encodedTicket: jspb.Message.getFieldWithDefault(msg, 16, ""),
+offerUnannouncedChannel: jspb.Message.getBooleanFieldWithDefault(msg, 17, false),
+offerZeroConfChannel: jspb.Message.getBooleanFieldWithDefault(msg, 18, false)
   };
 
   if (includeInstance) {
@@ -16118,8 +16118,8 @@ proto.poolrpc.RegisterSidecarRequest.prototype.toObject = function(opt_includeIn
  */
 proto.poolrpc.RegisterSidecarRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    ticket: jspb.Message.getFieldWithDefault(msg, 1, ""),
-    autoNegotiate: jspb.Message.getBooleanFieldWithDefault(msg, 2, false)
+ticket: jspb.Message.getFieldWithDefault(msg, 1, ""),
+autoNegotiate: jspb.Message.getBooleanFieldWithDefault(msg, 2, false)
   };
 
   if (includeInstance) {
@@ -16278,7 +16278,7 @@ proto.poolrpc.ExpectSidecarChannelRequest.prototype.toObject = function(opt_incl
  */
 proto.poolrpc.ExpectSidecarChannelRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    ticket: jspb.Message.getFieldWithDefault(msg, 1, "")
+ticket: jspb.Message.getFieldWithDefault(msg, 1, "")
   };
 
   if (includeInstance) {
@@ -16509,7 +16509,7 @@ proto.poolrpc.ListSidecarsRequest.prototype.toObject = function(opt_includeInsta
  */
 proto.poolrpc.ListSidecarsRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    sidecarId: msg.getSidecarId_asB64()
+sidecarId: msg.getSidecarId_asB64()
   };
 
   if (includeInstance) {
@@ -16670,7 +16670,7 @@ proto.poolrpc.ListSidecarsResponse.prototype.toObject = function(opt_includeInst
  */
 proto.poolrpc.ListSidecarsResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    ticketsList: jspb.Message.toObjectList(msg.getTicketsList(),
+ticketsList: jspb.Message.toObjectList(msg.getTicketsList(),
     proto.poolrpc.DecodedSidecarTicket.toObject, includeInstance)
   };
 
@@ -16823,7 +16823,7 @@ proto.poolrpc.CancelSidecarRequest.prototype.toObject = function(opt_includeInst
  */
 proto.poolrpc.CancelSidecarRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    sidecarId: msg.getSidecarId_asB64()
+sidecarId: msg.getSidecarId_asB64()
   };
 
   if (includeInstance) {

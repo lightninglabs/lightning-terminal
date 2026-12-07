@@ -322,16 +322,16 @@ proto.litrpc.AddAutopilotSessionRequest.prototype.toObject = function(opt_includ
  */
 proto.litrpc.AddAutopilotSessionRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    label: jspb.Message.getFieldWithDefault(msg, 1, ""),
-    expiryTimestampSeconds: jspb.Message.getFieldWithDefault(msg, 2, "0"),
-    mailboxServerAddr: jspb.Message.getFieldWithDefault(msg, 3, ""),
-    devServer: jspb.Message.getBooleanFieldWithDefault(msg, 4, false),
-    featuresMap: (f = msg.getFeaturesMap()) ? f.toObject(includeInstance, proto.litrpc.FeatureConfig.toObject) : [],
-    sessionRules: (f = msg.getSessionRules()) && lit$sessions_pb.RulesMap.toObject(includeInstance, f),
-    noPrivacyMapper: jspb.Message.getBooleanFieldWithDefault(msg, 7, false),
-    linkedGroupId: msg.getLinkedGroupId_asB64(),
-    privacyFlags: jspb.Message.getFieldWithDefault(msg, 9, "0"),
-    privacyFlagsSet: jspb.Message.getBooleanFieldWithDefault(msg, 10, false)
+label: jspb.Message.getFieldWithDefault(msg, 1, ""),
+expiryTimestampSeconds: jspb.Message.getFieldWithDefault(msg, 2, "0"),
+mailboxServerAddr: jspb.Message.getFieldWithDefault(msg, 3, ""),
+devServer: jspb.Message.getBooleanFieldWithDefault(msg, 4, false),
+featuresMap: (f = msg.getFeaturesMap()) ? f.toObject(includeInstance, proto.litrpc.FeatureConfig.toObject) : [],
+sessionRules: (f = msg.getSessionRules()) && lit$sessions_pb.RulesMap.toObject(includeInstance, f),
+noPrivacyMapper: jspb.Message.getBooleanFieldWithDefault(msg, 7, false),
+linkedGroupId: msg.getLinkedGroupId_asB64(),
+privacyFlags: jspb.Message.getFieldWithDefault(msg, 9, "0"),
+privacyFlagsSet: jspb.Message.getBooleanFieldWithDefault(msg, 10, false)
   };
 
   if (includeInstance) {
@@ -771,8 +771,8 @@ proto.litrpc.FeatureConfig.prototype.toObject = function(opt_includeInstance) {
  */
 proto.litrpc.FeatureConfig.toObject = function(includeInstance, msg) {
   var f, obj = {
-    rules: (f = msg.getRules()) && lit$sessions_pb.RulesMap.toObject(includeInstance, f),
-    config: msg.getConfig_asB64()
+rules: (f = msg.getRules()) && lit$sessions_pb.RulesMap.toObject(includeInstance, f),
+config: msg.getConfig_asB64()
   };
 
   if (includeInstance) {
@@ -1084,7 +1084,7 @@ proto.litrpc.ListAutopilotSessionsResponse.prototype.toObject = function(opt_inc
  */
 proto.litrpc.ListAutopilotSessionsResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    sessionsList: jspb.Message.toObjectList(msg.getSessionsList(),
+sessionsList: jspb.Message.toObjectList(msg.getSessionsList(),
     lit$sessions_pb.Session.toObject, includeInstance)
   };
 
@@ -1237,7 +1237,7 @@ proto.litrpc.AddAutopilotSessionResponse.prototype.toObject = function(opt_inclu
  */
 proto.litrpc.AddAutopilotSessionResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    session: (f = msg.getSession()) && lit$sessions_pb.Session.toObject(includeInstance, f)
+session: (f = msg.getSession()) && lit$sessions_pb.Session.toObject(includeInstance, f)
   };
 
   if (includeInstance) {
@@ -1489,7 +1489,7 @@ proto.litrpc.ListAutopilotFeaturesResponse.prototype.toObject = function(opt_inc
  */
 proto.litrpc.ListAutopilotFeaturesResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    featuresMap: (f = msg.getFeaturesMap()) ? f.toObject(includeInstance, proto.litrpc.Feature.toObject) : []
+featuresMap: (f = msg.getFeaturesMap()) ? f.toObject(includeInstance, proto.litrpc.Feature.toObject) : []
   };
 
   if (includeInstance) {
@@ -1623,7 +1623,7 @@ proto.litrpc.RevokeAutopilotSessionRequest.prototype.toObject = function(opt_inc
  */
 proto.litrpc.RevokeAutopilotSessionRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    localPublicKey: msg.getLocalPublicKey_asB64()
+localPublicKey: msg.getLocalPublicKey_asB64()
   };
 
   if (includeInstance) {
@@ -1885,14 +1885,14 @@ proto.litrpc.Feature.prototype.toObject = function(opt_includeInstance) {
  */
 proto.litrpc.Feature.toObject = function(includeInstance, msg) {
   var f, obj = {
-    name: jspb.Message.getFieldWithDefault(msg, 1, ""),
-    description: jspb.Message.getFieldWithDefault(msg, 2, ""),
-    rulesMap: (f = msg.getRulesMap()) ? f.toObject(includeInstance, proto.litrpc.RuleValues.toObject) : [],
-    permissionsListList: jspb.Message.toObjectList(msg.getPermissionsListList(),
+name: jspb.Message.getFieldWithDefault(msg, 1, ""),
+description: jspb.Message.getFieldWithDefault(msg, 2, ""),
+rulesMap: (f = msg.getRulesMap()) ? f.toObject(includeInstance, proto.litrpc.RuleValues.toObject) : [],
+permissionsListList: jspb.Message.toObjectList(msg.getPermissionsListList(),
     proto.litrpc.Permissions.toObject, includeInstance),
-    requiresUpgrade: jspb.Message.getBooleanFieldWithDefault(msg, 5, false),
-    defaultConfig: jspb.Message.getFieldWithDefault(msg, 6, ""),
-    privacyFlags: jspb.Message.getFieldWithDefault(msg, 7, "0")
+requiresUpgrade: jspb.Message.getBooleanFieldWithDefault(msg, 5, false),
+defaultConfig: jspb.Message.getFieldWithDefault(msg, 6, ""),
+privacyFlags: jspb.Message.getFieldWithDefault(msg, 7, "0")
   };
 
   if (includeInstance) {
@@ -2222,10 +2222,10 @@ proto.litrpc.RuleValues.prototype.toObject = function(opt_includeInstance) {
  */
 proto.litrpc.RuleValues.toObject = function(includeInstance, msg) {
   var f, obj = {
-    known: jspb.Message.getBooleanFieldWithDefault(msg, 1, false),
-    defaults: (f = msg.getDefaults()) && lit$sessions_pb.RuleValue.toObject(includeInstance, f),
-    minValue: (f = msg.getMinValue()) && lit$sessions_pb.RuleValue.toObject(includeInstance, f),
-    maxValue: (f = msg.getMaxValue()) && lit$sessions_pb.RuleValue.toObject(includeInstance, f)
+known: jspb.Message.getBooleanFieldWithDefault(msg, 1, false),
+defaults: (f = msg.getDefaults()) && lit$sessions_pb.RuleValue.toObject(includeInstance, f),
+minValue: (f = msg.getMinValue()) && lit$sessions_pb.RuleValue.toObject(includeInstance, f),
+maxValue: (f = msg.getMaxValue()) && lit$sessions_pb.RuleValue.toObject(includeInstance, f)
   };
 
   if (includeInstance) {
@@ -2512,8 +2512,8 @@ proto.litrpc.Permissions.prototype.toObject = function(opt_includeInstance) {
  */
 proto.litrpc.Permissions.toObject = function(includeInstance, msg) {
   var f, obj = {
-    method: jspb.Message.getFieldWithDefault(msg, 1, ""),
-    operationsList: jspb.Message.toObjectList(msg.getOperationsList(),
+method: jspb.Message.getFieldWithDefault(msg, 1, ""),
+operationsList: jspb.Message.toObjectList(msg.getOperationsList(),
     lit$sessions_pb.MacaroonPermission.toObject, includeInstance)
   };
 
