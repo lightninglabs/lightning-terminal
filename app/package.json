@@ -51,7 +51,7 @@
     "react-router-dom": "6.30.6",
     "react-toastify": "6.0.6",
     "react-virtualized": "9.21.2",
-    "reactour": "1.18.0",
+    "reactour": "1.19.4",
     "semver": "^7.5.2",
     "styled-components": "5.1.1"
   },
@@ -63,7 +63,7 @@
     "@storybook/addon-docs": "10.6.10",
     "@storybook/addon-links": "10.6.10",
     "@storybook/react-vite": "10.6.10",
-    "@testing-library/jest-dom": "5.11.5",
+    "@testing-library/jest-dom": "5.17.0",
     "@testing-library/react": "11.1.1",
     "@testing-library/user-event": "12.2.0",
     "@types/big.js": "6.1.1",
@@ -102,6 +102,7 @@
     "vite-plugin-svgr": "5.2.0"
   },
   "resolutions": {
+    "@joshwooding/vite-plugin-react-docgen-typescript": "0.9.1",
     "@tootallnate/once": "2.0.1",
     "adm-zip": "0.6.1",
     "esbuild": "0.25.12"
