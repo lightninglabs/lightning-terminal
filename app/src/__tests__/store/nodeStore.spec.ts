@@ -7,9 +7,10 @@ import {
   lndTransaction,
   lndWalletBalance,
 } from 'util/tests/sampleData';
+import { Mocked } from 'vitest';
 import { createStore, NodeStore, Store } from 'store';
 
-const grpcMock = grpc as jest.Mocked<typeof grpc>;
+const grpcMock = grpc as Mocked<typeof grpc>;
 
 describe('NodeStore', () => {
   let rootStore: Store;

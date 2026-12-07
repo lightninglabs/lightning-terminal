@@ -14,6 +14,7 @@ import {
   poolQuoteAccount,
   sampleApiResponses,
 } from 'util/tests/sampleData';
+import { Mocked } from 'vitest';
 import { createStore, Store } from 'store';
 import {
   DEFAULT_CONF_TARGET,
@@ -21,7 +22,7 @@ import {
 } from 'store/views/fundNewAccountView';
 import AccountSection from 'components/pool/AccountSection';
 
-const grpcMock = grpc as jest.Mocked<typeof grpc>;
+const grpcMock = grpc as Mocked<typeof grpc>;
 
 describe('AccountSection', () => {
   let store: Store;

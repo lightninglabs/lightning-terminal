@@ -2,9 +2,10 @@ import { grpc } from '@improbable-eng/grpc-web';
 import { ProtobufMessage } from '@improbable-eng/grpc-web/dist/typings/message';
 import { UnaryMethodDefinition } from '@improbable-eng/grpc-web/dist/typings/service';
 import { UnaryRpcOptions } from '@improbable-eng/grpc-web/dist/typings/unary';
+import { Mocked } from 'vitest';
 import { sampleApiResponses } from './sampleData';
 
-const grpcMock = grpc as jest.Mocked<typeof grpc>;
+const grpcMock = grpc as Mocked<typeof grpc>;
 
 // the type for the injection function so that it can be passed the args
 type UnaryFunc = (

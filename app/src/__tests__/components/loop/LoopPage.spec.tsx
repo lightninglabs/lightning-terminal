@@ -10,9 +10,10 @@ import { renderWithProviders } from 'util/tests';
 import { loopListSwaps } from 'util/tests/sampleData';
 import { createStore, Store } from 'store';
 import { prefixTranslation } from 'util/translate';
+import { Mocked } from 'vitest';
 import LoopPage from 'components/loop/LoopPage';
 
-const grpcMock = grpc as jest.Mocked<typeof grpc>;
+const grpcMock = grpc as Mocked<typeof grpc>;
 
 describe('LoopPage component', () => {
   let store: Store;

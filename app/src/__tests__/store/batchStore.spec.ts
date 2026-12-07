@@ -10,10 +10,11 @@ import {
   poolLeaseDurations,
   sampleApiResponses,
 } from 'util/tests/sampleData';
+import { Mocked } from 'vitest';
 import { BatchStore, createStore, Store } from 'store';
 import { BATCH_QUERY_LIMIT } from 'store/stores/batchStore';
 
-const grpcMock = grpc as jest.Mocked<typeof grpc>;
+const grpcMock = grpc as Mocked<typeof grpc>;
 
 describe('BatchStore', () => {
   let rootStore: Store;
@@ -253,27 +254,27 @@ describe('BatchStore', () => {
 
     // allow polling in this test
     Object.defineProperty(config, 'IS_TEST', { get: () => false });
-    jest.useFakeTimers();
-    jest.spyOn(global, 'setInterval');
+    vi.useFakeTimers();
+    vi.spyOn(global, 'setInterval');
 
     store.startPolling();
     expect(setInterval).toBeCalled();
     expect(callCount).toBe(0);
     // fast forward 1 minute
-    jest.advanceTimersByTime(60 * 1000);
+    vi.advanceTimersByTime(60 * 1000);
     await waitFor(() => {
       expect(callCount).toBe(1);
     });
 
-    jest.spyOn(global, 'clearInterval');
+    vi.spyOn(global, 'clearInterval');
     store.stopPolling();
     expect(clearInterval).toBeCalled();
     // fast forward 1 more minute
-    jest.advanceTimersByTime(120 * 1000);
+    vi.advanceTimersByTime(120 * 1000);
     expect(callCount).toBe(1);
 
     // revert IS_TEST
     Object.defineProperty(config, 'IS_TEST', { get: () => true });
-    jest.useRealTimers();
+    vi.useRealTimers();
   });
 });

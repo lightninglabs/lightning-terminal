@@ -16,7 +16,7 @@ describe('SettingsStore', () => {
   });
 
   it('should load settings', async () => {
-    jest.spyOn(window.localStorage.__proto__, 'getItem').mockReturnValueOnce(
+    vi.spyOn(window.localStorage.__proto__, 'getItem').mockReturnValueOnce(
       JSON.stringify({
         sidebarVisible: false,
         unit: Unit.bits,
@@ -52,7 +52,7 @@ describe('SettingsStore', () => {
   });
 
   it('should expand the sidebar on desktop even if it was persisted collapsed', () => {
-    jest.spyOn(window.localStorage.__proto__, 'getItem').mockReturnValueOnce(
+    vi.spyOn(window.localStorage.__proto__, 'getItem').mockReturnValueOnce(
       // the sidebar was collapsed the last time the app was used on a small screen
       JSON.stringify({ sidebarVisible: false }),
     );

@@ -9,7 +9,7 @@ import { renderWithProviders } from 'util/tests';
 import { createStore, Store } from 'store';
 import SettingsPage from 'components/settings/SettingsPage';
 
-jest.mock('copy-to-clipboard');
+vi.mock('copy-to-clipboard');
 
 describe('SettingsPage', () => {
   let store: Store;

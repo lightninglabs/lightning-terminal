@@ -23,7 +23,7 @@ describe('BatchStats', () => {
   };
 
   it('should display the batch countdown', async () => {
-    jest.useFakeTimers();
+    vi.useFakeTimers();
     runInAction(() => {
       const nowSecs = Math.ceil(Date.now() / 1000);
       store.batchStore.nextBatchTimestamp = Big(nowSecs + 90);
@@ -33,13 +33,13 @@ describe('BatchStats', () => {
     expect(getByText('1m 30s')).toBeInTheDocument();
 
     act(() => {
-      jest.advanceTimersByTime(1000);
+      vi.advanceTimersByTime(1000);
     });
     await waitFor(() => {
       expect(getByText('1m 29s')).toBeInTheDocument();
     });
 
-    jest.useRealTimers();
+    vi.useRealTimers();
   });
 
   it('should display the next fee rate', () => {

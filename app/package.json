@@ -9,7 +9,7 @@
     "develop": "REACT_APP_USE_SAMPLE_DATA=true yarn start",
     "build": "vite build",
     "postbuild": "git restore build/.gitkeep 2>/dev/null || printf '# Keep directory in git.\\n' > build/.gitkeep",
-    "test": "jest",
+    "test": "vitest run",
     "test:ci": "cross-env CI=true yarn test --coverage",
     "lint": "eslint --ext .ts,.tsx --ignore-path .eslintignore .",
     "tsc": "tsc --noEmit",
@@ -56,14 +56,10 @@
     "styled-components": "5.1.1"
   },
   "devDependencies": {
-    "@babel/core": "7.29.7",
-    "@babel/preset-env": "7.29.7",
-    "@babel/preset-react": "7.29.7",
-    "@babel/preset-typescript": "7.29.7",
     "@storybook/addon-docs": "10.6.10",
     "@storybook/addon-links": "10.6.10",
     "@storybook/react-vite": "10.6.10",
-    "@testing-library/jest-dom": "5.17.0",
+    "@testing-library/jest-dom": "6.6.3",
     "@testing-library/react": "11.1.1",
     "@testing-library/user-event": "12.2.0",
     "@types/big.js": "6.1.1",
@@ -71,7 +67,6 @@
     "@types/debug": "4.1.5",
     "@types/file-saver": "2.0.1",
     "@types/google-protobuf": "3.15.10",
-    "@types/jest": "27.4.1",
     "@types/lodash": "4.14.157",
     "@types/node": "14.0.14",
     "@types/react": "17.0.13",
@@ -82,16 +77,14 @@
     "@typescript-eslint/eslint-plugin": "5.17.0",
     "@typescript-eslint/parser": "5.17.0",
     "@vitejs/plugin-react": "6.3.1",
-    "babel-jest": "27.5.1",
+    "@vitest/coverage-v8": "5.1.2",
     "cross-env": "7.0.2",
     "eslint": "8.12.0",
     "eslint-config-prettier": "8.5.0",
     "eslint-plugin-prettier": "4.0.0",
     "eslint-plugin-react": "7.29.4",
     "google-protobuf": "3.14.0",
-    "jest": "27.5.1",
-    "jest-canvas-mock": "2.3.0",
-    "jest-environment-jsdom": "27.5.1",
+    "jsdom": "29.1.1",
     "prettier": "2.1.2",
     "protoc-gen-js": "3.21.4",
     "sass": "1.108.2",
@@ -99,75 +92,13 @@
     "ts-protoc-gen": "0.15.0",
     "typescript": "4.9.5",
     "vite": "8.4.1",
-    "vite-plugin-svgr": "5.2.0"
+    "vite-plugin-svgr": "5.2.0",
+    "vitest": "5.1.2",
+    "vitest-canvas-mock": "1.2.0"
   },
   "resolutions": {
     "@joshwooding/vite-plugin-react-docgen-typescript": "0.9.1",
-    "@tootallnate/once": "2.0.1",
     "adm-zip": "0.6.1",
     "esbuild": "0.25.12"
-  },
-  "jest": {
-    "roots": [
-      "<rootDir>/src"
-    ],
-    "testEnvironment": "jsdom",
-    "testMatch": [
-      "<rootDir>/src/**/__tests__/**/*.{js,jsx,ts,tsx}",
-      "<rootDir>/src/**/*.{spec,test}.{js,jsx,ts,tsx}"
-    ],
-    "globalSetup": "./src/setupTestsGlobal.ts",
-    "setupFilesAfterEnv": [
-      "<rootDir>/src/setupTests.ts"
-    ],
-    "modulePaths": [
-      "<rootDir>/src"
-    ],
-    "moduleNameMapper": {
-      "^(.+\\.svg)\\?url$": "$1"
-    },
-    "transform": {
-      "^.+\\.(js|jsx|mjs|cjs|ts|tsx)$": [
-        "babel-jest",
-        {
-          "presets": [
-            [
-              "@babel/preset-env",
-              {
-                "targets": {
-                  "node": "current"
-                }
-              }
-            ],
-            [
-              "@babel/preset-react",
-              {
-                "runtime": "automatic"
-              }
-            ],
-            [
-              "@babel/preset-typescript",
-              {
-                "allowDeclareFields": true
-              }
-            ]
-          ]
-        }
-      ],
-      "^(?!.*\\.(js|jsx|mjs|cjs|ts|tsx|json)$)": "<rootDir>/scripts/jest-file-transform.js"
-    },
-    "transformIgnorePatterns": [
-      "node_modules/(?!d3)/"
-    ],
-    "resetMocks": false,
-    "collectCoverageFrom": [
-      "src/**/*.{js,jsx,ts,tsx}",
-      "!src/**/*.d.ts",
-      "!src/__(stories|mocks)__/**/*.{ts,tsx}",
-      "!src/types/**/*.{js,ts}",
-      "!src/i18n/**/*.{js,ts}",
-      "!src/util/tests/**/*.{ts,tsx}",
-      "!src/index.tsx"
-    ]
   }
 }

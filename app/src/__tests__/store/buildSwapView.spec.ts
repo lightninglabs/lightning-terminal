@@ -6,12 +6,13 @@ import Big from 'big.js';
 import { BalanceMode } from 'util/constants';
 import { injectIntoGrpcUnary } from 'util/tests';
 import { lndChannel, loopInTerms, loopOutTerms } from 'util/tests/sampleData';
+import { Mocked } from 'vitest';
 import { createStore, Store } from 'store';
 import { Channel } from 'store/models';
 import { BuildSwapView } from 'store/views';
 import { SWAP_ABORT_DELAY } from 'store/views/buildSwapView';
 
-const grpcMock = grpc as jest.Mocked<typeof grpc>;
+const grpcMock = grpc as Mocked<typeof grpc>;
 
 describe('BuildSwapView', () => {
   let rootStore: Store;
@@ -340,25 +341,25 @@ describe('BuildSwapView', () => {
     injectIntoGrpcUnary(() => (executed = true));
 
     // use mock timers so the test doesn't actually need to run for 3 seconds
-    jest.useFakeTimers();
+    vi.useFakeTimers();
     // run a loop in production and verify the delay
     Object.defineProperty(process, 'env', { get: () => ({ NODE_ENV: 'production' }) });
 
     store.requestSwap();
-    jest.advanceTimersByTime(SWAP_ABORT_DELAY - 1);
+    vi.advanceTimersByTime(SWAP_ABORT_DELAY - 1);
     // the loop still should not have executed here
     expect(executed).toBe(false);
     // this should trigger the timeout at 3000
-    jest.advanceTimersByTime(1);
+    vi.advanceTimersByTime(1);
     expect(executed).toBe(true);
 
     // reset the env and mock timers
     Object.defineProperty(process, 'env', { get: () => ({ NODE_ENV: 'test' }) });
-    jest.useRealTimers();
+    vi.useRealTimers();
   });
 
   it('should do nothing when abortSwap is called without requestSwap', async () => {
-    const spy = jest.spyOn(window, 'clearTimeout');
+    const spy = vi.spyOn(window, 'clearTimeout');
     expect(store.processingTimeout).toBeUndefined();
     // run a loop in production and verify the delay
     store.abortSwap();
