@@ -4,10 +4,11 @@ import * as POOL from 'types/generated/trader_pb';
 import { grpc } from '@improbable-eng/grpc-web';
 import { fireEvent, waitFor } from '@testing-library/react';
 import { injectIntoGrpcUnary, renderWithProviders, sampleGrpcResponse } from 'util/tests';
+import { Mocked } from 'vitest';
 import { createStore, Store } from 'store';
 import OrderFormSection from 'components/pool/OrderFormSection';
 
-const grpcMock = grpc as jest.Mocked<typeof grpc>;
+const grpcMock = grpc as Mocked<typeof grpc>;
 
 describe('OrderFormSection', () => {
   let store: Store;

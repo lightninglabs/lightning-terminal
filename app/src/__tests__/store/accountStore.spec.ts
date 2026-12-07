@@ -11,12 +11,13 @@ import {
   poolListAccounts,
   poolWithdrawAccount,
 } from 'util/tests/sampleData';
+import { Mocked } from 'vitest';
 import { AccountStore, createStore, Store } from 'store';
 import { Account } from 'store/models';
 
-jest.mock('copy-to-clipboard');
+vi.mock('copy-to-clipboard');
 
-const grpcMock = grpc as jest.Mocked<typeof grpc>;
+const grpcMock = grpc as Mocked<typeof grpc>;
 
 describe('AccountStore', () => {
   let rootStore: Store;

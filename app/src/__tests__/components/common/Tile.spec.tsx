@@ -4,7 +4,7 @@ import { renderWithProviders } from 'util/tests';
 import Tile from 'components/common/Tile';
 
 describe('Tile component', () => {
-  const handleArrowClick = jest.fn();
+  const handleArrowClick = vi.fn();
 
   const render = (text?: string, children?: ReactNode) => {
     const cmp = (

@@ -7,11 +7,12 @@ import Big from 'big.js';
 import { hex } from 'util/strings';
 import { sampleGrpcResponse } from 'util/tests';
 import { poolInvalidOrder, poolListOrders, poolSubmitOrder } from 'util/tests/sampleData';
+import { Mocked } from 'vitest';
 import { createStore, OrderStore, Store } from 'store';
 import { Order } from 'store/models';
 import { OrderType } from 'store/models/order';
 
-const grpcMock = grpc as jest.Mocked<typeof grpc>;
+const grpcMock = grpc as Mocked<typeof grpc>;
 
 describe('OrderStore', () => {
   let rootStore: Store;

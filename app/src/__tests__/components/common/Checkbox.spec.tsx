@@ -4,7 +4,7 @@ import { renderWithProviders } from 'util/tests';
 import Checkbox from 'components/common/Checkbox';
 
 describe('Checkbox component', () => {
-  const handleChange = jest.fn();
+  const handleChange = vi.fn();
 
   const render = (checked?: boolean, disabled?: boolean) => {
     const cmp = (

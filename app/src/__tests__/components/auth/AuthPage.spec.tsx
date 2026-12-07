@@ -3,10 +3,11 @@ import { runInAction } from 'mobx';
 import { grpc } from '@improbable-eng/grpc-web';
 import { fireEvent } from '@testing-library/react';
 import { renderWithProviders } from 'util/tests';
+import { Mocked } from 'vitest';
 import { createStore, Store } from 'store';
 import AuthPage from 'components/auth/AuthPage';
 
-const grpcMock = grpc as jest.Mocked<typeof grpc>;
+const grpcMock = grpc as Mocked<typeof grpc>;
 
 describe('AuthPage ', () => {
   let store: Store;

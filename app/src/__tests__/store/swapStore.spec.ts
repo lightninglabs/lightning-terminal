@@ -4,9 +4,10 @@ import { grpc } from '@improbable-eng/grpc-web';
 import { waitFor } from '@testing-library/react';
 import Big from 'big.js';
 import { loopListSwaps } from 'util/tests/sampleData';
+import { Mocked } from 'vitest';
 import { createStore, Store, SwapStore } from 'store';
 
-const grpcMock = grpc as jest.Mocked<typeof grpc>;
+const grpcMock = grpc as Mocked<typeof grpc>;
 
 describe('SwapStore', () => {
   let rootStore: Store;
