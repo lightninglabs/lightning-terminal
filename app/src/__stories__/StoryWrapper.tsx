@@ -51,10 +51,10 @@ const createStoryStore = () => {
  * and store via React context. This component is referenced by the Storybook
  * decorator configured in /.storybook/preview.tsx
  */
-const StoryWrapper: React.FC<{
+const StoryWrapper: React.FC<React.PropsWithChildren<{
   centered?: boolean;
   contained?: boolean;
-}> = ({ centered, contained, children }) => {
+}>> = ({ centered, contained, children }) => {
   let style: CSSProperties = {};
   if (centered) {
     // wrap the component in a centered div for small components

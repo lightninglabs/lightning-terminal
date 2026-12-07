@@ -1,7 +1,7 @@
 import React from 'react';
 import { Route, Routes } from 'react-router-dom';
 import { runInAction } from 'mobx';
-import { fireEvent } from '@testing-library/react';
+import { act, fireEvent } from '@testing-library/react';
 import copyToClipboard from 'copy-to-clipboard';
 import { BitcoinExplorerPresets } from 'util/constants';
 import { extractDomain } from 'util/strings';
@@ -74,13 +74,17 @@ describe('SettingsPage', () => {
   it('should not display the url if it is not defined', () => {
     const { queryByText } = render();
     expect(queryByText('Url')).toBeInTheDocument();
-    runInAction(() => {
-      store.nodeStore.url = '';
+    act(() => {
+      runInAction(() => {
+        store.nodeStore.url = '';
+      });
     });
     expect(queryByText('Url')).not.toBeInTheDocument();
-    runInAction(() => {
-      // an invalid url
-      store.nodeStore.url = 'url-without-at-sign';
+    act(() => {
+      runInAction(() => {
+        // an invalid url
+        store.nodeStore.url = 'url-without-at-sign';
+      });
     });
     expect(queryByText('Url')).not.toBeInTheDocument();
   });

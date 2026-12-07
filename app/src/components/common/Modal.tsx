@@ -64,7 +64,13 @@ interface Props {
   className?: string;
 }
 
-const Modal: React.FC<Props> = ({ title, visible, onClose, className, children }) => {
+const Modal: React.FC<React.PropsWithChildren<Props>> = ({
+  title,
+  visible,
+  onClose,
+  className,
+  children,
+}) => {
   return (
     <Dialog
       title={title}

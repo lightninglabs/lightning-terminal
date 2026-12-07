@@ -1,6 +1,6 @@
 import React from 'react';
 import { runInAction } from 'mobx';
-import { fireEvent, waitFor } from '@testing-library/react';
+import { act, fireEvent, waitFor } from '@testing-library/react';
 import Big from 'big.js';
 import { hex } from 'util/strings';
 import { injectIntoGrpcUnary, renderWithProviders } from 'util/tests';
@@ -125,17 +125,19 @@ describe('OrderListSection', () => {
       store.orderListView.selectedLeases.map(o =>
         parseInt(o.channelPoint.substring(o.channelPoint.length - 1)),
       );
-    runInAction(() => {
-      // update the first lease's value to make sorting consistent
-      const firstLease =
-        store.orderStore.leasesByNonce[store.orderListView.selectedNonce][0];
-      firstLease.premiumSat = Big(15000);
-      firstLease.channelLeaseExpiry = 1000;
-      // set channel balances to make sorting consistent
-      store.orderListView.selectedLeases.forEach((lease, i) => {
-        if (lease.channel) {
-          lease.channel.localBalance = Big(2000000).plus(i * 100000);
-        }
+    act(() => {
+      runInAction(() => {
+        // update the first lease's value to make sorting consistent
+        const firstLease =
+          store.orderStore.leasesByNonce[store.orderListView.selectedNonce][0];
+        firstLease.premiumSat = Big(15000);
+        firstLease.channelLeaseExpiry = 1000;
+        // set channel balances to make sorting consistent
+        store.orderListView.selectedLeases.forEach((lease, i) => {
+          if (lease.channel) {
+            lease.channel.localBalance = Big(2000000).plus(i * 100000);
+          }
+        });
       });
     });
 
