@@ -528,14 +528,14 @@ proto.litrpc.AddSessionRequest.prototype.toObject = function(opt_includeInstance
  */
 proto.litrpc.AddSessionRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    label: jspb.Message.getFieldWithDefault(msg, 1, ""),
-    sessionType: jspb.Message.getFieldWithDefault(msg, 2, 0),
-    expiryTimestampSeconds: jspb.Message.getFieldWithDefault(msg, 3, "0"),
-    mailboxServerAddr: jspb.Message.getFieldWithDefault(msg, 4, ""),
-    devServer: jspb.Message.getBooleanFieldWithDefault(msg, 5, false),
-    macaroonCustomPermissionsList: jspb.Message.toObjectList(msg.getMacaroonCustomPermissionsList(),
+label: jspb.Message.getFieldWithDefault(msg, 1, ""),
+sessionType: jspb.Message.getFieldWithDefault(msg, 2, 0),
+expiryTimestampSeconds: jspb.Message.getFieldWithDefault(msg, 3, "0"),
+mailboxServerAddr: jspb.Message.getFieldWithDefault(msg, 4, ""),
+devServer: jspb.Message.getBooleanFieldWithDefault(msg, 5, false),
+macaroonCustomPermissionsList: jspb.Message.toObjectList(msg.getMacaroonCustomPermissionsList(),
     proto.litrpc.MacaroonPermission.toObject, includeInstance),
-    accountId: jspb.Message.getFieldWithDefault(msg, 7, "")
+accountId: jspb.Message.getFieldWithDefault(msg, 7, "")
   };
 
   if (includeInstance) {
@@ -861,8 +861,8 @@ proto.litrpc.MacaroonPermission.prototype.toObject = function(opt_includeInstanc
  */
 proto.litrpc.MacaroonPermission.toObject = function(includeInstance, msg) {
   var f, obj = {
-    entity: jspb.Message.getFieldWithDefault(msg, 1, ""),
-    action: jspb.Message.getFieldWithDefault(msg, 2, "")
+entity: jspb.Message.getFieldWithDefault(msg, 1, ""),
+action: jspb.Message.getFieldWithDefault(msg, 2, "")
   };
 
   if (includeInstance) {
@@ -1021,7 +1021,7 @@ proto.litrpc.AddSessionResponse.prototype.toObject = function(opt_includeInstanc
  */
 proto.litrpc.AddSessionResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    session: (f = msg.getSession()) && proto.litrpc.Session.toObject(includeInstance, f)
+session: (f = msg.getSession()) && proto.litrpc.Session.toObject(includeInstance, f)
   };
 
   if (includeInstance) {
@@ -1172,25 +1172,25 @@ proto.litrpc.Session.prototype.toObject = function(opt_includeInstance) {
  */
 proto.litrpc.Session.toObject = function(includeInstance, msg) {
   var f, obj = {
-    id: msg.getId_asB64(),
-    label: jspb.Message.getFieldWithDefault(msg, 1, ""),
-    sessionState: jspb.Message.getFieldWithDefault(msg, 2, 0),
-    sessionType: jspb.Message.getFieldWithDefault(msg, 3, 0),
-    expiryTimestampSeconds: jspb.Message.getFieldWithDefault(msg, 4, "0"),
-    mailboxServerAddr: jspb.Message.getFieldWithDefault(msg, 5, ""),
-    devServer: jspb.Message.getBooleanFieldWithDefault(msg, 6, false),
-    pairingSecret: msg.getPairingSecret_asB64(),
-    pairingSecretMnemonic: jspb.Message.getFieldWithDefault(msg, 8, ""),
-    localPublicKey: msg.getLocalPublicKey_asB64(),
-    remotePublicKey: msg.getRemotePublicKey_asB64(),
-    createdAt: jspb.Message.getFieldWithDefault(msg, 11, "0"),
-    macaroonRecipe: (f = msg.getMacaroonRecipe()) && proto.litrpc.MacaroonRecipe.toObject(includeInstance, f),
-    accountId: jspb.Message.getFieldWithDefault(msg, 13, ""),
-    autopilotFeatureInfoMap: (f = msg.getAutopilotFeatureInfoMap()) ? f.toObject(includeInstance, proto.litrpc.RulesMap.toObject) : [],
-    revokedAt: jspb.Message.getFieldWithDefault(msg, 16, "0"),
-    groupId: msg.getGroupId_asB64(),
-    featureConfigsMap: (f = msg.getFeatureConfigsMap()) ? f.toObject(includeInstance, undefined) : [],
-    privacyFlags: jspb.Message.getFieldWithDefault(msg, 19, "0")
+id: msg.getId_asB64(),
+label: jspb.Message.getFieldWithDefault(msg, 1, ""),
+sessionState: jspb.Message.getFieldWithDefault(msg, 2, 0),
+sessionType: jspb.Message.getFieldWithDefault(msg, 3, 0),
+expiryTimestampSeconds: jspb.Message.getFieldWithDefault(msg, 4, "0"),
+mailboxServerAddr: jspb.Message.getFieldWithDefault(msg, 5, ""),
+devServer: jspb.Message.getBooleanFieldWithDefault(msg, 6, false),
+pairingSecret: msg.getPairingSecret_asB64(),
+pairingSecretMnemonic: jspb.Message.getFieldWithDefault(msg, 8, ""),
+localPublicKey: msg.getLocalPublicKey_asB64(),
+remotePublicKey: msg.getRemotePublicKey_asB64(),
+createdAt: jspb.Message.getFieldWithDefault(msg, 11, "0"),
+macaroonRecipe: (f = msg.getMacaroonRecipe()) && proto.litrpc.MacaroonRecipe.toObject(includeInstance, f),
+accountId: jspb.Message.getFieldWithDefault(msg, 13, ""),
+autopilotFeatureInfoMap: (f = msg.getAutopilotFeatureInfoMap()) ? f.toObject(includeInstance, proto.litrpc.RulesMap.toObject) : [],
+revokedAt: jspb.Message.getFieldWithDefault(msg, 16, "0"),
+groupId: msg.getGroupId_asB64(),
+featureConfigsMap: (f = msg.getFeatureConfigsMap()) ? f.toObject(includeInstance, undefined) : [],
+privacyFlags: jspb.Message.getFieldWithDefault(msg, 19, "0")
   };
 
   if (includeInstance) {
@@ -1998,9 +1998,9 @@ proto.litrpc.MacaroonRecipe.prototype.toObject = function(opt_includeInstance) {
  */
 proto.litrpc.MacaroonRecipe.toObject = function(includeInstance, msg) {
   var f, obj = {
-    permissionsList: jspb.Message.toObjectList(msg.getPermissionsList(),
+permissionsList: jspb.Message.toObjectList(msg.getPermissionsList(),
     proto.litrpc.MacaroonPermission.toObject, includeInstance),
-    caveatsList: (f = jspb.Message.getRepeatedField(msg, 2)) == null ? undefined : f
+caveatsList: (f = jspb.Message.getRepeatedField(msg, 2)) == null ? undefined : f
   };
 
   if (includeInstance) {
@@ -2308,7 +2308,7 @@ proto.litrpc.ListSessionsResponse.prototype.toObject = function(opt_includeInsta
  */
 proto.litrpc.ListSessionsResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    sessionsList: jspb.Message.toObjectList(msg.getSessionsList(),
+sessionsList: jspb.Message.toObjectList(msg.getSessionsList(),
     proto.litrpc.Session.toObject, includeInstance)
   };
 
@@ -2461,7 +2461,7 @@ proto.litrpc.RevokeSessionRequest.prototype.toObject = function(opt_includeInsta
  */
 proto.litrpc.RevokeSessionRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    localPublicKey: msg.getLocalPublicKey_asB64()
+localPublicKey: msg.getLocalPublicKey_asB64()
   };
 
   if (includeInstance) {
@@ -2716,7 +2716,7 @@ proto.litrpc.RulesMap.prototype.toObject = function(opt_includeInstance) {
  */
 proto.litrpc.RulesMap.toObject = function(includeInstance, msg) {
   var f, obj = {
-    rulesMap: (f = msg.getRulesMap()) ? f.toObject(includeInstance, proto.litrpc.RuleValue.toObject) : []
+rulesMap: (f = msg.getRulesMap()) ? f.toObject(includeInstance, proto.litrpc.RuleValue.toObject) : []
   };
 
   if (includeInstance) {
@@ -2883,15 +2883,15 @@ proto.litrpc.RuleValue.prototype.toObject = function(opt_includeInstance) {
  */
 proto.litrpc.RuleValue.toObject = function(includeInstance, msg) {
   var f, obj = {
-    rateLimit: (f = msg.getRateLimit()) && proto.litrpc.RateLimit.toObject(includeInstance, f),
-    chanPolicyBounds: (f = msg.getChanPolicyBounds()) && proto.litrpc.ChannelPolicyBounds.toObject(includeInstance, f),
-    historyLimit: (f = msg.getHistoryLimit()) && proto.litrpc.HistoryLimit.toObject(includeInstance, f),
-    offChainBudget: (f = msg.getOffChainBudget()) && proto.litrpc.OffChainBudget.toObject(includeInstance, f),
-    onChainBudget: (f = msg.getOnChainBudget()) && proto.litrpc.OnChainBudget.toObject(includeInstance, f),
-    sendToSelf: (f = msg.getSendToSelf()) && proto.litrpc.SendToSelf.toObject(includeInstance, f),
-    channelRestrict: (f = msg.getChannelRestrict()) && proto.litrpc.ChannelRestrict.toObject(includeInstance, f),
-    peerRestrict: (f = msg.getPeerRestrict()) && proto.litrpc.PeerRestrict.toObject(includeInstance, f),
-    channelConstraint: (f = msg.getChannelConstraint()) && proto.litrpc.ChannelConstraint.toObject(includeInstance, f)
+rateLimit: (f = msg.getRateLimit()) && proto.litrpc.RateLimit.toObject(includeInstance, f),
+chanPolicyBounds: (f = msg.getChanPolicyBounds()) && proto.litrpc.ChannelPolicyBounds.toObject(includeInstance, f),
+historyLimit: (f = msg.getHistoryLimit()) && proto.litrpc.HistoryLimit.toObject(includeInstance, f),
+offChainBudget: (f = msg.getOffChainBudget()) && proto.litrpc.OffChainBudget.toObject(includeInstance, f),
+onChainBudget: (f = msg.getOnChainBudget()) && proto.litrpc.OnChainBudget.toObject(includeInstance, f),
+sendToSelf: (f = msg.getSendToSelf()) && proto.litrpc.SendToSelf.toObject(includeInstance, f),
+channelRestrict: (f = msg.getChannelRestrict()) && proto.litrpc.ChannelRestrict.toObject(includeInstance, f),
+peerRestrict: (f = msg.getPeerRestrict()) && proto.litrpc.PeerRestrict.toObject(includeInstance, f),
+channelConstraint: (f = msg.getChannelConstraint()) && proto.litrpc.ChannelConstraint.toObject(includeInstance, f)
   };
 
   if (includeInstance) {
@@ -3442,8 +3442,8 @@ proto.litrpc.RateLimit.prototype.toObject = function(opt_includeInstance) {
  */
 proto.litrpc.RateLimit.toObject = function(includeInstance, msg) {
   var f, obj = {
-    readLimit: (f = msg.getReadLimit()) && proto.litrpc.Rate.toObject(includeInstance, f),
-    writeLimit: (f = msg.getWriteLimit()) && proto.litrpc.Rate.toObject(includeInstance, f)
+readLimit: (f = msg.getReadLimit()) && proto.litrpc.Rate.toObject(includeInstance, f),
+writeLimit: (f = msg.getWriteLimit()) && proto.litrpc.Rate.toObject(includeInstance, f)
   };
 
   if (includeInstance) {
@@ -3644,8 +3644,8 @@ proto.litrpc.Rate.prototype.toObject = function(opt_includeInstance) {
  */
 proto.litrpc.Rate.toObject = function(includeInstance, msg) {
   var f, obj = {
-    iterations: jspb.Message.getFieldWithDefault(msg, 1, 0),
-    numHours: jspb.Message.getFieldWithDefault(msg, 2, 0)
+iterations: jspb.Message.getFieldWithDefault(msg, 1, 0),
+numHours: jspb.Message.getFieldWithDefault(msg, 2, 0)
   };
 
   if (includeInstance) {
@@ -3804,8 +3804,8 @@ proto.litrpc.HistoryLimit.prototype.toObject = function(opt_includeInstance) {
  */
 proto.litrpc.HistoryLimit.toObject = function(includeInstance, msg) {
   var f, obj = {
-    startTime: jspb.Message.getFieldWithDefault(msg, 1, "0"),
-    duration: jspb.Message.getFieldWithDefault(msg, 2, "0")
+startTime: jspb.Message.getFieldWithDefault(msg, 1, "0"),
+duration: jspb.Message.getFieldWithDefault(msg, 2, "0")
   };
 
   if (includeInstance) {
@@ -3964,14 +3964,14 @@ proto.litrpc.ChannelPolicyBounds.prototype.toObject = function(opt_includeInstan
  */
 proto.litrpc.ChannelPolicyBounds.toObject = function(includeInstance, msg) {
   var f, obj = {
-    minBaseMsat: jspb.Message.getFieldWithDefault(msg, 1, "0"),
-    maxBaseMsat: jspb.Message.getFieldWithDefault(msg, 2, "0"),
-    minRatePpm: jspb.Message.getFieldWithDefault(msg, 3, 0),
-    maxRatePpm: jspb.Message.getFieldWithDefault(msg, 4, 0),
-    minCltvDelta: jspb.Message.getFieldWithDefault(msg, 5, 0),
-    maxCltvDelta: jspb.Message.getFieldWithDefault(msg, 6, 0),
-    minHtlcMsat: jspb.Message.getFieldWithDefault(msg, 7, "0"),
-    maxHtlcMsat: jspb.Message.getFieldWithDefault(msg, 8, "0")
+minBaseMsat: jspb.Message.getFieldWithDefault(msg, 1, "0"),
+maxBaseMsat: jspb.Message.getFieldWithDefault(msg, 2, "0"),
+minRatePpm: jspb.Message.getFieldWithDefault(msg, 3, 0),
+maxRatePpm: jspb.Message.getFieldWithDefault(msg, 4, 0),
+minCltvDelta: jspb.Message.getFieldWithDefault(msg, 5, 0),
+maxCltvDelta: jspb.Message.getFieldWithDefault(msg, 6, 0),
+minHtlcMsat: jspb.Message.getFieldWithDefault(msg, 7, "0"),
+maxHtlcMsat: jspb.Message.getFieldWithDefault(msg, 8, "0")
   };
 
   if (includeInstance) {
@@ -4304,8 +4304,8 @@ proto.litrpc.OffChainBudget.prototype.toObject = function(opt_includeInstance) {
  */
 proto.litrpc.OffChainBudget.toObject = function(includeInstance, msg) {
   var f, obj = {
-    maxAmtMsat: jspb.Message.getFieldWithDefault(msg, 1, "0"),
-    maxFeesMsat: jspb.Message.getFieldWithDefault(msg, 2, "0")
+maxAmtMsat: jspb.Message.getFieldWithDefault(msg, 1, "0"),
+maxFeesMsat: jspb.Message.getFieldWithDefault(msg, 2, "0")
   };
 
   if (includeInstance) {
@@ -4464,8 +4464,8 @@ proto.litrpc.OnChainBudget.prototype.toObject = function(opt_includeInstance) {
  */
 proto.litrpc.OnChainBudget.toObject = function(includeInstance, msg) {
   var f, obj = {
-    absoluteAmtSats: jspb.Message.getFieldWithDefault(msg, 1, "0"),
-    maxSatPerVByte: jspb.Message.getFieldWithDefault(msg, 2, "0")
+absoluteAmtSats: jspb.Message.getFieldWithDefault(msg, 1, "0"),
+maxSatPerVByte: jspb.Message.getFieldWithDefault(msg, 2, "0")
   };
 
   if (includeInstance) {
@@ -4732,7 +4732,7 @@ proto.litrpc.ChannelRestrict.prototype.toObject = function(opt_includeInstance) 
  */
 proto.litrpc.ChannelRestrict.toObject = function(includeInstance, msg) {
   var f, obj = {
-    channelIdsList: (f = jspb.Message.getRepeatedField(msg, 1)) == null ? undefined : f
+channelIdsList: (f = jspb.Message.getRepeatedField(msg, 1)) == null ? undefined : f
   };
 
   if (includeInstance) {
@@ -4890,7 +4890,7 @@ proto.litrpc.PeerRestrict.prototype.toObject = function(opt_includeInstance) {
  */
 proto.litrpc.PeerRestrict.toObject = function(includeInstance, msg) {
   var f, obj = {
-    peerIdsList: (f = jspb.Message.getRepeatedField(msg, 1)) == null ? undefined : f
+peerIdsList: (f = jspb.Message.getRepeatedField(msg, 1)) == null ? undefined : f
   };
 
   if (includeInstance) {
@@ -5039,11 +5039,11 @@ proto.litrpc.ChannelConstraint.prototype.toObject = function(opt_includeInstance
  */
 proto.litrpc.ChannelConstraint.toObject = function(includeInstance, msg) {
   var f, obj = {
-    minCapacitySat: jspb.Message.getFieldWithDefault(msg, 1, "0"),
-    maxCapacitySat: jspb.Message.getFieldWithDefault(msg, 2, "0"),
-    maxPushSat: jspb.Message.getFieldWithDefault(msg, 3, "0"),
-    privateAllowed: jspb.Message.getBooleanFieldWithDefault(msg, 4, false),
-    publicAllowed: jspb.Message.getBooleanFieldWithDefault(msg, 5, false)
+minCapacitySat: jspb.Message.getFieldWithDefault(msg, 1, "0"),
+maxCapacitySat: jspb.Message.getFieldWithDefault(msg, 2, "0"),
+maxPushSat: jspb.Message.getFieldWithDefault(msg, 3, "0"),
+privateAllowed: jspb.Message.getBooleanFieldWithDefault(msg, 4, false),
+publicAllowed: jspb.Message.getBooleanFieldWithDefault(msg, 5, false)
   };
 
   if (includeInstance) {

@@ -4753,8 +4753,8 @@ proto.lnrpc.LookupHtlcResolutionRequest.prototype.toObject = function(opt_includ
  */
 proto.lnrpc.LookupHtlcResolutionRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    chanId: jspb.Message.getFieldWithDefault(msg, 1, "0"),
-    htlcIndex: jspb.Message.getFieldWithDefault(msg, 2, "0")
+chanId: jspb.Message.getFieldWithDefault(msg, 1, "0"),
+htlcIndex: jspb.Message.getFieldWithDefault(msg, 2, "0")
   };
 
   if (includeInstance) {
@@ -4913,8 +4913,8 @@ proto.lnrpc.LookupHtlcResolutionResponse.prototype.toObject = function(opt_inclu
  */
 proto.lnrpc.LookupHtlcResolutionResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    settled: jspb.Message.getBooleanFieldWithDefault(msg, 1, false),
-    offchain: jspb.Message.getBooleanFieldWithDefault(msg, 2, false)
+settled: jspb.Message.getBooleanFieldWithDefault(msg, 1, false),
+offchain: jspb.Message.getBooleanFieldWithDefault(msg, 2, false)
   };
 
   if (includeInstance) {
@@ -5174,9 +5174,9 @@ proto.lnrpc.CustomMessage.prototype.toObject = function(opt_includeInstance) {
  */
 proto.lnrpc.CustomMessage.toObject = function(includeInstance, msg) {
   var f, obj = {
-    peer: msg.getPeer_asB64(),
-    type: jspb.Message.getFieldWithDefault(msg, 2, 0),
-    data: msg.getData_asB64()
+peer: msg.getPeer_asB64(),
+type: jspb.Message.getFieldWithDefault(msg, 2, 0),
+data: msg.getData_asB64()
   };
 
   if (includeInstance) {
@@ -5412,9 +5412,9 @@ proto.lnrpc.SendCustomMessageRequest.prototype.toObject = function(opt_includeIn
  */
 proto.lnrpc.SendCustomMessageRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    peer: msg.getPeer_asB64(),
-    type: jspb.Message.getFieldWithDefault(msg, 2, 0),
-    data: msg.getData_asB64()
+peer: msg.getPeer_asB64(),
+type: jspb.Message.getFieldWithDefault(msg, 2, 0),
+data: msg.getData_asB64()
   };
 
   if (includeInstance) {
@@ -5650,7 +5650,7 @@ proto.lnrpc.SendCustomMessageResponse.prototype.toObject = function(opt_includeI
  */
 proto.lnrpc.SendCustomMessageResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    status: jspb.Message.getFieldWithDefault(msg, 1, "")
+status: jspb.Message.getFieldWithDefault(msg, 1, "")
   };
 
   if (includeInstance) {
@@ -5881,12 +5881,12 @@ proto.lnrpc.OnionMessageUpdate.prototype.toObject = function(opt_includeInstance
  */
 proto.lnrpc.OnionMessageUpdate.toObject = function(includeInstance, msg) {
   var f, obj = {
-    peer: msg.getPeer_asB64(),
-    pathKey: msg.getPathKey_asB64(),
-    onion: msg.getOnion_asB64(),
-    replyPath: (f = msg.getReplyPath()) && proto.lnrpc.BlindedPath.toObject(includeInstance, f),
-    encryptedRecipientData: msg.getEncryptedRecipientData_asB64(),
-    customRecordsMap: (f = msg.getCustomRecordsMap()) ? f.toObject(includeInstance, undefined) : []
+peer: msg.getPeer_asB64(),
+pathKey: msg.getPathKey_asB64(),
+onion: msg.getOnion_asB64(),
+replyPath: (f = msg.getReplyPath()) && proto.lnrpc.BlindedPath.toObject(includeInstance, f),
+encryptedRecipientData: msg.getEncryptedRecipientData_asB64(),
+customRecordsMap: (f = msg.getCustomRecordsMap()) ? f.toObject(includeInstance, undefined) : []
   };
 
   if (includeInstance) {
@@ -6282,9 +6282,9 @@ proto.lnrpc.SendOnionMessageRequest.prototype.toObject = function(opt_includeIns
  */
 proto.lnrpc.SendOnionMessageRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    peer: msg.getPeer_asB64(),
-    pathKey: msg.getPathKey_asB64(),
-    onion: msg.getOnion_asB64()
+peer: msg.getPeer_asB64(),
+pathKey: msg.getPathKey_asB64(),
+onion: msg.getOnion_asB64()
   };
 
   if (includeInstance) {
@@ -6544,7 +6544,7 @@ proto.lnrpc.SendOnionMessageResponse.prototype.toObject = function(opt_includeIn
  */
 proto.lnrpc.SendOnionMessageResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    status: jspb.Message.getFieldWithDefault(msg, 1, "")
+status: jspb.Message.getFieldWithDefault(msg, 1, "")
   };
 
   if (includeInstance) {
@@ -6674,12 +6674,12 @@ proto.lnrpc.Utxo.prototype.toObject = function(opt_includeInstance) {
  */
 proto.lnrpc.Utxo.toObject = function(includeInstance, msg) {
   var f, obj = {
-    addressType: jspb.Message.getFieldWithDefault(msg, 1, 0),
-    address: jspb.Message.getFieldWithDefault(msg, 2, ""),
-    amountSat: jspb.Message.getFieldWithDefault(msg, 3, "0"),
-    pkScript: jspb.Message.getFieldWithDefault(msg, 4, ""),
-    outpoint: (f = msg.getOutpoint()) && proto.lnrpc.OutPoint.toObject(includeInstance, f),
-    confirmations: jspb.Message.getFieldWithDefault(msg, 6, "0")
+addressType: jspb.Message.getFieldWithDefault(msg, 1, 0),
+address: jspb.Message.getFieldWithDefault(msg, 2, ""),
+amountSat: jspb.Message.getFieldWithDefault(msg, 3, "0"),
+pkScript: jspb.Message.getFieldWithDefault(msg, 4, ""),
+outpoint: (f = msg.getOutpoint()) && proto.lnrpc.OutPoint.toObject(includeInstance, f),
+confirmations: jspb.Message.getFieldWithDefault(msg, 6, "0")
   };
 
   if (includeInstance) {
@@ -6975,12 +6975,12 @@ proto.lnrpc.OutputDetail.prototype.toObject = function(opt_includeInstance) {
  */
 proto.lnrpc.OutputDetail.toObject = function(includeInstance, msg) {
   var f, obj = {
-    outputType: jspb.Message.getFieldWithDefault(msg, 1, 0),
-    address: jspb.Message.getFieldWithDefault(msg, 2, ""),
-    pkScript: jspb.Message.getFieldWithDefault(msg, 3, ""),
-    outputIndex: jspb.Message.getFieldWithDefault(msg, 4, "0"),
-    amount: jspb.Message.getFieldWithDefault(msg, 5, "0"),
-    isOurAddress: jspb.Message.getBooleanFieldWithDefault(msg, 6, false)
+outputType: jspb.Message.getFieldWithDefault(msg, 1, 0),
+address: jspb.Message.getFieldWithDefault(msg, 2, ""),
+pkScript: jspb.Message.getFieldWithDefault(msg, 3, ""),
+outputIndex: jspb.Message.getFieldWithDefault(msg, 4, "0"),
+amount: jspb.Message.getFieldWithDefault(msg, 5, "0"),
+isOurAddress: jspb.Message.getBooleanFieldWithDefault(msg, 6, false)
   };
 
   if (includeInstance) {
@@ -7262,19 +7262,19 @@ proto.lnrpc.Transaction.prototype.toObject = function(opt_includeInstance) {
  */
 proto.lnrpc.Transaction.toObject = function(includeInstance, msg) {
   var f, obj = {
-    txHash: jspb.Message.getFieldWithDefault(msg, 1, ""),
-    amount: jspb.Message.getFieldWithDefault(msg, 2, "0"),
-    numConfirmations: jspb.Message.getFieldWithDefault(msg, 3, 0),
-    blockHash: jspb.Message.getFieldWithDefault(msg, 4, ""),
-    blockHeight: jspb.Message.getFieldWithDefault(msg, 5, 0),
-    timeStamp: jspb.Message.getFieldWithDefault(msg, 6, "0"),
-    totalFees: jspb.Message.getFieldWithDefault(msg, 7, "0"),
-    destAddressesList: (f = jspb.Message.getRepeatedField(msg, 8)) == null ? undefined : f,
-    outputDetailsList: jspb.Message.toObjectList(msg.getOutputDetailsList(),
+txHash: jspb.Message.getFieldWithDefault(msg, 1, ""),
+amount: jspb.Message.getFieldWithDefault(msg, 2, "0"),
+numConfirmations: jspb.Message.getFieldWithDefault(msg, 3, 0),
+blockHash: jspb.Message.getFieldWithDefault(msg, 4, ""),
+blockHeight: jspb.Message.getFieldWithDefault(msg, 5, 0),
+timeStamp: jspb.Message.getFieldWithDefault(msg, 6, "0"),
+totalFees: jspb.Message.getFieldWithDefault(msg, 7, "0"),
+destAddressesList: (f = jspb.Message.getRepeatedField(msg, 8)) == null ? undefined : f,
+outputDetailsList: jspb.Message.toObjectList(msg.getOutputDetailsList(),
     proto.lnrpc.OutputDetail.toObject, includeInstance),
-    rawTxHex: jspb.Message.getFieldWithDefault(msg, 9, ""),
-    label: jspb.Message.getFieldWithDefault(msg, 10, ""),
-    previousOutpointsList: jspb.Message.toObjectList(msg.getPreviousOutpointsList(),
+rawTxHex: jspb.Message.getFieldWithDefault(msg, 9, ""),
+label: jspb.Message.getFieldWithDefault(msg, 10, ""),
+previousOutpointsList: jspb.Message.toObjectList(msg.getPreviousOutpointsList(),
     proto.lnrpc.PreviousOutPoint.toObject, includeInstance)
   };
 
@@ -7787,11 +7787,11 @@ proto.lnrpc.GetTransactionsRequest.prototype.toObject = function(opt_includeInst
  */
 proto.lnrpc.GetTransactionsRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    startHeight: jspb.Message.getFieldWithDefault(msg, 1, 0),
-    endHeight: jspb.Message.getFieldWithDefault(msg, 2, 0),
-    account: jspb.Message.getFieldWithDefault(msg, 3, ""),
-    indexOffset: jspb.Message.getFieldWithDefault(msg, 4, 0),
-    maxTransactions: jspb.Message.getFieldWithDefault(msg, 5, 0)
+startHeight: jspb.Message.getFieldWithDefault(msg, 1, 0),
+endHeight: jspb.Message.getFieldWithDefault(msg, 2, 0),
+account: jspb.Message.getFieldWithDefault(msg, 3, ""),
+indexOffset: jspb.Message.getFieldWithDefault(msg, 4, 0),
+maxTransactions: jspb.Message.getFieldWithDefault(msg, 5, 0)
   };
 
   if (includeInstance) {
@@ -8044,10 +8044,10 @@ proto.lnrpc.TransactionDetails.prototype.toObject = function(opt_includeInstance
  */
 proto.lnrpc.TransactionDetails.toObject = function(includeInstance, msg) {
   var f, obj = {
-    transactionsList: jspb.Message.toObjectList(msg.getTransactionsList(),
+transactionsList: jspb.Message.toObjectList(msg.getTransactionsList(),
     proto.lnrpc.Transaction.toObject, includeInstance),
-    lastIndex: jspb.Message.getFieldWithDefault(msg, 2, "0"),
-    firstIndex: jspb.Message.getFieldWithDefault(msg, 3, "0")
+lastIndex: jspb.Message.getFieldWithDefault(msg, 2, "0"),
+firstIndex: jspb.Message.getFieldWithDefault(msg, 3, "0")
   };
 
   if (includeInstance) {
@@ -8284,9 +8284,9 @@ proto.lnrpc.FeeLimit.prototype.toObject = function(opt_includeInstance) {
  */
 proto.lnrpc.FeeLimit.toObject = function(includeInstance, msg) {
   var f, obj = {
-    fixed: jspb.Message.getFieldWithDefault(msg, 1, "0"),
-    fixedMsat: jspb.Message.getFieldWithDefault(msg, 3, "0"),
-    percent: jspb.Message.getFieldWithDefault(msg, 2, "0")
+fixed: (f = jspb.Message.getField(msg, 1)) == null ? undefined : f,
+fixedMsat: (f = jspb.Message.getField(msg, 3)) == null ? undefined : f,
+percent: (f = jspb.Message.getField(msg, 2)) == null ? undefined : f
   };
 
   if (includeInstance) {
@@ -8528,22 +8528,22 @@ proto.lnrpc.ChannelAcceptRequest.prototype.toObject = function(opt_includeInstan
  */
 proto.lnrpc.ChannelAcceptRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    nodePubkey: msg.getNodePubkey_asB64(),
-    chainHash: msg.getChainHash_asB64(),
-    pendingChanId: msg.getPendingChanId_asB64(),
-    fundingAmt: jspb.Message.getFieldWithDefault(msg, 4, "0"),
-    pushAmt: jspb.Message.getFieldWithDefault(msg, 5, "0"),
-    dustLimit: jspb.Message.getFieldWithDefault(msg, 6, "0"),
-    maxValueInFlight: jspb.Message.getFieldWithDefault(msg, 7, "0"),
-    channelReserve: jspb.Message.getFieldWithDefault(msg, 8, "0"),
-    minHtlc: jspb.Message.getFieldWithDefault(msg, 9, "0"),
-    feePerKw: jspb.Message.getFieldWithDefault(msg, 10, "0"),
-    csvDelay: jspb.Message.getFieldWithDefault(msg, 11, 0),
-    maxAcceptedHtlcs: jspb.Message.getFieldWithDefault(msg, 12, 0),
-    channelFlags: jspb.Message.getFieldWithDefault(msg, 13, 0),
-    commitmentType: jspb.Message.getFieldWithDefault(msg, 14, 0),
-    wantsZeroConf: jspb.Message.getBooleanFieldWithDefault(msg, 15, false),
-    wantsScidAlias: jspb.Message.getBooleanFieldWithDefault(msg, 16, false)
+nodePubkey: msg.getNodePubkey_asB64(),
+chainHash: msg.getChainHash_asB64(),
+pendingChanId: msg.getPendingChanId_asB64(),
+fundingAmt: jspb.Message.getFieldWithDefault(msg, 4, "0"),
+pushAmt: jspb.Message.getFieldWithDefault(msg, 5, "0"),
+dustLimit: jspb.Message.getFieldWithDefault(msg, 6, "0"),
+maxValueInFlight: jspb.Message.getFieldWithDefault(msg, 7, "0"),
+channelReserve: jspb.Message.getFieldWithDefault(msg, 8, "0"),
+minHtlc: jspb.Message.getFieldWithDefault(msg, 9, "0"),
+feePerKw: jspb.Message.getFieldWithDefault(msg, 10, "0"),
+csvDelay: jspb.Message.getFieldWithDefault(msg, 11, 0),
+maxAcceptedHtlcs: jspb.Message.getFieldWithDefault(msg, 12, 0),
+channelFlags: jspb.Message.getFieldWithDefault(msg, 13, 0),
+commitmentType: jspb.Message.getFieldWithDefault(msg, 14, 0),
+wantsZeroConf: jspb.Message.getBooleanFieldWithDefault(msg, 15, false),
+wantsScidAlias: jspb.Message.getBooleanFieldWithDefault(msg, 16, false)
   };
 
   if (includeInstance) {
@@ -9180,17 +9180,17 @@ proto.lnrpc.ChannelAcceptResponse.prototype.toObject = function(opt_includeInsta
  */
 proto.lnrpc.ChannelAcceptResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    accept: jspb.Message.getBooleanFieldWithDefault(msg, 1, false),
-    pendingChanId: msg.getPendingChanId_asB64(),
-    error: jspb.Message.getFieldWithDefault(msg, 3, ""),
-    upfrontShutdown: jspb.Message.getFieldWithDefault(msg, 4, ""),
-    csvDelay: jspb.Message.getFieldWithDefault(msg, 5, 0),
-    reserveSat: jspb.Message.getFieldWithDefault(msg, 6, "0"),
-    inFlightMaxMsat: jspb.Message.getFieldWithDefault(msg, 7, "0"),
-    maxHtlcCount: jspb.Message.getFieldWithDefault(msg, 8, 0),
-    minHtlcIn: jspb.Message.getFieldWithDefault(msg, 9, "0"),
-    minAcceptDepth: jspb.Message.getFieldWithDefault(msg, 10, 0),
-    zeroConf: jspb.Message.getBooleanFieldWithDefault(msg, 11, false)
+accept: jspb.Message.getBooleanFieldWithDefault(msg, 1, false),
+pendingChanId: msg.getPendingChanId_asB64(),
+error: jspb.Message.getFieldWithDefault(msg, 3, ""),
+upfrontShutdown: jspb.Message.getFieldWithDefault(msg, 4, ""),
+csvDelay: jspb.Message.getFieldWithDefault(msg, 5, 0),
+reserveSat: jspb.Message.getFieldWithDefault(msg, 6, "0"),
+inFlightMaxMsat: jspb.Message.getFieldWithDefault(msg, 7, "0"),
+maxHtlcCount: jspb.Message.getFieldWithDefault(msg, 8, 0),
+minHtlcIn: jspb.Message.getFieldWithDefault(msg, 9, "0"),
+minAcceptDepth: jspb.Message.getFieldWithDefault(msg, 10, 0),
+zeroConf: jspb.Message.getBooleanFieldWithDefault(msg, 11, false)
   };
 
   if (includeInstance) {
@@ -9660,9 +9660,9 @@ proto.lnrpc.ChannelPoint.prototype.toObject = function(opt_includeInstance) {
  */
 proto.lnrpc.ChannelPoint.toObject = function(includeInstance, msg) {
   var f, obj = {
-    fundingTxidBytes: msg.getFundingTxidBytes_asB64(),
-    fundingTxidStr: jspb.Message.getFieldWithDefault(msg, 2, ""),
-    outputIndex: jspb.Message.getFieldWithDefault(msg, 3, 0)
+fundingTxidBytes: msg.getFundingTxidBytes_asB64(),
+fundingTxidStr: (f = jspb.Message.getField(msg, 2)) == null ? undefined : f,
+outputIndex: jspb.Message.getFieldWithDefault(msg, 3, 0)
   };
 
   if (includeInstance) {
@@ -9910,9 +9910,9 @@ proto.lnrpc.OutPoint.prototype.toObject = function(opt_includeInstance) {
  */
 proto.lnrpc.OutPoint.toObject = function(includeInstance, msg) {
   var f, obj = {
-    txidBytes: msg.getTxidBytes_asB64(),
-    txidStr: jspb.Message.getFieldWithDefault(msg, 2, ""),
-    outputIndex: jspb.Message.getFieldWithDefault(msg, 3, 0)
+txidBytes: msg.getTxidBytes_asB64(),
+txidStr: jspb.Message.getFieldWithDefault(msg, 2, ""),
+outputIndex: jspb.Message.getFieldWithDefault(msg, 3, 0)
   };
 
   if (includeInstance) {
@@ -10124,8 +10124,8 @@ proto.lnrpc.PreviousOutPoint.prototype.toObject = function(opt_includeInstance) 
  */
 proto.lnrpc.PreviousOutPoint.toObject = function(includeInstance, msg) {
   var f, obj = {
-    outpoint: jspb.Message.getFieldWithDefault(msg, 1, ""),
-    isOurOutput: jspb.Message.getBooleanFieldWithDefault(msg, 2, false)
+outpoint: jspb.Message.getFieldWithDefault(msg, 1, ""),
+isOurOutput: jspb.Message.getBooleanFieldWithDefault(msg, 2, false)
   };
 
   if (includeInstance) {
@@ -10284,8 +10284,8 @@ proto.lnrpc.LightningAddress.prototype.toObject = function(opt_includeInstance) 
  */
 proto.lnrpc.LightningAddress.toObject = function(includeInstance, msg) {
   var f, obj = {
-    pubkey: jspb.Message.getFieldWithDefault(msg, 1, ""),
-    host: jspb.Message.getFieldWithDefault(msg, 2, "")
+pubkey: jspb.Message.getFieldWithDefault(msg, 1, ""),
+host: jspb.Message.getFieldWithDefault(msg, 2, "")
   };
 
   if (includeInstance) {
@@ -10451,12 +10451,12 @@ proto.lnrpc.EstimateFeeRequest.prototype.toObject = function(opt_includeInstance
  */
 proto.lnrpc.EstimateFeeRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    addrtoamountMap: (f = msg.getAddrtoamountMap()) ? f.toObject(includeInstance, undefined) : [],
-    targetConf: jspb.Message.getFieldWithDefault(msg, 2, 0),
-    minConfs: jspb.Message.getFieldWithDefault(msg, 3, 0),
-    spendUnconfirmed: jspb.Message.getBooleanFieldWithDefault(msg, 4, false),
-    coinSelectionStrategy: jspb.Message.getFieldWithDefault(msg, 5, 0),
-    inputsList: jspb.Message.toObjectList(msg.getInputsList(),
+addrtoamountMap: (f = msg.getAddrtoamountMap()) ? f.toObject(includeInstance, undefined) : [],
+targetConf: jspb.Message.getFieldWithDefault(msg, 2, 0),
+minConfs: jspb.Message.getFieldWithDefault(msg, 3, 0),
+spendUnconfirmed: jspb.Message.getBooleanFieldWithDefault(msg, 4, false),
+coinSelectionStrategy: jspb.Message.getFieldWithDefault(msg, 5, 0),
+inputsList: jspb.Message.toObjectList(msg.getInputsList(),
     proto.lnrpc.OutPoint.toObject, includeInstance)
   };
 
@@ -10765,10 +10765,10 @@ proto.lnrpc.EstimateFeeResponse.prototype.toObject = function(opt_includeInstanc
  */
 proto.lnrpc.EstimateFeeResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    feeSat: jspb.Message.getFieldWithDefault(msg, 1, "0"),
-    feerateSatPerByte: jspb.Message.getFieldWithDefault(msg, 2, "0"),
-    satPerVbyte: jspb.Message.getFieldWithDefault(msg, 3, "0"),
-    inputsList: jspb.Message.toObjectList(msg.getInputsList(),
+feeSat: jspb.Message.getFieldWithDefault(msg, 1, "0"),
+feerateSatPerByte: jspb.Message.getFieldWithDefault(msg, 2, "0"),
+satPerVbyte: jspb.Message.getFieldWithDefault(msg, 3, "0"),
+inputsList: jspb.Message.toObjectList(msg.getInputsList(),
     proto.lnrpc.OutPoint.toObject, includeInstance)
   };
 
@@ -11008,14 +11008,14 @@ proto.lnrpc.SendManyRequest.prototype.toObject = function(opt_includeInstance) {
  */
 proto.lnrpc.SendManyRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    addrtoamountMap: (f = msg.getAddrtoamountMap()) ? f.toObject(includeInstance, undefined) : [],
-    targetConf: jspb.Message.getFieldWithDefault(msg, 3, 0),
-    satPerVbyte: jspb.Message.getFieldWithDefault(msg, 4, "0"),
-    satPerByte: jspb.Message.getFieldWithDefault(msg, 5, "0"),
-    label: jspb.Message.getFieldWithDefault(msg, 6, ""),
-    minConfs: jspb.Message.getFieldWithDefault(msg, 7, 0),
-    spendUnconfirmed: jspb.Message.getBooleanFieldWithDefault(msg, 8, false),
-    coinSelectionStrategy: jspb.Message.getFieldWithDefault(msg, 9, 0)
+addrtoamountMap: (f = msg.getAddrtoamountMap()) ? f.toObject(includeInstance, undefined) : [],
+targetConf: jspb.Message.getFieldWithDefault(msg, 3, 0),
+satPerVbyte: jspb.Message.getFieldWithDefault(msg, 4, "0"),
+satPerByte: jspb.Message.getFieldWithDefault(msg, 5, "0"),
+label: jspb.Message.getFieldWithDefault(msg, 6, ""),
+minConfs: jspb.Message.getFieldWithDefault(msg, 7, 0),
+spendUnconfirmed: jspb.Message.getBooleanFieldWithDefault(msg, 8, false),
+coinSelectionStrategy: jspb.Message.getFieldWithDefault(msg, 9, 0)
   };
 
   if (includeInstance) {
@@ -11352,7 +11352,7 @@ proto.lnrpc.SendManyResponse.prototype.toObject = function(opt_includeInstance) 
  */
 proto.lnrpc.SendManyResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    txid: jspb.Message.getFieldWithDefault(msg, 1, "")
+txid: jspb.Message.getFieldWithDefault(msg, 1, "")
   };
 
   if (includeInstance) {
@@ -11489,17 +11489,17 @@ proto.lnrpc.SendCoinsRequest.prototype.toObject = function(opt_includeInstance) 
  */
 proto.lnrpc.SendCoinsRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    addr: jspb.Message.getFieldWithDefault(msg, 1, ""),
-    amount: jspb.Message.getFieldWithDefault(msg, 2, "0"),
-    targetConf: jspb.Message.getFieldWithDefault(msg, 3, 0),
-    satPerVbyte: jspb.Message.getFieldWithDefault(msg, 4, "0"),
-    satPerByte: jspb.Message.getFieldWithDefault(msg, 5, "0"),
-    sendAll: jspb.Message.getBooleanFieldWithDefault(msg, 6, false),
-    label: jspb.Message.getFieldWithDefault(msg, 7, ""),
-    minConfs: jspb.Message.getFieldWithDefault(msg, 8, 0),
-    spendUnconfirmed: jspb.Message.getBooleanFieldWithDefault(msg, 9, false),
-    coinSelectionStrategy: jspb.Message.getFieldWithDefault(msg, 10, 0),
-    outpointsList: jspb.Message.toObjectList(msg.getOutpointsList(),
+addr: jspb.Message.getFieldWithDefault(msg, 1, ""),
+amount: jspb.Message.getFieldWithDefault(msg, 2, "0"),
+targetConf: jspb.Message.getFieldWithDefault(msg, 3, 0),
+satPerVbyte: jspb.Message.getFieldWithDefault(msg, 4, "0"),
+satPerByte: jspb.Message.getFieldWithDefault(msg, 5, "0"),
+sendAll: jspb.Message.getBooleanFieldWithDefault(msg, 6, false),
+label: jspb.Message.getFieldWithDefault(msg, 7, ""),
+minConfs: jspb.Message.getFieldWithDefault(msg, 8, 0),
+spendUnconfirmed: jspb.Message.getBooleanFieldWithDefault(msg, 9, false),
+coinSelectionStrategy: jspb.Message.getFieldWithDefault(msg, 10, 0),
+outpointsList: jspb.Message.toObjectList(msg.getOutpointsList(),
     proto.lnrpc.OutPoint.toObject, includeInstance)
   };
 
@@ -11942,7 +11942,7 @@ proto.lnrpc.SendCoinsResponse.prototype.toObject = function(opt_includeInstance)
  */
 proto.lnrpc.SendCoinsResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    txid: jspb.Message.getFieldWithDefault(msg, 1, "")
+txid: jspb.Message.getFieldWithDefault(msg, 1, "")
   };
 
   if (includeInstance) {
@@ -12072,9 +12072,9 @@ proto.lnrpc.ListUnspentRequest.prototype.toObject = function(opt_includeInstance
  */
 proto.lnrpc.ListUnspentRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    minConfs: jspb.Message.getFieldWithDefault(msg, 1, 0),
-    maxConfs: jspb.Message.getFieldWithDefault(msg, 2, 0),
-    account: jspb.Message.getFieldWithDefault(msg, 3, "")
+minConfs: jspb.Message.getFieldWithDefault(msg, 1, 0),
+maxConfs: jspb.Message.getFieldWithDefault(msg, 2, 0),
+account: jspb.Message.getFieldWithDefault(msg, 3, "")
   };
 
   if (includeInstance) {
@@ -12269,7 +12269,7 @@ proto.lnrpc.ListUnspentResponse.prototype.toObject = function(opt_includeInstanc
  */
 proto.lnrpc.ListUnspentResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    utxosList: jspb.Message.toObjectList(msg.getUtxosList(),
+utxosList: jspb.Message.toObjectList(msg.getUtxosList(),
     proto.lnrpc.Utxo.toObject, includeInstance)
   };
 
@@ -12422,8 +12422,8 @@ proto.lnrpc.NewAddressRequest.prototype.toObject = function(opt_includeInstance)
  */
 proto.lnrpc.NewAddressRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    type: jspb.Message.getFieldWithDefault(msg, 1, 0),
-    account: jspb.Message.getFieldWithDefault(msg, 2, "")
+type: jspb.Message.getFieldWithDefault(msg, 1, 0),
+account: jspb.Message.getFieldWithDefault(msg, 2, "")
   };
 
   if (includeInstance) {
@@ -12582,7 +12582,7 @@ proto.lnrpc.NewAddressResponse.prototype.toObject = function(opt_includeInstance
  */
 proto.lnrpc.NewAddressResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    address: jspb.Message.getFieldWithDefault(msg, 1, "")
+address: jspb.Message.getFieldWithDefault(msg, 1, "")
   };
 
   if (includeInstance) {
@@ -12712,8 +12712,8 @@ proto.lnrpc.SignMessageRequest.prototype.toObject = function(opt_includeInstance
  */
 proto.lnrpc.SignMessageRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    msg: msg.getMsg_asB64(),
-    singleHash: jspb.Message.getBooleanFieldWithDefault(msg, 2, false)
+msg: msg.getMsg_asB64(),
+singleHash: jspb.Message.getBooleanFieldWithDefault(msg, 2, false)
   };
 
   if (includeInstance) {
@@ -12896,7 +12896,7 @@ proto.lnrpc.SignMessageResponse.prototype.toObject = function(opt_includeInstanc
  */
 proto.lnrpc.SignMessageResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    signature: jspb.Message.getFieldWithDefault(msg, 1, "")
+signature: jspb.Message.getFieldWithDefault(msg, 1, "")
   };
 
   if (includeInstance) {
@@ -13026,8 +13026,8 @@ proto.lnrpc.VerifyMessageRequest.prototype.toObject = function(opt_includeInstan
  */
 proto.lnrpc.VerifyMessageRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    msg: msg.getMsg_asB64(),
-    signature: jspb.Message.getFieldWithDefault(msg, 2, "")
+msg: msg.getMsg_asB64(),
+signature: jspb.Message.getFieldWithDefault(msg, 2, "")
   };
 
   if (includeInstance) {
@@ -13210,8 +13210,8 @@ proto.lnrpc.VerifyMessageResponse.prototype.toObject = function(opt_includeInsta
  */
 proto.lnrpc.VerifyMessageResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    valid: jspb.Message.getBooleanFieldWithDefault(msg, 1, false),
-    pubkey: jspb.Message.getFieldWithDefault(msg, 2, "")
+valid: jspb.Message.getBooleanFieldWithDefault(msg, 1, false),
+pubkey: jspb.Message.getFieldWithDefault(msg, 2, "")
   };
 
   if (includeInstance) {
@@ -13370,9 +13370,9 @@ proto.lnrpc.ConnectPeerRequest.prototype.toObject = function(opt_includeInstance
  */
 proto.lnrpc.ConnectPeerRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    addr: (f = msg.getAddr()) && proto.lnrpc.LightningAddress.toObject(includeInstance, f),
-    perm: jspb.Message.getBooleanFieldWithDefault(msg, 2, false),
-    timeout: jspb.Message.getFieldWithDefault(msg, 3, "0")
+addr: (f = msg.getAddr()) && proto.lnrpc.LightningAddress.toObject(includeInstance, f),
+perm: jspb.Message.getBooleanFieldWithDefault(msg, 2, false),
+timeout: jspb.Message.getFieldWithDefault(msg, 3, "0")
   };
 
   if (includeInstance) {
@@ -13581,7 +13581,7 @@ proto.lnrpc.ConnectPeerResponse.prototype.toObject = function(opt_includeInstanc
  */
 proto.lnrpc.ConnectPeerResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    status: jspb.Message.getFieldWithDefault(msg, 1, "")
+status: jspb.Message.getFieldWithDefault(msg, 1, "")
   };
 
   if (includeInstance) {
@@ -13711,7 +13711,7 @@ proto.lnrpc.DisconnectPeerRequest.prototype.toObject = function(opt_includeInsta
  */
 proto.lnrpc.DisconnectPeerRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    pubKey: jspb.Message.getFieldWithDefault(msg, 1, "")
+pubKey: jspb.Message.getFieldWithDefault(msg, 1, "")
   };
 
   if (includeInstance) {
@@ -13841,7 +13841,7 @@ proto.lnrpc.DisconnectPeerResponse.prototype.toObject = function(opt_includeInst
  */
 proto.lnrpc.DisconnectPeerResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    status: jspb.Message.getFieldWithDefault(msg, 1, "")
+status: jspb.Message.getFieldWithDefault(msg, 1, "")
   };
 
   if (includeInstance) {
@@ -13971,14 +13971,14 @@ proto.lnrpc.HTLC.prototype.toObject = function(opt_includeInstance) {
  */
 proto.lnrpc.HTLC.toObject = function(includeInstance, msg) {
   var f, obj = {
-    incoming: jspb.Message.getBooleanFieldWithDefault(msg, 1, false),
-    amount: jspb.Message.getFieldWithDefault(msg, 2, "0"),
-    hashLock: msg.getHashLock_asB64(),
-    expirationHeight: jspb.Message.getFieldWithDefault(msg, 4, 0),
-    htlcIndex: jspb.Message.getFieldWithDefault(msg, 5, "0"),
-    forwardingChannel: jspb.Message.getFieldWithDefault(msg, 6, "0"),
-    forwardingHtlcIndex: jspb.Message.getFieldWithDefault(msg, 7, "0"),
-    lockedIn: jspb.Message.getBooleanFieldWithDefault(msg, 8, false)
+incoming: jspb.Message.getBooleanFieldWithDefault(msg, 1, false),
+amount: jspb.Message.getFieldWithDefault(msg, 2, "0"),
+hashLock: msg.getHashLock_asB64(),
+expirationHeight: jspb.Message.getFieldWithDefault(msg, 4, 0),
+htlcIndex: jspb.Message.getFieldWithDefault(msg, 5, "0"),
+forwardingChannel: jspb.Message.getFieldWithDefault(msg, 6, "0"),
+forwardingHtlcIndex: jspb.Message.getFieldWithDefault(msg, 7, "0"),
+lockedIn: jspb.Message.getBooleanFieldWithDefault(msg, 8, false)
   };
 
   if (includeInstance) {
@@ -14335,12 +14335,12 @@ proto.lnrpc.ChannelConstraints.prototype.toObject = function(opt_includeInstance
  */
 proto.lnrpc.ChannelConstraints.toObject = function(includeInstance, msg) {
   var f, obj = {
-    csvDelay: jspb.Message.getFieldWithDefault(msg, 1, 0),
-    chanReserveSat: jspb.Message.getFieldWithDefault(msg, 2, "0"),
-    dustLimitSat: jspb.Message.getFieldWithDefault(msg, 3, "0"),
-    maxPendingAmtMsat: jspb.Message.getFieldWithDefault(msg, 4, "0"),
-    minHtlcMsat: jspb.Message.getFieldWithDefault(msg, 5, "0"),
-    maxAcceptedHtlcs: jspb.Message.getFieldWithDefault(msg, 6, 0)
+csvDelay: jspb.Message.getFieldWithDefault(msg, 1, 0),
+chanReserveSat: jspb.Message.getFieldWithDefault(msg, 2, "0"),
+dustLimitSat: jspb.Message.getFieldWithDefault(msg, 3, "0"),
+maxPendingAmtMsat: jspb.Message.getFieldWithDefault(msg, 4, "0"),
+minHtlcMsat: jspb.Message.getFieldWithDefault(msg, 5, "0"),
+maxAcceptedHtlcs: jspb.Message.getFieldWithDefault(msg, 6, 0)
   };
 
   if (includeInstance) {
@@ -14622,44 +14622,44 @@ proto.lnrpc.Channel.prototype.toObject = function(opt_includeInstance) {
  */
 proto.lnrpc.Channel.toObject = function(includeInstance, msg) {
   var f, obj = {
-    active: jspb.Message.getBooleanFieldWithDefault(msg, 1, false),
-    remotePubkey: jspb.Message.getFieldWithDefault(msg, 2, ""),
-    channelPoint: jspb.Message.getFieldWithDefault(msg, 3, ""),
-    chanId: jspb.Message.getFieldWithDefault(msg, 4, "0"),
-    capacity: jspb.Message.getFieldWithDefault(msg, 5, "0"),
-    localBalance: jspb.Message.getFieldWithDefault(msg, 6, "0"),
-    remoteBalance: jspb.Message.getFieldWithDefault(msg, 7, "0"),
-    commitFee: jspb.Message.getFieldWithDefault(msg, 8, "0"),
-    commitWeight: jspb.Message.getFieldWithDefault(msg, 9, "0"),
-    feePerKw: jspb.Message.getFieldWithDefault(msg, 10, "0"),
-    unsettledBalance: jspb.Message.getFieldWithDefault(msg, 11, "0"),
-    totalSatoshisSent: jspb.Message.getFieldWithDefault(msg, 12, "0"),
-    totalSatoshisReceived: jspb.Message.getFieldWithDefault(msg, 13, "0"),
-    numUpdates: jspb.Message.getFieldWithDefault(msg, 14, "0"),
-    pendingHtlcsList: jspb.Message.toObjectList(msg.getPendingHtlcsList(),
+active: jspb.Message.getBooleanFieldWithDefault(msg, 1, false),
+remotePubkey: jspb.Message.getFieldWithDefault(msg, 2, ""),
+channelPoint: jspb.Message.getFieldWithDefault(msg, 3, ""),
+chanId: jspb.Message.getFieldWithDefault(msg, 4, "0"),
+capacity: jspb.Message.getFieldWithDefault(msg, 5, "0"),
+localBalance: jspb.Message.getFieldWithDefault(msg, 6, "0"),
+remoteBalance: jspb.Message.getFieldWithDefault(msg, 7, "0"),
+commitFee: jspb.Message.getFieldWithDefault(msg, 8, "0"),
+commitWeight: jspb.Message.getFieldWithDefault(msg, 9, "0"),
+feePerKw: jspb.Message.getFieldWithDefault(msg, 10, "0"),
+unsettledBalance: jspb.Message.getFieldWithDefault(msg, 11, "0"),
+totalSatoshisSent: jspb.Message.getFieldWithDefault(msg, 12, "0"),
+totalSatoshisReceived: jspb.Message.getFieldWithDefault(msg, 13, "0"),
+numUpdates: jspb.Message.getFieldWithDefault(msg, 14, "0"),
+pendingHtlcsList: jspb.Message.toObjectList(msg.getPendingHtlcsList(),
     proto.lnrpc.HTLC.toObject, includeInstance),
-    csvDelay: jspb.Message.getFieldWithDefault(msg, 16, 0),
-    pb_private: jspb.Message.getBooleanFieldWithDefault(msg, 17, false),
-    initiator: jspb.Message.getBooleanFieldWithDefault(msg, 18, false),
-    chanStatusFlags: jspb.Message.getFieldWithDefault(msg, 19, ""),
-    localChanReserveSat: jspb.Message.getFieldWithDefault(msg, 20, "0"),
-    remoteChanReserveSat: jspb.Message.getFieldWithDefault(msg, 21, "0"),
-    staticRemoteKey: jspb.Message.getBooleanFieldWithDefault(msg, 22, false),
-    commitmentType: jspb.Message.getFieldWithDefault(msg, 26, 0),
-    lifetime: jspb.Message.getFieldWithDefault(msg, 23, "0"),
-    uptime: jspb.Message.getFieldWithDefault(msg, 24, "0"),
-    closeAddress: jspb.Message.getFieldWithDefault(msg, 25, ""),
-    pushAmountSat: jspb.Message.getFieldWithDefault(msg, 27, "0"),
-    thawHeight: jspb.Message.getFieldWithDefault(msg, 28, 0),
-    localConstraints: (f = msg.getLocalConstraints()) && proto.lnrpc.ChannelConstraints.toObject(includeInstance, f),
-    remoteConstraints: (f = msg.getRemoteConstraints()) && proto.lnrpc.ChannelConstraints.toObject(includeInstance, f),
-    aliasScidsList: (f = jspb.Message.getRepeatedField(msg, 31)) == null ? undefined : f,
-    zeroConf: jspb.Message.getBooleanFieldWithDefault(msg, 32, false),
-    zeroConfConfirmedScid: jspb.Message.getFieldWithDefault(msg, 33, "0"),
-    peerAlias: jspb.Message.getFieldWithDefault(msg, 34, ""),
-    peerScidAlias: jspb.Message.getFieldWithDefault(msg, 35, "0"),
-    memo: jspb.Message.getFieldWithDefault(msg, 36, ""),
-    customChannelData: msg.getCustomChannelData_asB64()
+csvDelay: jspb.Message.getFieldWithDefault(msg, 16, 0),
+pb_private: jspb.Message.getBooleanFieldWithDefault(msg, 17, false),
+initiator: jspb.Message.getBooleanFieldWithDefault(msg, 18, false),
+chanStatusFlags: jspb.Message.getFieldWithDefault(msg, 19, ""),
+localChanReserveSat: jspb.Message.getFieldWithDefault(msg, 20, "0"),
+remoteChanReserveSat: jspb.Message.getFieldWithDefault(msg, 21, "0"),
+staticRemoteKey: jspb.Message.getBooleanFieldWithDefault(msg, 22, false),
+commitmentType: jspb.Message.getFieldWithDefault(msg, 26, 0),
+lifetime: jspb.Message.getFieldWithDefault(msg, 23, "0"),
+uptime: jspb.Message.getFieldWithDefault(msg, 24, "0"),
+closeAddress: jspb.Message.getFieldWithDefault(msg, 25, ""),
+pushAmountSat: jspb.Message.getFieldWithDefault(msg, 27, "0"),
+thawHeight: jspb.Message.getFieldWithDefault(msg, 28, 0),
+localConstraints: (f = msg.getLocalConstraints()) && proto.lnrpc.ChannelConstraints.toObject(includeInstance, f),
+remoteConstraints: (f = msg.getRemoteConstraints()) && proto.lnrpc.ChannelConstraints.toObject(includeInstance, f),
+aliasScidsList: (f = jspb.Message.getRepeatedField(msg, 31)) == null ? undefined : f,
+zeroConf: jspb.Message.getBooleanFieldWithDefault(msg, 32, false),
+zeroConfConfirmedScid: jspb.Message.getFieldWithDefault(msg, 33, "0"),
+peerAlias: jspb.Message.getFieldWithDefault(msg, 34, ""),
+peerScidAlias: jspb.Message.getFieldWithDefault(msg, 35, "0"),
+memo: jspb.Message.getFieldWithDefault(msg, 36, ""),
+customChannelData: msg.getCustomChannelData_asB64()
   };
 
   if (includeInstance) {
@@ -15942,12 +15942,12 @@ proto.lnrpc.ListChannelsRequest.prototype.toObject = function(opt_includeInstanc
  */
 proto.lnrpc.ListChannelsRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    activeOnly: jspb.Message.getBooleanFieldWithDefault(msg, 1, false),
-    inactiveOnly: jspb.Message.getBooleanFieldWithDefault(msg, 2, false),
-    publicOnly: jspb.Message.getBooleanFieldWithDefault(msg, 3, false),
-    privateOnly: jspb.Message.getBooleanFieldWithDefault(msg, 4, false),
-    peer: msg.getPeer_asB64(),
-    peerAliasLookup: jspb.Message.getBooleanFieldWithDefault(msg, 6, false)
+activeOnly: jspb.Message.getBooleanFieldWithDefault(msg, 1, false),
+inactiveOnly: jspb.Message.getBooleanFieldWithDefault(msg, 2, false),
+publicOnly: jspb.Message.getBooleanFieldWithDefault(msg, 3, false),
+privateOnly: jspb.Message.getBooleanFieldWithDefault(msg, 4, false),
+peer: msg.getPeer_asB64(),
+peerAliasLookup: jspb.Message.getBooleanFieldWithDefault(msg, 6, false)
   };
 
   if (includeInstance) {
@@ -16253,7 +16253,7 @@ proto.lnrpc.ListChannelsResponse.prototype.toObject = function(opt_includeInstan
  */
 proto.lnrpc.ListChannelsResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    channelsList: jspb.Message.toObjectList(msg.getChannelsList(),
+channelsList: jspb.Message.toObjectList(msg.getChannelsList(),
     proto.lnrpc.Channel.toObject, includeInstance)
   };
 
@@ -16413,8 +16413,8 @@ proto.lnrpc.AliasMap.prototype.toObject = function(opt_includeInstance) {
  */
 proto.lnrpc.AliasMap.toObject = function(includeInstance, msg) {
   var f, obj = {
-    baseScid: jspb.Message.getFieldWithDefault(msg, 1, "0"),
-    aliasesList: (f = jspb.Message.getRepeatedField(msg, 2)) == null ? undefined : f
+baseScid: jspb.Message.getFieldWithDefault(msg, 1, "0"),
+aliasesList: (f = jspb.Message.getRepeatedField(msg, 2)) == null ? undefined : f
   };
 
   if (includeInstance) {
@@ -16702,7 +16702,7 @@ proto.lnrpc.ListAliasesResponse.prototype.toObject = function(opt_includeInstanc
  */
 proto.lnrpc.ListAliasesResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    aliasMapsList: jspb.Message.toObjectList(msg.getAliasMapsList(),
+aliasMapsList: jspb.Message.toObjectList(msg.getAliasMapsList(),
     proto.lnrpc.AliasMap.toObject, includeInstance)
   };
 
@@ -16862,23 +16862,23 @@ proto.lnrpc.ChannelCloseSummary.prototype.toObject = function(opt_includeInstanc
  */
 proto.lnrpc.ChannelCloseSummary.toObject = function(includeInstance, msg) {
   var f, obj = {
-    channelPoint: jspb.Message.getFieldWithDefault(msg, 1, ""),
-    chanId: jspb.Message.getFieldWithDefault(msg, 2, "0"),
-    chainHash: jspb.Message.getFieldWithDefault(msg, 3, ""),
-    closingTxHash: jspb.Message.getFieldWithDefault(msg, 4, ""),
-    remotePubkey: jspb.Message.getFieldWithDefault(msg, 5, ""),
-    capacity: jspb.Message.getFieldWithDefault(msg, 6, "0"),
-    closeHeight: jspb.Message.getFieldWithDefault(msg, 7, 0),
-    settledBalance: jspb.Message.getFieldWithDefault(msg, 8, "0"),
-    timeLockedBalance: jspb.Message.getFieldWithDefault(msg, 9, "0"),
-    closeType: jspb.Message.getFieldWithDefault(msg, 10, 0),
-    openInitiator: jspb.Message.getFieldWithDefault(msg, 11, 0),
-    closeInitiator: jspb.Message.getFieldWithDefault(msg, 12, 0),
-    resolutionsList: jspb.Message.toObjectList(msg.getResolutionsList(),
+channelPoint: jspb.Message.getFieldWithDefault(msg, 1, ""),
+chanId: jspb.Message.getFieldWithDefault(msg, 2, "0"),
+chainHash: jspb.Message.getFieldWithDefault(msg, 3, ""),
+closingTxHash: jspb.Message.getFieldWithDefault(msg, 4, ""),
+remotePubkey: jspb.Message.getFieldWithDefault(msg, 5, ""),
+capacity: jspb.Message.getFieldWithDefault(msg, 6, "0"),
+closeHeight: jspb.Message.getFieldWithDefault(msg, 7, 0),
+settledBalance: jspb.Message.getFieldWithDefault(msg, 8, "0"),
+timeLockedBalance: jspb.Message.getFieldWithDefault(msg, 9, "0"),
+closeType: jspb.Message.getFieldWithDefault(msg, 10, 0),
+openInitiator: jspb.Message.getFieldWithDefault(msg, 11, 0),
+closeInitiator: jspb.Message.getFieldWithDefault(msg, 12, 0),
+resolutionsList: jspb.Message.toObjectList(msg.getResolutionsList(),
     proto.lnrpc.Resolution.toObject, includeInstance),
-    aliasScidsList: (f = jspb.Message.getRepeatedField(msg, 14)) == null ? undefined : f,
-    zeroConfConfirmedScid: jspb.Message.getFieldWithDefault(msg, 15, "0"),
-    customChannelData: msg.getCustomChannelData_asB64()
+aliasScidsList: (f = jspb.Message.getRepeatedField(msg, 14)) == null ? undefined : f,
+zeroConfConfirmedScid: jspb.Message.getFieldWithDefault(msg, 15, "0"),
+customChannelData: msg.getCustomChannelData_asB64()
   };
 
   if (includeInstance) {
@@ -17522,11 +17522,11 @@ proto.lnrpc.Resolution.prototype.toObject = function(opt_includeInstance) {
  */
 proto.lnrpc.Resolution.toObject = function(includeInstance, msg) {
   var f, obj = {
-    resolutionType: jspb.Message.getFieldWithDefault(msg, 1, 0),
-    outcome: jspb.Message.getFieldWithDefault(msg, 2, 0),
-    outpoint: (f = msg.getOutpoint()) && proto.lnrpc.OutPoint.toObject(includeInstance, f),
-    amountSat: jspb.Message.getFieldWithDefault(msg, 4, "0"),
-    sweepTxid: jspb.Message.getFieldWithDefault(msg, 5, "")
+resolutionType: jspb.Message.getFieldWithDefault(msg, 1, 0),
+outcome: jspb.Message.getFieldWithDefault(msg, 2, 0),
+outpoint: (f = msg.getOutpoint()) && proto.lnrpc.OutPoint.toObject(includeInstance, f),
+amountSat: jspb.Message.getFieldWithDefault(msg, 4, "0"),
+sweepTxid: jspb.Message.getFieldWithDefault(msg, 5, "")
   };
 
   if (includeInstance) {
@@ -17793,12 +17793,12 @@ proto.lnrpc.ClosedChannelsRequest.prototype.toObject = function(opt_includeInsta
  */
 proto.lnrpc.ClosedChannelsRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    cooperative: jspb.Message.getBooleanFieldWithDefault(msg, 1, false),
-    localForce: jspb.Message.getBooleanFieldWithDefault(msg, 2, false),
-    remoteForce: jspb.Message.getBooleanFieldWithDefault(msg, 3, false),
-    breach: jspb.Message.getBooleanFieldWithDefault(msg, 4, false),
-    fundingCanceled: jspb.Message.getBooleanFieldWithDefault(msg, 5, false),
-    abandoned: jspb.Message.getBooleanFieldWithDefault(msg, 6, false)
+cooperative: jspb.Message.getBooleanFieldWithDefault(msg, 1, false),
+localForce: jspb.Message.getBooleanFieldWithDefault(msg, 2, false),
+remoteForce: jspb.Message.getBooleanFieldWithDefault(msg, 3, false),
+breach: jspb.Message.getBooleanFieldWithDefault(msg, 4, false),
+fundingCanceled: jspb.Message.getBooleanFieldWithDefault(msg, 5, false),
+abandoned: jspb.Message.getBooleanFieldWithDefault(msg, 6, false)
   };
 
   if (includeInstance) {
@@ -18080,7 +18080,7 @@ proto.lnrpc.ClosedChannelsResponse.prototype.toObject = function(opt_includeInst
  */
 proto.lnrpc.ClosedChannelsResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    channelsList: jspb.Message.toObjectList(msg.getChannelsList(),
+channelsList: jspb.Message.toObjectList(msg.getChannelsList(),
     proto.lnrpc.ChannelCloseSummary.toObject, includeInstance)
   };
 
@@ -18240,21 +18240,21 @@ proto.lnrpc.Peer.prototype.toObject = function(opt_includeInstance) {
  */
 proto.lnrpc.Peer.toObject = function(includeInstance, msg) {
   var f, obj = {
-    pubKey: jspb.Message.getFieldWithDefault(msg, 1, ""),
-    address: jspb.Message.getFieldWithDefault(msg, 3, ""),
-    bytesSent: jspb.Message.getFieldWithDefault(msg, 4, "0"),
-    bytesRecv: jspb.Message.getFieldWithDefault(msg, 5, "0"),
-    satSent: jspb.Message.getFieldWithDefault(msg, 6, "0"),
-    satRecv: jspb.Message.getFieldWithDefault(msg, 7, "0"),
-    inbound: jspb.Message.getBooleanFieldWithDefault(msg, 8, false),
-    pingTime: jspb.Message.getFieldWithDefault(msg, 9, "0"),
-    syncType: jspb.Message.getFieldWithDefault(msg, 10, 0),
-    featuresMap: (f = msg.getFeaturesMap()) ? f.toObject(includeInstance, proto.lnrpc.Feature.toObject) : [],
-    errorsList: jspb.Message.toObjectList(msg.getErrorsList(),
+pubKey: jspb.Message.getFieldWithDefault(msg, 1, ""),
+address: jspb.Message.getFieldWithDefault(msg, 3, ""),
+bytesSent: jspb.Message.getFieldWithDefault(msg, 4, "0"),
+bytesRecv: jspb.Message.getFieldWithDefault(msg, 5, "0"),
+satSent: jspb.Message.getFieldWithDefault(msg, 6, "0"),
+satRecv: jspb.Message.getFieldWithDefault(msg, 7, "0"),
+inbound: jspb.Message.getBooleanFieldWithDefault(msg, 8, false),
+pingTime: jspb.Message.getFieldWithDefault(msg, 9, "0"),
+syncType: jspb.Message.getFieldWithDefault(msg, 10, 0),
+featuresMap: (f = msg.getFeaturesMap()) ? f.toObject(includeInstance, proto.lnrpc.Feature.toObject) : [],
+errorsList: jspb.Message.toObjectList(msg.getErrorsList(),
     proto.lnrpc.TimestampedError.toObject, includeInstance),
-    flapCount: jspb.Message.getFieldWithDefault(msg, 13, 0),
-    lastFlapNs: jspb.Message.getFieldWithDefault(msg, 14, "0"),
-    lastPingPayload: msg.getLastPingPayload_asB64()
+flapCount: jspb.Message.getFieldWithDefault(msg, 13, 0),
+lastFlapNs: jspb.Message.getFieldWithDefault(msg, 14, "0"),
+lastPingPayload: msg.getLastPingPayload_asB64()
   };
 
   if (includeInstance) {
@@ -18821,8 +18821,8 @@ proto.lnrpc.TimestampedError.prototype.toObject = function(opt_includeInstance) 
  */
 proto.lnrpc.TimestampedError.toObject = function(includeInstance, msg) {
   var f, obj = {
-    timestamp: jspb.Message.getFieldWithDefault(msg, 1, "0"),
-    error: jspb.Message.getFieldWithDefault(msg, 2, "")
+timestamp: jspb.Message.getFieldWithDefault(msg, 1, "0"),
+error: jspb.Message.getFieldWithDefault(msg, 2, "")
   };
 
   if (includeInstance) {
@@ -18981,7 +18981,7 @@ proto.lnrpc.ListPeersRequest.prototype.toObject = function(opt_includeInstance) 
  */
 proto.lnrpc.ListPeersRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    latestError: jspb.Message.getBooleanFieldWithDefault(msg, 1, false)
+latestError: jspb.Message.getBooleanFieldWithDefault(msg, 1, false)
   };
 
   if (includeInstance) {
@@ -19118,7 +19118,7 @@ proto.lnrpc.ListPeersResponse.prototype.toObject = function(opt_includeInstance)
  */
 proto.lnrpc.ListPeersResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    peersList: jspb.Message.toObjectList(msg.getPeersList(),
+peersList: jspb.Message.toObjectList(msg.getPeersList(),
     proto.lnrpc.Peer.toObject, includeInstance)
   };
 
@@ -19372,8 +19372,8 @@ proto.lnrpc.PeerEvent.prototype.toObject = function(opt_includeInstance) {
  */
 proto.lnrpc.PeerEvent.toObject = function(includeInstance, msg) {
   var f, obj = {
-    pubKey: jspb.Message.getFieldWithDefault(msg, 1, ""),
-    type: jspb.Message.getFieldWithDefault(msg, 2, 0)
+pubKey: jspb.Message.getFieldWithDefault(msg, 1, ""),
+type: jspb.Message.getFieldWithDefault(msg, 2, 0)
   };
 
   if (includeInstance) {
@@ -19648,29 +19648,29 @@ proto.lnrpc.GetInfoResponse.prototype.toObject = function(opt_includeInstance) {
  */
 proto.lnrpc.GetInfoResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    version: jspb.Message.getFieldWithDefault(msg, 14, ""),
-    commitHash: jspb.Message.getFieldWithDefault(msg, 20, ""),
-    identityPubkey: jspb.Message.getFieldWithDefault(msg, 1, ""),
-    alias: jspb.Message.getFieldWithDefault(msg, 2, ""),
-    color: jspb.Message.getFieldWithDefault(msg, 17, ""),
-    numPendingChannels: jspb.Message.getFieldWithDefault(msg, 3, 0),
-    numActiveChannels: jspb.Message.getFieldWithDefault(msg, 4, 0),
-    numInactiveChannels: jspb.Message.getFieldWithDefault(msg, 15, 0),
-    numPeers: jspb.Message.getFieldWithDefault(msg, 5, 0),
-    blockHeight: jspb.Message.getFieldWithDefault(msg, 6, 0),
-    blockHash: jspb.Message.getFieldWithDefault(msg, 8, ""),
-    bestHeaderTimestamp: jspb.Message.getFieldWithDefault(msg, 13, "0"),
-    syncedToChain: jspb.Message.getBooleanFieldWithDefault(msg, 9, false),
-    syncedToGraph: jspb.Message.getBooleanFieldWithDefault(msg, 18, false),
-    testnet: jspb.Message.getBooleanFieldWithDefault(msg, 10, false),
-    chainsList: jspb.Message.toObjectList(msg.getChainsList(),
+version: jspb.Message.getFieldWithDefault(msg, 14, ""),
+commitHash: jspb.Message.getFieldWithDefault(msg, 20, ""),
+identityPubkey: jspb.Message.getFieldWithDefault(msg, 1, ""),
+alias: jspb.Message.getFieldWithDefault(msg, 2, ""),
+color: jspb.Message.getFieldWithDefault(msg, 17, ""),
+numPendingChannels: jspb.Message.getFieldWithDefault(msg, 3, 0),
+numActiveChannels: jspb.Message.getFieldWithDefault(msg, 4, 0),
+numInactiveChannels: jspb.Message.getFieldWithDefault(msg, 15, 0),
+numPeers: jspb.Message.getFieldWithDefault(msg, 5, 0),
+blockHeight: jspb.Message.getFieldWithDefault(msg, 6, 0),
+blockHash: jspb.Message.getFieldWithDefault(msg, 8, ""),
+bestHeaderTimestamp: jspb.Message.getFieldWithDefault(msg, 13, "0"),
+syncedToChain: jspb.Message.getBooleanFieldWithDefault(msg, 9, false),
+syncedToGraph: jspb.Message.getBooleanFieldWithDefault(msg, 18, false),
+testnet: jspb.Message.getBooleanFieldWithDefault(msg, 10, false),
+chainsList: jspb.Message.toObjectList(msg.getChainsList(),
     proto.lnrpc.Chain.toObject, includeInstance),
-    urisList: (f = jspb.Message.getRepeatedField(msg, 12)) == null ? undefined : f,
-    featuresMap: (f = msg.getFeaturesMap()) ? f.toObject(includeInstance, proto.lnrpc.Feature.toObject) : [],
-    requireHtlcInterceptor: jspb.Message.getBooleanFieldWithDefault(msg, 21, false),
-    storeFinalHtlcResolutions: jspb.Message.getBooleanFieldWithDefault(msg, 22, false),
-    walletSynced: jspb.Message.getBooleanFieldWithDefault(msg, 23, false),
-    graphCacheStatus: jspb.Message.getFieldWithDefault(msg, 24, 0)
+urisList: (f = jspb.Message.getRepeatedField(msg, 12)) == null ? undefined : f,
+featuresMap: (f = msg.getFeaturesMap()) ? f.toObject(includeInstance, proto.lnrpc.Feature.toObject) : [],
+requireHtlcInterceptor: jspb.Message.getBooleanFieldWithDefault(msg, 21, false),
+storeFinalHtlcResolutions: jspb.Message.getBooleanFieldWithDefault(msg, 22, false),
+walletSynced: jspb.Message.getBooleanFieldWithDefault(msg, 23, false),
+graphCacheStatus: jspb.Message.getFieldWithDefault(msg, 24, 0)
   };
 
   if (includeInstance) {
@@ -20454,7 +20454,7 @@ proto.lnrpc.GetDebugInfoRequest.prototype.toObject = function(opt_includeInstanc
  */
 proto.lnrpc.GetDebugInfoRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    includeLog: jspb.Message.getBooleanFieldWithDefault(msg, 1, false)
+includeLog: jspb.Message.getBooleanFieldWithDefault(msg, 1, false)
   };
 
   if (includeInstance) {
@@ -20591,8 +20591,8 @@ proto.lnrpc.GetDebugInfoResponse.prototype.toObject = function(opt_includeInstan
  */
 proto.lnrpc.GetDebugInfoResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    configMap: (f = msg.getConfigMap()) ? f.toObject(includeInstance, undefined) : [],
-    logList: (f = jspb.Message.getRepeatedField(msg, 2)) == null ? undefined : f
+configMap: (f = msg.getConfigMap()) ? f.toObject(includeInstance, undefined) : [],
+logList: (f = jspb.Message.getRepeatedField(msg, 2)) == null ? undefined : f
   };
 
   if (includeInstance) {
@@ -20875,9 +20875,9 @@ proto.lnrpc.GetRecoveryInfoResponse.prototype.toObject = function(opt_includeIns
  */
 proto.lnrpc.GetRecoveryInfoResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    recoveryMode: jspb.Message.getBooleanFieldWithDefault(msg, 1, false),
-    recoveryFinished: jspb.Message.getBooleanFieldWithDefault(msg, 2, false),
-    progress: jspb.Message.getFloatingPointFieldWithDefault(msg, 3, 0.0)
+recoveryMode: jspb.Message.getBooleanFieldWithDefault(msg, 1, false),
+recoveryFinished: jspb.Message.getBooleanFieldWithDefault(msg, 2, false),
+progress: jspb.Message.getFloatingPointFieldWithDefault(msg, 3, 0.0)
   };
 
   if (includeInstance) {
@@ -21065,8 +21065,8 @@ proto.lnrpc.Chain.prototype.toObject = function(opt_includeInstance) {
  */
 proto.lnrpc.Chain.toObject = function(includeInstance, msg) {
   var f, obj = {
-    chain: jspb.Message.getFieldWithDefault(msg, 1, ""),
-    network: jspb.Message.getFieldWithDefault(msg, 2, "")
+chain: jspb.Message.getFieldWithDefault(msg, 1, ""),
+network: jspb.Message.getFieldWithDefault(msg, 2, "")
   };
 
   if (includeInstance) {
@@ -21225,7 +21225,7 @@ proto.lnrpc.ChannelOpenUpdate.prototype.toObject = function(opt_includeInstance)
  */
 proto.lnrpc.ChannelOpenUpdate.toObject = function(includeInstance, msg) {
   var f, obj = {
-    channelPoint: (f = msg.getChannelPoint()) && proto.lnrpc.ChannelPoint.toObject(includeInstance, f)
+channelPoint: (f = msg.getChannelPoint()) && proto.lnrpc.ChannelPoint.toObject(includeInstance, f)
   };
 
   if (includeInstance) {
@@ -21376,10 +21376,10 @@ proto.lnrpc.CloseOutput.prototype.toObject = function(opt_includeInstance) {
  */
 proto.lnrpc.CloseOutput.toObject = function(includeInstance, msg) {
   var f, obj = {
-    amountSat: jspb.Message.getFieldWithDefault(msg, 1, "0"),
-    pkScript: msg.getPkScript_asB64(),
-    isLocal: jspb.Message.getBooleanFieldWithDefault(msg, 3, false),
-    customChannelData: msg.getCustomChannelData_asB64()
+amountSat: jspb.Message.getFieldWithDefault(msg, 1, "0"),
+pkScript: msg.getPkScript_asB64(),
+isLocal: jspb.Message.getBooleanFieldWithDefault(msg, 3, false),
+customChannelData: msg.getCustomChannelData_asB64()
   };
 
   if (includeInstance) {
@@ -21651,11 +21651,11 @@ proto.lnrpc.ChannelCloseUpdate.prototype.toObject = function(opt_includeInstance
  */
 proto.lnrpc.ChannelCloseUpdate.toObject = function(includeInstance, msg) {
   var f, obj = {
-    closingTxid: msg.getClosingTxid_asB64(),
-    success: jspb.Message.getBooleanFieldWithDefault(msg, 2, false),
-    localCloseOutput: (f = msg.getLocalCloseOutput()) && proto.lnrpc.CloseOutput.toObject(includeInstance, f),
-    remoteCloseOutput: (f = msg.getRemoteCloseOutput()) && proto.lnrpc.CloseOutput.toObject(includeInstance, f),
-    additionalOutputsList: jspb.Message.toObjectList(msg.getAdditionalOutputsList(),
+closingTxid: msg.getClosingTxid_asB64(),
+success: jspb.Message.getBooleanFieldWithDefault(msg, 2, false),
+localCloseOutput: (f = msg.getLocalCloseOutput()) && proto.lnrpc.CloseOutput.toObject(includeInstance, f),
+remoteCloseOutput: (f = msg.getRemoteCloseOutput()) && proto.lnrpc.CloseOutput.toObject(includeInstance, f),
+additionalOutputsList: jspb.Message.toObjectList(msg.getAdditionalOutputsList(),
     proto.lnrpc.CloseOutput.toObject, includeInstance)
   };
 
@@ -21990,14 +21990,14 @@ proto.lnrpc.CloseChannelRequest.prototype.toObject = function(opt_includeInstanc
  */
 proto.lnrpc.CloseChannelRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    channelPoint: (f = msg.getChannelPoint()) && proto.lnrpc.ChannelPoint.toObject(includeInstance, f),
-    force: jspb.Message.getBooleanFieldWithDefault(msg, 2, false),
-    targetConf: jspb.Message.getFieldWithDefault(msg, 3, 0),
-    satPerByte: jspb.Message.getFieldWithDefault(msg, 4, "0"),
-    deliveryAddress: jspb.Message.getFieldWithDefault(msg, 5, ""),
-    satPerVbyte: jspb.Message.getFieldWithDefault(msg, 6, "0"),
-    maxFeePerVbyte: jspb.Message.getFieldWithDefault(msg, 7, "0"),
-    noWait: jspb.Message.getBooleanFieldWithDefault(msg, 8, false)
+channelPoint: (f = msg.getChannelPoint()) && proto.lnrpc.ChannelPoint.toObject(includeInstance, f),
+force: jspb.Message.getBooleanFieldWithDefault(msg, 2, false),
+targetConf: jspb.Message.getFieldWithDefault(msg, 3, 0),
+satPerByte: jspb.Message.getFieldWithDefault(msg, 4, "0"),
+deliveryAddress: jspb.Message.getFieldWithDefault(msg, 5, ""),
+satPerVbyte: jspb.Message.getFieldWithDefault(msg, 6, "0"),
+maxFeePerVbyte: jspb.Message.getFieldWithDefault(msg, 7, "0"),
+noWait: jspb.Message.getBooleanFieldWithDefault(msg, 8, false)
   };
 
   if (includeInstance) {
@@ -22378,9 +22378,9 @@ proto.lnrpc.CloseStatusUpdate.prototype.toObject = function(opt_includeInstance)
  */
 proto.lnrpc.CloseStatusUpdate.toObject = function(includeInstance, msg) {
   var f, obj = {
-    closePending: (f = msg.getClosePending()) && proto.lnrpc.PendingUpdate.toObject(includeInstance, f),
-    chanClose: (f = msg.getChanClose()) && proto.lnrpc.ChannelCloseUpdate.toObject(includeInstance, f),
-    closeInstant: (f = msg.getCloseInstant()) && proto.lnrpc.InstantUpdate.toObject(includeInstance, f)
+closePending: (f = msg.getClosePending()) && proto.lnrpc.PendingUpdate.toObject(includeInstance, f),
+chanClose: (f = msg.getChanClose()) && proto.lnrpc.ChannelCloseUpdate.toObject(includeInstance, f),
+closeInstant: (f = msg.getCloseInstant()) && proto.lnrpc.InstantUpdate.toObject(includeInstance, f)
   };
 
   if (includeInstance) {
@@ -22631,10 +22631,10 @@ proto.lnrpc.PendingUpdate.prototype.toObject = function(opt_includeInstance) {
  */
 proto.lnrpc.PendingUpdate.toObject = function(includeInstance, msg) {
   var f, obj = {
-    txid: msg.getTxid_asB64(),
-    outputIndex: jspb.Message.getFieldWithDefault(msg, 2, 0),
-    feePerVbyte: jspb.Message.getFieldWithDefault(msg, 3, "0"),
-    localCloseTx: jspb.Message.getBooleanFieldWithDefault(msg, 4, false)
+txid: msg.getTxid_asB64(),
+outputIndex: jspb.Message.getFieldWithDefault(msg, 2, 0),
+feePerVbyte: jspb.Message.getFieldWithDefault(msg, 3, "0"),
+localCloseTx: jspb.Message.getBooleanFieldWithDefault(msg, 4, false)
   };
 
   if (includeInstance) {
@@ -22875,7 +22875,7 @@ proto.lnrpc.InstantUpdate.prototype.toObject = function(opt_includeInstance) {
  */
 proto.lnrpc.InstantUpdate.toObject = function(includeInstance, msg) {
   var f, obj = {
-    numPendingHtlcs: jspb.Message.getFieldWithDefault(msg, 1, 0)
+numPendingHtlcs: jspb.Message.getFieldWithDefault(msg, 1, 0)
   };
 
   if (includeInstance) {
@@ -23005,9 +23005,9 @@ proto.lnrpc.ReadyForPsbtFunding.prototype.toObject = function(opt_includeInstanc
  */
 proto.lnrpc.ReadyForPsbtFunding.toObject = function(includeInstance, msg) {
   var f, obj = {
-    fundingAddress: jspb.Message.getFieldWithDefault(msg, 1, ""),
-    fundingAmount: jspb.Message.getFieldWithDefault(msg, 2, "0"),
-    psbt: msg.getPsbt_asB64()
+fundingAddress: jspb.Message.getFieldWithDefault(msg, 1, ""),
+fundingAmount: jspb.Message.getFieldWithDefault(msg, 2, "0"),
+psbt: msg.getPsbt_asB64()
   };
 
   if (includeInstance) {
@@ -23226,14 +23226,14 @@ proto.lnrpc.BatchOpenChannelRequest.prototype.toObject = function(opt_includeIns
  */
 proto.lnrpc.BatchOpenChannelRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    channelsList: jspb.Message.toObjectList(msg.getChannelsList(),
+channelsList: jspb.Message.toObjectList(msg.getChannelsList(),
     proto.lnrpc.BatchOpenChannel.toObject, includeInstance),
-    targetConf: jspb.Message.getFieldWithDefault(msg, 2, 0),
-    satPerVbyte: jspb.Message.getFieldWithDefault(msg, 3, "0"),
-    minConfs: jspb.Message.getFieldWithDefault(msg, 4, 0),
-    spendUnconfirmed: jspb.Message.getBooleanFieldWithDefault(msg, 5, false),
-    label: jspb.Message.getFieldWithDefault(msg, 6, ""),
-    coinSelectionStrategy: jspb.Message.getFieldWithDefault(msg, 7, 0)
+targetConf: jspb.Message.getFieldWithDefault(msg, 2, 0),
+satPerVbyte: jspb.Message.getFieldWithDefault(msg, 3, "0"),
+minConfs: jspb.Message.getFieldWithDefault(msg, 4, 0),
+spendUnconfirmed: jspb.Message.getBooleanFieldWithDefault(msg, 5, false),
+label: jspb.Message.getFieldWithDefault(msg, 6, ""),
+coinSelectionStrategy: jspb.Message.getFieldWithDefault(msg, 7, 0)
   };
 
   if (includeInstance) {
@@ -23559,26 +23559,26 @@ proto.lnrpc.BatchOpenChannel.prototype.toObject = function(opt_includeInstance) 
  */
 proto.lnrpc.BatchOpenChannel.toObject = function(includeInstance, msg) {
   var f, obj = {
-    nodePubkey: msg.getNodePubkey_asB64(),
-    localFundingAmount: jspb.Message.getFieldWithDefault(msg, 2, "0"),
-    pushSat: jspb.Message.getFieldWithDefault(msg, 3, "0"),
-    pb_private: jspb.Message.getBooleanFieldWithDefault(msg, 4, false),
-    minHtlcMsat: jspb.Message.getFieldWithDefault(msg, 5, "0"),
-    remoteCsvDelay: jspb.Message.getFieldWithDefault(msg, 6, 0),
-    closeAddress: jspb.Message.getFieldWithDefault(msg, 7, ""),
-    pendingChanId: msg.getPendingChanId_asB64(),
-    commitmentType: jspb.Message.getFieldWithDefault(msg, 9, 0),
-    remoteMaxValueInFlightMsat: jspb.Message.getFieldWithDefault(msg, 10, "0"),
-    remoteMaxHtlcs: jspb.Message.getFieldWithDefault(msg, 11, 0),
-    maxLocalCsv: jspb.Message.getFieldWithDefault(msg, 12, 0),
-    zeroConf: jspb.Message.getBooleanFieldWithDefault(msg, 13, false),
-    scidAlias: jspb.Message.getBooleanFieldWithDefault(msg, 14, false),
-    baseFee: jspb.Message.getFieldWithDefault(msg, 15, "0"),
-    feeRate: jspb.Message.getFieldWithDefault(msg, 16, "0"),
-    useBaseFee: jspb.Message.getBooleanFieldWithDefault(msg, 17, false),
-    useFeeRate: jspb.Message.getBooleanFieldWithDefault(msg, 18, false),
-    remoteChanReserveSat: jspb.Message.getFieldWithDefault(msg, 19, "0"),
-    memo: jspb.Message.getFieldWithDefault(msg, 20, "")
+nodePubkey: msg.getNodePubkey_asB64(),
+localFundingAmount: jspb.Message.getFieldWithDefault(msg, 2, "0"),
+pushSat: jspb.Message.getFieldWithDefault(msg, 3, "0"),
+pb_private: jspb.Message.getBooleanFieldWithDefault(msg, 4, false),
+minHtlcMsat: jspb.Message.getFieldWithDefault(msg, 5, "0"),
+remoteCsvDelay: jspb.Message.getFieldWithDefault(msg, 6, 0),
+closeAddress: jspb.Message.getFieldWithDefault(msg, 7, ""),
+pendingChanId: msg.getPendingChanId_asB64(),
+commitmentType: jspb.Message.getFieldWithDefault(msg, 9, 0),
+remoteMaxValueInFlightMsat: jspb.Message.getFieldWithDefault(msg, 10, "0"),
+remoteMaxHtlcs: jspb.Message.getFieldWithDefault(msg, 11, 0),
+maxLocalCsv: jspb.Message.getFieldWithDefault(msg, 12, 0),
+zeroConf: jspb.Message.getBooleanFieldWithDefault(msg, 13, false),
+scidAlias: jspb.Message.getBooleanFieldWithDefault(msg, 14, false),
+baseFee: jspb.Message.getFieldWithDefault(msg, 15, "0"),
+feeRate: jspb.Message.getFieldWithDefault(msg, 16, "0"),
+useBaseFee: jspb.Message.getBooleanFieldWithDefault(msg, 17, false),
+useFeeRate: jspb.Message.getBooleanFieldWithDefault(msg, 18, false),
+remoteChanReserveSat: jspb.Message.getFieldWithDefault(msg, 19, "0"),
+memo: jspb.Message.getFieldWithDefault(msg, 20, "")
   };
 
   if (includeInstance) {
@@ -24314,7 +24314,7 @@ proto.lnrpc.BatchOpenChannelResponse.prototype.toObject = function(opt_includeIn
  */
 proto.lnrpc.BatchOpenChannelResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    pendingChannelsList: jspb.Message.toObjectList(msg.getPendingChannelsList(),
+pendingChannelsList: jspb.Message.toObjectList(msg.getPendingChannelsList(),
     proto.lnrpc.PendingUpdate.toObject, includeInstance)
   };
 
@@ -24474,34 +24474,34 @@ proto.lnrpc.OpenChannelRequest.prototype.toObject = function(opt_includeInstance
  */
 proto.lnrpc.OpenChannelRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    satPerVbyte: jspb.Message.getFieldWithDefault(msg, 1, "0"),
-    nodePubkey: msg.getNodePubkey_asB64(),
-    nodePubkeyString: jspb.Message.getFieldWithDefault(msg, 3, ""),
-    localFundingAmount: jspb.Message.getFieldWithDefault(msg, 4, "0"),
-    pushSat: jspb.Message.getFieldWithDefault(msg, 5, "0"),
-    targetConf: jspb.Message.getFieldWithDefault(msg, 6, 0),
-    satPerByte: jspb.Message.getFieldWithDefault(msg, 7, "0"),
-    pb_private: jspb.Message.getBooleanFieldWithDefault(msg, 8, false),
-    minHtlcMsat: jspb.Message.getFieldWithDefault(msg, 9, "0"),
-    remoteCsvDelay: jspb.Message.getFieldWithDefault(msg, 10, 0),
-    minConfs: jspb.Message.getFieldWithDefault(msg, 11, 0),
-    spendUnconfirmed: jspb.Message.getBooleanFieldWithDefault(msg, 12, false),
-    closeAddress: jspb.Message.getFieldWithDefault(msg, 13, ""),
-    fundingShim: (f = msg.getFundingShim()) && proto.lnrpc.FundingShim.toObject(includeInstance, f),
-    remoteMaxValueInFlightMsat: jspb.Message.getFieldWithDefault(msg, 15, "0"),
-    remoteMaxHtlcs: jspb.Message.getFieldWithDefault(msg, 16, 0),
-    maxLocalCsv: jspb.Message.getFieldWithDefault(msg, 17, 0),
-    commitmentType: jspb.Message.getFieldWithDefault(msg, 18, 0),
-    zeroConf: jspb.Message.getBooleanFieldWithDefault(msg, 19, false),
-    scidAlias: jspb.Message.getBooleanFieldWithDefault(msg, 20, false),
-    baseFee: jspb.Message.getFieldWithDefault(msg, 21, "0"),
-    feeRate: jspb.Message.getFieldWithDefault(msg, 22, "0"),
-    useBaseFee: jspb.Message.getBooleanFieldWithDefault(msg, 23, false),
-    useFeeRate: jspb.Message.getBooleanFieldWithDefault(msg, 24, false),
-    remoteChanReserveSat: jspb.Message.getFieldWithDefault(msg, 25, "0"),
-    fundMax: jspb.Message.getBooleanFieldWithDefault(msg, 26, false),
-    memo: jspb.Message.getFieldWithDefault(msg, 27, ""),
-    outpointsList: jspb.Message.toObjectList(msg.getOutpointsList(),
+satPerVbyte: jspb.Message.getFieldWithDefault(msg, 1, "0"),
+nodePubkey: msg.getNodePubkey_asB64(),
+nodePubkeyString: jspb.Message.getFieldWithDefault(msg, 3, ""),
+localFundingAmount: jspb.Message.getFieldWithDefault(msg, 4, "0"),
+pushSat: jspb.Message.getFieldWithDefault(msg, 5, "0"),
+targetConf: jspb.Message.getFieldWithDefault(msg, 6, 0),
+satPerByte: jspb.Message.getFieldWithDefault(msg, 7, "0"),
+pb_private: jspb.Message.getBooleanFieldWithDefault(msg, 8, false),
+minHtlcMsat: jspb.Message.getFieldWithDefault(msg, 9, "0"),
+remoteCsvDelay: jspb.Message.getFieldWithDefault(msg, 10, 0),
+minConfs: jspb.Message.getFieldWithDefault(msg, 11, 0),
+spendUnconfirmed: jspb.Message.getBooleanFieldWithDefault(msg, 12, false),
+closeAddress: jspb.Message.getFieldWithDefault(msg, 13, ""),
+fundingShim: (f = msg.getFundingShim()) && proto.lnrpc.FundingShim.toObject(includeInstance, f),
+remoteMaxValueInFlightMsat: jspb.Message.getFieldWithDefault(msg, 15, "0"),
+remoteMaxHtlcs: jspb.Message.getFieldWithDefault(msg, 16, 0),
+maxLocalCsv: jspb.Message.getFieldWithDefault(msg, 17, 0),
+commitmentType: jspb.Message.getFieldWithDefault(msg, 18, 0),
+zeroConf: jspb.Message.getBooleanFieldWithDefault(msg, 19, false),
+scidAlias: jspb.Message.getBooleanFieldWithDefault(msg, 20, false),
+baseFee: jspb.Message.getFieldWithDefault(msg, 21, "0"),
+feeRate: jspb.Message.getFieldWithDefault(msg, 22, "0"),
+useBaseFee: jspb.Message.getBooleanFieldWithDefault(msg, 23, false),
+useFeeRate: jspb.Message.getBooleanFieldWithDefault(msg, 24, false),
+remoteChanReserveSat: jspb.Message.getFieldWithDefault(msg, 25, "0"),
+fundMax: jspb.Message.getBooleanFieldWithDefault(msg, 26, false),
+memo: jspb.Message.getFieldWithDefault(msg, 27, ""),
+outpointsList: jspb.Message.toObjectList(msg.getOutpointsList(),
     proto.lnrpc.OutPoint.toObject, includeInstance)
   };
 
@@ -25509,10 +25509,10 @@ proto.lnrpc.OpenStatusUpdate.prototype.toObject = function(opt_includeInstance) 
  */
 proto.lnrpc.OpenStatusUpdate.toObject = function(includeInstance, msg) {
   var f, obj = {
-    chanPending: (f = msg.getChanPending()) && proto.lnrpc.PendingUpdate.toObject(includeInstance, f),
-    chanOpen: (f = msg.getChanOpen()) && proto.lnrpc.ChannelOpenUpdate.toObject(includeInstance, f),
-    psbtFund: (f = msg.getPsbtFund()) && proto.lnrpc.ReadyForPsbtFunding.toObject(includeInstance, f),
-    pendingChanId: msg.getPendingChanId_asB64()
+chanPending: (f = msg.getChanPending()) && proto.lnrpc.PendingUpdate.toObject(includeInstance, f),
+chanOpen: (f = msg.getChanOpen()) && proto.lnrpc.ChannelOpenUpdate.toObject(includeInstance, f),
+psbtFund: (f = msg.getPsbtFund()) && proto.lnrpc.ReadyForPsbtFunding.toObject(includeInstance, f),
+pendingChanId: msg.getPendingChanId_asB64()
   };
 
   if (includeInstance) {
@@ -25816,8 +25816,8 @@ proto.lnrpc.KeyLocator.prototype.toObject = function(opt_includeInstance) {
  */
 proto.lnrpc.KeyLocator.toObject = function(includeInstance, msg) {
   var f, obj = {
-    keyFamily: jspb.Message.getFieldWithDefault(msg, 1, 0),
-    keyIndex: jspb.Message.getFieldWithDefault(msg, 2, 0)
+keyFamily: jspb.Message.getFieldWithDefault(msg, 1, 0),
+keyIndex: jspb.Message.getFieldWithDefault(msg, 2, 0)
   };
 
   if (includeInstance) {
@@ -25976,8 +25976,8 @@ proto.lnrpc.KeyDescriptor.prototype.toObject = function(opt_includeInstance) {
  */
 proto.lnrpc.KeyDescriptor.toObject = function(includeInstance, msg) {
   var f, obj = {
-    rawKeyBytes: msg.getRawKeyBytes_asB64(),
-    keyLoc: (f = msg.getKeyLoc()) && proto.lnrpc.KeyLocator.toObject(includeInstance, f)
+rawKeyBytes: msg.getRawKeyBytes_asB64(),
+keyLoc: (f = msg.getKeyLoc()) && proto.lnrpc.KeyLocator.toObject(includeInstance, f)
   };
 
   if (includeInstance) {
@@ -26181,13 +26181,13 @@ proto.lnrpc.ChanPointShim.prototype.toObject = function(opt_includeInstance) {
  */
 proto.lnrpc.ChanPointShim.toObject = function(includeInstance, msg) {
   var f, obj = {
-    amt: jspb.Message.getFieldWithDefault(msg, 1, "0"),
-    chanPoint: (f = msg.getChanPoint()) && proto.lnrpc.ChannelPoint.toObject(includeInstance, f),
-    localKey: (f = msg.getLocalKey()) && proto.lnrpc.KeyDescriptor.toObject(includeInstance, f),
-    remoteKey: msg.getRemoteKey_asB64(),
-    pendingChanId: msg.getPendingChanId_asB64(),
-    thawHeight: jspb.Message.getFieldWithDefault(msg, 6, 0),
-    musig2: jspb.Message.getBooleanFieldWithDefault(msg, 7, false)
+amt: jspb.Message.getFieldWithDefault(msg, 1, "0"),
+chanPoint: (f = msg.getChanPoint()) && proto.lnrpc.ChannelPoint.toObject(includeInstance, f),
+localKey: (f = msg.getLocalKey()) && proto.lnrpc.KeyDescriptor.toObject(includeInstance, f),
+remoteKey: msg.getRemoteKey_asB64(),
+pendingChanId: msg.getPendingChanId_asB64(),
+thawHeight: jspb.Message.getFieldWithDefault(msg, 6, 0),
+musig2: jspb.Message.getBooleanFieldWithDefault(msg, 7, false)
   };
 
   if (includeInstance) {
@@ -26581,9 +26581,9 @@ proto.lnrpc.PsbtShim.prototype.toObject = function(opt_includeInstance) {
  */
 proto.lnrpc.PsbtShim.toObject = function(includeInstance, msg) {
   var f, obj = {
-    pendingChanId: msg.getPendingChanId_asB64(),
-    basePsbt: msg.getBasePsbt_asB64(),
-    noPublish: jspb.Message.getBooleanFieldWithDefault(msg, 3, false)
+pendingChanId: msg.getPendingChanId_asB64(),
+basePsbt: msg.getBasePsbt_asB64(),
+noPublish: jspb.Message.getBooleanFieldWithDefault(msg, 3, false)
   };
 
   if (includeInstance) {
@@ -26845,8 +26845,8 @@ proto.lnrpc.FundingShim.prototype.toObject = function(opt_includeInstance) {
  */
 proto.lnrpc.FundingShim.toObject = function(includeInstance, msg) {
   var f, obj = {
-    chanPointShim: (f = msg.getChanPointShim()) && proto.lnrpc.ChanPointShim.toObject(includeInstance, f),
-    psbtShim: (f = msg.getPsbtShim()) && proto.lnrpc.PsbtShim.toObject(includeInstance, f)
+chanPointShim: (f = msg.getChanPointShim()) && proto.lnrpc.ChanPointShim.toObject(includeInstance, f),
+psbtShim: (f = msg.getPsbtShim()) && proto.lnrpc.PsbtShim.toObject(includeInstance, f)
   };
 
   if (includeInstance) {
@@ -27047,7 +27047,7 @@ proto.lnrpc.FundingShimCancel.prototype.toObject = function(opt_includeInstance)
  */
 proto.lnrpc.FundingShimCancel.toObject = function(includeInstance, msg) {
   var f, obj = {
-    pendingChanId: msg.getPendingChanId_asB64()
+pendingChanId: msg.getPendingChanId_asB64()
   };
 
   if (includeInstance) {
@@ -27201,9 +27201,9 @@ proto.lnrpc.FundingPsbtVerify.prototype.toObject = function(opt_includeInstance)
  */
 proto.lnrpc.FundingPsbtVerify.toObject = function(includeInstance, msg) {
   var f, obj = {
-    fundedPsbt: msg.getFundedPsbt_asB64(),
-    pendingChanId: msg.getPendingChanId_asB64(),
-    skipFinalize: jspb.Message.getBooleanFieldWithDefault(msg, 3, false)
+fundedPsbt: msg.getFundedPsbt_asB64(),
+pendingChanId: msg.getPendingChanId_asB64(),
+skipFinalize: jspb.Message.getBooleanFieldWithDefault(msg, 3, false)
   };
 
   if (includeInstance) {
@@ -27439,9 +27439,9 @@ proto.lnrpc.FundingPsbtFinalize.prototype.toObject = function(opt_includeInstanc
  */
 proto.lnrpc.FundingPsbtFinalize.toObject = function(includeInstance, msg) {
   var f, obj = {
-    signedPsbt: msg.getSignedPsbt_asB64(),
-    pendingChanId: msg.getPendingChanId_asB64(),
-    finalRawTx: msg.getFinalRawTx_asB64()
+signedPsbt: msg.getSignedPsbt_asB64(),
+pendingChanId: msg.getPendingChanId_asB64(),
+finalRawTx: msg.getFinalRawTx_asB64()
   };
 
   if (includeInstance) {
@@ -27729,10 +27729,10 @@ proto.lnrpc.FundingTransitionMsg.prototype.toObject = function(opt_includeInstan
  */
 proto.lnrpc.FundingTransitionMsg.toObject = function(includeInstance, msg) {
   var f, obj = {
-    shimRegister: (f = msg.getShimRegister()) && proto.lnrpc.FundingShim.toObject(includeInstance, f),
-    shimCancel: (f = msg.getShimCancel()) && proto.lnrpc.FundingShimCancel.toObject(includeInstance, f),
-    psbtVerify: (f = msg.getPsbtVerify()) && proto.lnrpc.FundingPsbtVerify.toObject(includeInstance, f),
-    psbtFinalize: (f = msg.getPsbtFinalize()) && proto.lnrpc.FundingPsbtFinalize.toObject(includeInstance, f)
+shimRegister: (f = msg.getShimRegister()) && proto.lnrpc.FundingShim.toObject(includeInstance, f),
+shimCancel: (f = msg.getShimCancel()) && proto.lnrpc.FundingShimCancel.toObject(includeInstance, f),
+psbtVerify: (f = msg.getPsbtVerify()) && proto.lnrpc.FundingPsbtVerify.toObject(includeInstance, f),
+psbtFinalize: (f = msg.getPsbtFinalize()) && proto.lnrpc.FundingPsbtFinalize.toObject(includeInstance, f)
   };
 
   if (includeInstance) {
@@ -28134,12 +28134,12 @@ proto.lnrpc.PendingHTLC.prototype.toObject = function(opt_includeInstance) {
  */
 proto.lnrpc.PendingHTLC.toObject = function(includeInstance, msg) {
   var f, obj = {
-    incoming: jspb.Message.getBooleanFieldWithDefault(msg, 1, false),
-    amount: jspb.Message.getFieldWithDefault(msg, 2, "0"),
-    outpoint: jspb.Message.getFieldWithDefault(msg, 3, ""),
-    maturityHeight: jspb.Message.getFieldWithDefault(msg, 4, 0),
-    blocksTilMaturity: jspb.Message.getFieldWithDefault(msg, 5, 0),
-    stage: jspb.Message.getFieldWithDefault(msg, 6, 0)
+incoming: jspb.Message.getBooleanFieldWithDefault(msg, 1, false),
+amount: jspb.Message.getFieldWithDefault(msg, 2, "0"),
+outpoint: jspb.Message.getFieldWithDefault(msg, 3, ""),
+maturityHeight: jspb.Message.getFieldWithDefault(msg, 4, 0),
+blocksTilMaturity: jspb.Message.getFieldWithDefault(msg, 5, 0),
+stage: jspb.Message.getFieldWithDefault(msg, 6, 0)
   };
 
   if (includeInstance) {
@@ -28414,7 +28414,7 @@ proto.lnrpc.PendingChannelsRequest.prototype.toObject = function(opt_includeInst
  */
 proto.lnrpc.PendingChannelsRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    includeRawTx: jspb.Message.getBooleanFieldWithDefault(msg, 1, false)
+includeRawTx: jspb.Message.getBooleanFieldWithDefault(msg, 1, false)
   };
 
   if (includeInstance) {
@@ -28551,14 +28551,14 @@ proto.lnrpc.PendingChannelsResponse.prototype.toObject = function(opt_includeIns
  */
 proto.lnrpc.PendingChannelsResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    totalLimboBalance: jspb.Message.getFieldWithDefault(msg, 1, "0"),
-    pendingOpenChannelsList: jspb.Message.toObjectList(msg.getPendingOpenChannelsList(),
+totalLimboBalance: jspb.Message.getFieldWithDefault(msg, 1, "0"),
+pendingOpenChannelsList: jspb.Message.toObjectList(msg.getPendingOpenChannelsList(),
     proto.lnrpc.PendingChannelsResponse.PendingOpenChannel.toObject, includeInstance),
-    pendingClosingChannelsList: jspb.Message.toObjectList(msg.getPendingClosingChannelsList(),
+pendingClosingChannelsList: jspb.Message.toObjectList(msg.getPendingClosingChannelsList(),
     proto.lnrpc.PendingChannelsResponse.ClosedChannel.toObject, includeInstance),
-    pendingForceClosingChannelsList: jspb.Message.toObjectList(msg.getPendingForceClosingChannelsList(),
+pendingForceClosingChannelsList: jspb.Message.toObjectList(msg.getPendingForceClosingChannelsList(),
     proto.lnrpc.PendingChannelsResponse.ForceClosedChannel.toObject, includeInstance),
-    waitingCloseChannelsList: jspb.Message.toObjectList(msg.getWaitingCloseChannelsList(),
+waitingCloseChannelsList: jspb.Message.toObjectList(msg.getWaitingCloseChannelsList(),
     proto.lnrpc.PendingChannelsResponse.WaitingCloseChannel.toObject, includeInstance)
   };
 
@@ -28723,20 +28723,20 @@ proto.lnrpc.PendingChannelsResponse.PendingChannel.prototype.toObject = function
  */
 proto.lnrpc.PendingChannelsResponse.PendingChannel.toObject = function(includeInstance, msg) {
   var f, obj = {
-    remoteNodePub: jspb.Message.getFieldWithDefault(msg, 1, ""),
-    channelPoint: jspb.Message.getFieldWithDefault(msg, 2, ""),
-    capacity: jspb.Message.getFieldWithDefault(msg, 3, "0"),
-    localBalance: jspb.Message.getFieldWithDefault(msg, 4, "0"),
-    remoteBalance: jspb.Message.getFieldWithDefault(msg, 5, "0"),
-    localChanReserveSat: jspb.Message.getFieldWithDefault(msg, 6, "0"),
-    remoteChanReserveSat: jspb.Message.getFieldWithDefault(msg, 7, "0"),
-    initiator: jspb.Message.getFieldWithDefault(msg, 8, 0),
-    commitmentType: jspb.Message.getFieldWithDefault(msg, 9, 0),
-    numForwardingPackages: jspb.Message.getFieldWithDefault(msg, 10, "0"),
-    chanStatusFlags: jspb.Message.getFieldWithDefault(msg, 11, ""),
-    pb_private: jspb.Message.getBooleanFieldWithDefault(msg, 12, false),
-    memo: jspb.Message.getFieldWithDefault(msg, 13, ""),
-    customChannelData: msg.getCustomChannelData_asB64()
+remoteNodePub: jspb.Message.getFieldWithDefault(msg, 1, ""),
+channelPoint: jspb.Message.getFieldWithDefault(msg, 2, ""),
+capacity: jspb.Message.getFieldWithDefault(msg, 3, "0"),
+localBalance: jspb.Message.getFieldWithDefault(msg, 4, "0"),
+remoteBalance: jspb.Message.getFieldWithDefault(msg, 5, "0"),
+localChanReserveSat: jspb.Message.getFieldWithDefault(msg, 6, "0"),
+remoteChanReserveSat: jspb.Message.getFieldWithDefault(msg, 7, "0"),
+initiator: jspb.Message.getFieldWithDefault(msg, 8, 0),
+commitmentType: jspb.Message.getFieldWithDefault(msg, 9, 0),
+numForwardingPackages: jspb.Message.getFieldWithDefault(msg, 10, "0"),
+chanStatusFlags: jspb.Message.getFieldWithDefault(msg, 11, ""),
+pb_private: jspb.Message.getBooleanFieldWithDefault(msg, 12, false),
+memo: jspb.Message.getFieldWithDefault(msg, 13, ""),
+customChannelData: msg.getCustomChannelData_asB64()
   };
 
   if (includeInstance) {
@@ -29267,13 +29267,13 @@ proto.lnrpc.PendingChannelsResponse.PendingOpenChannel.prototype.toObject = func
  */
 proto.lnrpc.PendingChannelsResponse.PendingOpenChannel.toObject = function(includeInstance, msg) {
   var f, obj = {
-    channel: (f = msg.getChannel()) && proto.lnrpc.PendingChannelsResponse.PendingChannel.toObject(includeInstance, f),
-    commitFee: jspb.Message.getFieldWithDefault(msg, 4, "0"),
-    commitWeight: jspb.Message.getFieldWithDefault(msg, 5, "0"),
-    feePerKw: jspb.Message.getFieldWithDefault(msg, 6, "0"),
-    fundingExpiryBlocks: jspb.Message.getFieldWithDefault(msg, 3, 0),
-    confirmationsUntilActive: jspb.Message.getFieldWithDefault(msg, 7, 0),
-    confirmationHeight: jspb.Message.getFieldWithDefault(msg, 8, 0)
+channel: (f = msg.getChannel()) && proto.lnrpc.PendingChannelsResponse.PendingChannel.toObject(includeInstance, f),
+commitFee: jspb.Message.getFieldWithDefault(msg, 4, "0"),
+commitWeight: jspb.Message.getFieldWithDefault(msg, 5, "0"),
+feePerKw: jspb.Message.getFieldWithDefault(msg, 6, "0"),
+fundingExpiryBlocks: jspb.Message.getFieldWithDefault(msg, 3, 0),
+confirmationsUntilActive: jspb.Message.getFieldWithDefault(msg, 7, 0),
+confirmationHeight: jspb.Message.getFieldWithDefault(msg, 8, 0)
   };
 
   if (includeInstance) {
@@ -29598,13 +29598,13 @@ proto.lnrpc.PendingChannelsResponse.WaitingCloseChannel.prototype.toObject = fun
  */
 proto.lnrpc.PendingChannelsResponse.WaitingCloseChannel.toObject = function(includeInstance, msg) {
   var f, obj = {
-    channel: (f = msg.getChannel()) && proto.lnrpc.PendingChannelsResponse.PendingChannel.toObject(includeInstance, f),
-    limboBalance: jspb.Message.getFieldWithDefault(msg, 2, "0"),
-    commitments: (f = msg.getCommitments()) && proto.lnrpc.PendingChannelsResponse.Commitments.toObject(includeInstance, f),
-    closingTxid: jspb.Message.getFieldWithDefault(msg, 4, ""),
-    closingTxHex: jspb.Message.getFieldWithDefault(msg, 5, ""),
-    blocksTilCloseConfirmed: jspb.Message.getFieldWithDefault(msg, 6, 0),
-    closeHeight: jspb.Message.getFieldWithDefault(msg, 7, 0)
+channel: (f = msg.getChannel()) && proto.lnrpc.PendingChannelsResponse.PendingChannel.toObject(includeInstance, f),
+limboBalance: jspb.Message.getFieldWithDefault(msg, 2, "0"),
+commitments: (f = msg.getCommitments()) && proto.lnrpc.PendingChannelsResponse.Commitments.toObject(includeInstance, f),
+closingTxid: jspb.Message.getFieldWithDefault(msg, 4, ""),
+closingTxHex: jspb.Message.getFieldWithDefault(msg, 5, ""),
+blocksTilCloseConfirmed: jspb.Message.getFieldWithDefault(msg, 6, 0),
+closeHeight: jspb.Message.getFieldWithDefault(msg, 7, 0)
   };
 
   if (includeInstance) {
@@ -29950,12 +29950,12 @@ proto.lnrpc.PendingChannelsResponse.Commitments.prototype.toObject = function(op
  */
 proto.lnrpc.PendingChannelsResponse.Commitments.toObject = function(includeInstance, msg) {
   var f, obj = {
-    localTxid: jspb.Message.getFieldWithDefault(msg, 1, ""),
-    remoteTxid: jspb.Message.getFieldWithDefault(msg, 2, ""),
-    remotePendingTxid: jspb.Message.getFieldWithDefault(msg, 3, ""),
-    localCommitFeeSat: jspb.Message.getFieldWithDefault(msg, 4, "0"),
-    remoteCommitFeeSat: jspb.Message.getFieldWithDefault(msg, 5, "0"),
-    remotePendingCommitFeeSat: jspb.Message.getFieldWithDefault(msg, 6, "0")
+localTxid: jspb.Message.getFieldWithDefault(msg, 1, ""),
+remoteTxid: jspb.Message.getFieldWithDefault(msg, 2, ""),
+remotePendingTxid: jspb.Message.getFieldWithDefault(msg, 3, ""),
+localCommitFeeSat: jspb.Message.getFieldWithDefault(msg, 4, "0"),
+remoteCommitFeeSat: jspb.Message.getFieldWithDefault(msg, 5, "0"),
+remotePendingCommitFeeSat: jspb.Message.getFieldWithDefault(msg, 6, "0")
   };
 
   if (includeInstance) {
@@ -30230,8 +30230,8 @@ proto.lnrpc.PendingChannelsResponse.ClosedChannel.prototype.toObject = function(
  */
 proto.lnrpc.PendingChannelsResponse.ClosedChannel.toObject = function(includeInstance, msg) {
   var f, obj = {
-    channel: (f = msg.getChannel()) && proto.lnrpc.PendingChannelsResponse.PendingChannel.toObject(includeInstance, f),
-    closingTxid: jspb.Message.getFieldWithDefault(msg, 2, "")
+channel: (f = msg.getChannel()) && proto.lnrpc.PendingChannelsResponse.PendingChannel.toObject(includeInstance, f),
+closingTxid: jspb.Message.getFieldWithDefault(msg, 2, "")
   };
 
   if (includeInstance) {
@@ -30418,15 +30418,15 @@ proto.lnrpc.PendingChannelsResponse.ForceClosedChannel.prototype.toObject = func
  */
 proto.lnrpc.PendingChannelsResponse.ForceClosedChannel.toObject = function(includeInstance, msg) {
   var f, obj = {
-    channel: (f = msg.getChannel()) && proto.lnrpc.PendingChannelsResponse.PendingChannel.toObject(includeInstance, f),
-    closingTxid: jspb.Message.getFieldWithDefault(msg, 2, ""),
-    limboBalance: jspb.Message.getFieldWithDefault(msg, 3, "0"),
-    maturityHeight: jspb.Message.getFieldWithDefault(msg, 4, 0),
-    blocksTilMaturity: jspb.Message.getFieldWithDefault(msg, 5, 0),
-    recoveredBalance: jspb.Message.getFieldWithDefault(msg, 6, "0"),
-    pendingHtlcsList: jspb.Message.toObjectList(msg.getPendingHtlcsList(),
+channel: (f = msg.getChannel()) && proto.lnrpc.PendingChannelsResponse.PendingChannel.toObject(includeInstance, f),
+closingTxid: jspb.Message.getFieldWithDefault(msg, 2, ""),
+limboBalance: jspb.Message.getFieldWithDefault(msg, 3, "0"),
+maturityHeight: jspb.Message.getFieldWithDefault(msg, 4, 0),
+blocksTilMaturity: jspb.Message.getFieldWithDefault(msg, 5, 0),
+recoveredBalance: jspb.Message.getFieldWithDefault(msg, 6, "0"),
+pendingHtlcsList: jspb.Message.toObjectList(msg.getPendingHtlcsList(),
     proto.lnrpc.PendingHTLC.toObject, includeInstance),
-    anchor: jspb.Message.getFieldWithDefault(msg, 9, 0)
+anchor: jspb.Message.getFieldWithDefault(msg, 9, 0)
   };
 
   if (includeInstance) {
@@ -31082,7 +31082,7 @@ proto.lnrpc.ChannelCommitUpdate.prototype.toObject = function(opt_includeInstanc
  */
 proto.lnrpc.ChannelCommitUpdate.toObject = function(includeInstance, msg) {
   var f, obj = {
-    channel: (f = msg.getChannel()) && proto.lnrpc.Channel.toObject(includeInstance, f)
+channel: (f = msg.getChannel()) && proto.lnrpc.Channel.toObject(includeInstance, f)
   };
 
   if (includeInstance) {
@@ -31265,15 +31265,15 @@ proto.lnrpc.ChannelEventUpdate.prototype.toObject = function(opt_includeInstance
  */
 proto.lnrpc.ChannelEventUpdate.toObject = function(includeInstance, msg) {
   var f, obj = {
-    openChannel: (f = msg.getOpenChannel()) && proto.lnrpc.Channel.toObject(includeInstance, f),
-    closedChannel: (f = msg.getClosedChannel()) && proto.lnrpc.ChannelCloseSummary.toObject(includeInstance, f),
-    activeChannel: (f = msg.getActiveChannel()) && proto.lnrpc.ChannelPoint.toObject(includeInstance, f),
-    inactiveChannel: (f = msg.getInactiveChannel()) && proto.lnrpc.ChannelPoint.toObject(includeInstance, f),
-    pendingOpenChannel: (f = msg.getPendingOpenChannel()) && proto.lnrpc.PendingUpdate.toObject(includeInstance, f),
-    fullyResolvedChannel: (f = msg.getFullyResolvedChannel()) && proto.lnrpc.ChannelPoint.toObject(includeInstance, f),
-    channelFundingTimeout: (f = msg.getChannelFundingTimeout()) && proto.lnrpc.ChannelPoint.toObject(includeInstance, f),
-    updatedChannel: (f = msg.getUpdatedChannel()) && proto.lnrpc.ChannelCommitUpdate.toObject(includeInstance, f),
-    type: jspb.Message.getFieldWithDefault(msg, 5, 0)
+openChannel: (f = msg.getOpenChannel()) && proto.lnrpc.Channel.toObject(includeInstance, f),
+closedChannel: (f = msg.getClosedChannel()) && proto.lnrpc.ChannelCloseSummary.toObject(includeInstance, f),
+activeChannel: (f = msg.getActiveChannel()) && proto.lnrpc.ChannelPoint.toObject(includeInstance, f),
+inactiveChannel: (f = msg.getInactiveChannel()) && proto.lnrpc.ChannelPoint.toObject(includeInstance, f),
+pendingOpenChannel: (f = msg.getPendingOpenChannel()) && proto.lnrpc.PendingUpdate.toObject(includeInstance, f),
+fullyResolvedChannel: (f = msg.getFullyResolvedChannel()) && proto.lnrpc.ChannelPoint.toObject(includeInstance, f),
+channelFundingTimeout: (f = msg.getChannelFundingTimeout()) && proto.lnrpc.ChannelPoint.toObject(includeInstance, f),
+updatedChannel: (f = msg.getUpdatedChannel()) && proto.lnrpc.ChannelCommitUpdate.toObject(includeInstance, f),
+type: jspb.Message.getFieldWithDefault(msg, 5, 0)
   };
 
   if (includeInstance) {
@@ -31817,8 +31817,8 @@ proto.lnrpc.WalletAccountBalance.prototype.toObject = function(opt_includeInstan
  */
 proto.lnrpc.WalletAccountBalance.toObject = function(includeInstance, msg) {
   var f, obj = {
-    confirmedBalance: jspb.Message.getFieldWithDefault(msg, 1, "0"),
-    unconfirmedBalance: jspb.Message.getFieldWithDefault(msg, 2, "0")
+confirmedBalance: jspb.Message.getFieldWithDefault(msg, 1, "0"),
+unconfirmedBalance: jspb.Message.getFieldWithDefault(msg, 2, "0")
   };
 
   if (includeInstance) {
@@ -31977,8 +31977,8 @@ proto.lnrpc.WalletBalanceRequest.prototype.toObject = function(opt_includeInstan
  */
 proto.lnrpc.WalletBalanceRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    account: jspb.Message.getFieldWithDefault(msg, 1, ""),
-    minConfs: jspb.Message.getFieldWithDefault(msg, 2, 0)
+account: jspb.Message.getFieldWithDefault(msg, 1, ""),
+minConfs: jspb.Message.getFieldWithDefault(msg, 2, 0)
   };
 
   if (includeInstance) {
@@ -32137,12 +32137,12 @@ proto.lnrpc.WalletBalanceResponse.prototype.toObject = function(opt_includeInsta
  */
 proto.lnrpc.WalletBalanceResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    totalBalance: jspb.Message.getFieldWithDefault(msg, 1, "0"),
-    confirmedBalance: jspb.Message.getFieldWithDefault(msg, 2, "0"),
-    unconfirmedBalance: jspb.Message.getFieldWithDefault(msg, 3, "0"),
-    lockedBalance: jspb.Message.getFieldWithDefault(msg, 5, "0"),
-    reservedBalanceAnchorChan: jspb.Message.getFieldWithDefault(msg, 6, "0"),
-    accountBalanceMap: (f = msg.getAccountBalanceMap()) ? f.toObject(includeInstance, proto.lnrpc.WalletAccountBalance.toObject) : []
+totalBalance: jspb.Message.getFieldWithDefault(msg, 1, "0"),
+confirmedBalance: jspb.Message.getFieldWithDefault(msg, 2, "0"),
+unconfirmedBalance: jspb.Message.getFieldWithDefault(msg, 3, "0"),
+lockedBalance: jspb.Message.getFieldWithDefault(msg, 5, "0"),
+reservedBalanceAnchorChan: jspb.Message.getFieldWithDefault(msg, 6, "0"),
+accountBalanceMap: (f = msg.getAccountBalanceMap()) ? f.toObject(includeInstance, proto.lnrpc.WalletAccountBalance.toObject) : []
   };
 
   if (includeInstance) {
@@ -32421,8 +32421,8 @@ proto.lnrpc.Amount.prototype.toObject = function(opt_includeInstance) {
  */
 proto.lnrpc.Amount.toObject = function(includeInstance, msg) {
   var f, obj = {
-    sat: jspb.Message.getFieldWithDefault(msg, 1, "0"),
-    msat: jspb.Message.getFieldWithDefault(msg, 2, "0")
+sat: jspb.Message.getFieldWithDefault(msg, 1, "0"),
+msat: jspb.Message.getFieldWithDefault(msg, 2, "0")
   };
 
   if (includeInstance) {
@@ -32682,15 +32682,15 @@ proto.lnrpc.ChannelBalanceResponse.prototype.toObject = function(opt_includeInst
  */
 proto.lnrpc.ChannelBalanceResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    balance: jspb.Message.getFieldWithDefault(msg, 1, "0"),
-    pendingOpenBalance: jspb.Message.getFieldWithDefault(msg, 2, "0"),
-    localBalance: (f = msg.getLocalBalance()) && proto.lnrpc.Amount.toObject(includeInstance, f),
-    remoteBalance: (f = msg.getRemoteBalance()) && proto.lnrpc.Amount.toObject(includeInstance, f),
-    unsettledLocalBalance: (f = msg.getUnsettledLocalBalance()) && proto.lnrpc.Amount.toObject(includeInstance, f),
-    unsettledRemoteBalance: (f = msg.getUnsettledRemoteBalance()) && proto.lnrpc.Amount.toObject(includeInstance, f),
-    pendingOpenLocalBalance: (f = msg.getPendingOpenLocalBalance()) && proto.lnrpc.Amount.toObject(includeInstance, f),
-    pendingOpenRemoteBalance: (f = msg.getPendingOpenRemoteBalance()) && proto.lnrpc.Amount.toObject(includeInstance, f),
-    customChannelData: msg.getCustomChannelData_asB64()
+balance: jspb.Message.getFieldWithDefault(msg, 1, "0"),
+pendingOpenBalance: jspb.Message.getFieldWithDefault(msg, 2, "0"),
+localBalance: (f = msg.getLocalBalance()) && proto.lnrpc.Amount.toObject(includeInstance, f),
+remoteBalance: (f = msg.getRemoteBalance()) && proto.lnrpc.Amount.toObject(includeInstance, f),
+unsettledLocalBalance: (f = msg.getUnsettledLocalBalance()) && proto.lnrpc.Amount.toObject(includeInstance, f),
+unsettledRemoteBalance: (f = msg.getUnsettledRemoteBalance()) && proto.lnrpc.Amount.toObject(includeInstance, f),
+pendingOpenLocalBalance: (f = msg.getPendingOpenLocalBalance()) && proto.lnrpc.Amount.toObject(includeInstance, f),
+pendingOpenRemoteBalance: (f = msg.getPendingOpenRemoteBalance()) && proto.lnrpc.Amount.toObject(includeInstance, f),
+customChannelData: msg.getCustomChannelData_asB64()
   };
 
   if (includeInstance) {
@@ -33209,28 +33209,28 @@ proto.lnrpc.QueryRoutesRequest.prototype.toObject = function(opt_includeInstance
  */
 proto.lnrpc.QueryRoutesRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    pubKey: jspb.Message.getFieldWithDefault(msg, 1, ""),
-    amt: jspb.Message.getFieldWithDefault(msg, 2, "0"),
-    amtMsat: jspb.Message.getFieldWithDefault(msg, 12, "0"),
-    finalCltvDelta: jspb.Message.getFieldWithDefault(msg, 4, 0),
-    feeLimit: (f = msg.getFeeLimit()) && proto.lnrpc.FeeLimit.toObject(includeInstance, f),
-    ignoredNodesList: msg.getIgnoredNodesList_asB64(),
-    ignoredEdgesList: jspb.Message.toObjectList(msg.getIgnoredEdgesList(),
+pubKey: jspb.Message.getFieldWithDefault(msg, 1, ""),
+amt: jspb.Message.getFieldWithDefault(msg, 2, "0"),
+amtMsat: jspb.Message.getFieldWithDefault(msg, 12, "0"),
+finalCltvDelta: jspb.Message.getFieldWithDefault(msg, 4, 0),
+feeLimit: (f = msg.getFeeLimit()) && proto.lnrpc.FeeLimit.toObject(includeInstance, f),
+ignoredNodesList: msg.getIgnoredNodesList_asB64(),
+ignoredEdgesList: jspb.Message.toObjectList(msg.getIgnoredEdgesList(),
     proto.lnrpc.EdgeLocator.toObject, includeInstance),
-    sourcePubKey: jspb.Message.getFieldWithDefault(msg, 8, ""),
-    useMissionControl: jspb.Message.getBooleanFieldWithDefault(msg, 9, false),
-    ignoredPairsList: jspb.Message.toObjectList(msg.getIgnoredPairsList(),
+sourcePubKey: jspb.Message.getFieldWithDefault(msg, 8, ""),
+useMissionControl: jspb.Message.getBooleanFieldWithDefault(msg, 9, false),
+ignoredPairsList: jspb.Message.toObjectList(msg.getIgnoredPairsList(),
     proto.lnrpc.NodePair.toObject, includeInstance),
-    cltvLimit: jspb.Message.getFieldWithDefault(msg, 11, 0),
-    destCustomRecordsMap: (f = msg.getDestCustomRecordsMap()) ? f.toObject(includeInstance, undefined) : [],
-    lastHopPubkey: msg.getLastHopPubkey_asB64(),
-    routeHintsList: jspb.Message.toObjectList(msg.getRouteHintsList(),
+cltvLimit: jspb.Message.getFieldWithDefault(msg, 11, 0),
+destCustomRecordsMap: (f = msg.getDestCustomRecordsMap()) ? f.toObject(includeInstance, undefined) : [],
+lastHopPubkey: msg.getLastHopPubkey_asB64(),
+routeHintsList: jspb.Message.toObjectList(msg.getRouteHintsList(),
     proto.lnrpc.RouteHint.toObject, includeInstance),
-    blindedPaymentPathsList: jspb.Message.toObjectList(msg.getBlindedPaymentPathsList(),
+blindedPaymentPathsList: jspb.Message.toObjectList(msg.getBlindedPaymentPathsList(),
     proto.lnrpc.BlindedPaymentPath.toObject, includeInstance),
-    destFeaturesList: (f = jspb.Message.getRepeatedField(msg, 17)) == null ? undefined : f,
-    timePref: jspb.Message.getFloatingPointFieldWithDefault(msg, 18, 0.0),
-    outgoingChanIdsList: (f = jspb.Message.getRepeatedField(msg, 20)) == null ? undefined : f
+destFeaturesList: (f = jspb.Message.getRepeatedField(msg, 17)) == null ? undefined : f,
+timePref: jspb.Message.getFloatingPointFieldWithDefault(msg, 18, 0.0),
+outgoingChanIdsList: (f = jspb.Message.getRepeatedField(msg, 20)) == null ? undefined : f
   };
 
   if (includeInstance) {
@@ -34075,8 +34075,8 @@ proto.lnrpc.NodePair.prototype.toObject = function(opt_includeInstance) {
  */
 proto.lnrpc.NodePair.toObject = function(includeInstance, msg) {
   var f, obj = {
-    from: msg.getFrom_asB64(),
-    to: msg.getTo_asB64()
+from: msg.getFrom_asB64(),
+to: msg.getTo_asB64()
   };
 
   if (includeInstance) {
@@ -34283,8 +34283,8 @@ proto.lnrpc.EdgeLocator.prototype.toObject = function(opt_includeInstance) {
  */
 proto.lnrpc.EdgeLocator.toObject = function(includeInstance, msg) {
   var f, obj = {
-    channelId: jspb.Message.getFieldWithDefault(msg, 1, "0"),
-    directionReverse: jspb.Message.getBooleanFieldWithDefault(msg, 2, false)
+channelId: jspb.Message.getFieldWithDefault(msg, 1, "0"),
+directionReverse: jspb.Message.getBooleanFieldWithDefault(msg, 2, false)
   };
 
   if (includeInstance) {
@@ -34450,9 +34450,9 @@ proto.lnrpc.QueryRoutesResponse.prototype.toObject = function(opt_includeInstanc
  */
 proto.lnrpc.QueryRoutesResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    routesList: jspb.Message.toObjectList(msg.getRoutesList(),
+routesList: jspb.Message.toObjectList(msg.getRoutesList(),
     proto.lnrpc.Route.toObject, includeInstance),
-    successProb: jspb.Message.getFloatingPointFieldWithDefault(msg, 2, 0.0)
+successProb: jspb.Message.getFloatingPointFieldWithDefault(msg, 2, 0.0)
   };
 
   if (includeInstance) {
@@ -34633,22 +34633,22 @@ proto.lnrpc.Hop.prototype.toObject = function(opt_includeInstance) {
  */
 proto.lnrpc.Hop.toObject = function(includeInstance, msg) {
   var f, obj = {
-    chanId: jspb.Message.getFieldWithDefault(msg, 1, "0"),
-    chanCapacity: jspb.Message.getFieldWithDefault(msg, 2, "0"),
-    amtToForward: jspb.Message.getFieldWithDefault(msg, 3, "0"),
-    fee: jspb.Message.getFieldWithDefault(msg, 4, "0"),
-    expiry: jspb.Message.getFieldWithDefault(msg, 5, 0),
-    amtToForwardMsat: jspb.Message.getFieldWithDefault(msg, 6, "0"),
-    feeMsat: jspb.Message.getFieldWithDefault(msg, 7, "0"),
-    pubKey: jspb.Message.getFieldWithDefault(msg, 8, ""),
-    tlvPayload: jspb.Message.getBooleanFieldWithDefault(msg, 9, false),
-    mppRecord: (f = msg.getMppRecord()) && proto.lnrpc.MPPRecord.toObject(includeInstance, f),
-    ampRecord: (f = msg.getAmpRecord()) && proto.lnrpc.AMPRecord.toObject(includeInstance, f),
-    customRecordsMap: (f = msg.getCustomRecordsMap()) ? f.toObject(includeInstance, undefined) : [],
-    metadata: msg.getMetadata_asB64(),
-    blindingPoint: msg.getBlindingPoint_asB64(),
-    encryptedData: msg.getEncryptedData_asB64(),
-    totalAmtMsat: jspb.Message.getFieldWithDefault(msg, 16, "0")
+chanId: jspb.Message.getFieldWithDefault(msg, 1, "0"),
+chanCapacity: jspb.Message.getFieldWithDefault(msg, 2, "0"),
+amtToForward: jspb.Message.getFieldWithDefault(msg, 3, "0"),
+fee: jspb.Message.getFieldWithDefault(msg, 4, "0"),
+expiry: jspb.Message.getFieldWithDefault(msg, 5, 0),
+amtToForwardMsat: jspb.Message.getFieldWithDefault(msg, 6, "0"),
+feeMsat: jspb.Message.getFieldWithDefault(msg, 7, "0"),
+pubKey: jspb.Message.getFieldWithDefault(msg, 8, ""),
+tlvPayload: jspb.Message.getBooleanFieldWithDefault(msg, 9, false),
+mppRecord: (f = msg.getMppRecord()) && proto.lnrpc.MPPRecord.toObject(includeInstance, f),
+ampRecord: (f = msg.getAmpRecord()) && proto.lnrpc.AMPRecord.toObject(includeInstance, f),
+customRecordsMap: (f = msg.getCustomRecordsMap()) ? f.toObject(includeInstance, undefined) : [],
+metadata: msg.getMetadata_asB64(),
+blindingPoint: msg.getBlindingPoint_asB64(),
+encryptedData: msg.getEncryptedData_asB64(),
+totalAmtMsat: jspb.Message.getFieldWithDefault(msg, 16, "0")
   };
 
   if (includeInstance) {
@@ -35331,8 +35331,8 @@ proto.lnrpc.MPPRecord.prototype.toObject = function(opt_includeInstance) {
  */
 proto.lnrpc.MPPRecord.toObject = function(includeInstance, msg) {
   var f, obj = {
-    paymentAddr: msg.getPaymentAddr_asB64(),
-    totalAmtMsat: jspb.Message.getFieldWithDefault(msg, 10, "0")
+paymentAddr: msg.getPaymentAddr_asB64(),
+totalAmtMsat: jspb.Message.getFieldWithDefault(msg, 10, "0")
   };
 
   if (includeInstance) {
@@ -35515,9 +35515,9 @@ proto.lnrpc.AMPRecord.prototype.toObject = function(opt_includeInstance) {
  */
 proto.lnrpc.AMPRecord.toObject = function(includeInstance, msg) {
   var f, obj = {
-    rootShare: msg.getRootShare_asB64(),
-    setId: msg.getSetId_asB64(),
-    childIndex: jspb.Message.getFieldWithDefault(msg, 3, 0)
+rootShare: msg.getRootShare_asB64(),
+setId: msg.getSetId_asB64(),
+childIndex: jspb.Message.getFieldWithDefault(msg, 3, 0)
   };
 
   if (includeInstance) {
@@ -35760,15 +35760,15 @@ proto.lnrpc.Route.prototype.toObject = function(opt_includeInstance) {
  */
 proto.lnrpc.Route.toObject = function(includeInstance, msg) {
   var f, obj = {
-    totalTimeLock: jspb.Message.getFieldWithDefault(msg, 1, 0),
-    totalFees: jspb.Message.getFieldWithDefault(msg, 2, "0"),
-    totalAmt: jspb.Message.getFieldWithDefault(msg, 3, "0"),
-    hopsList: jspb.Message.toObjectList(msg.getHopsList(),
+totalTimeLock: jspb.Message.getFieldWithDefault(msg, 1, 0),
+totalFees: jspb.Message.getFieldWithDefault(msg, 2, "0"),
+totalAmt: jspb.Message.getFieldWithDefault(msg, 3, "0"),
+hopsList: jspb.Message.toObjectList(msg.getHopsList(),
     proto.lnrpc.Hop.toObject, includeInstance),
-    totalFeesMsat: jspb.Message.getFieldWithDefault(msg, 5, "0"),
-    totalAmtMsat: jspb.Message.getFieldWithDefault(msg, 6, "0"),
-    firstHopAmountMsat: jspb.Message.getFieldWithDefault(msg, 7, "0"),
-    customChannelData: msg.getCustomChannelData_asB64()
+totalFeesMsat: jspb.Message.getFieldWithDefault(msg, 5, "0"),
+totalAmtMsat: jspb.Message.getFieldWithDefault(msg, 6, "0"),
+firstHopAmountMsat: jspb.Message.getFieldWithDefault(msg, 7, "0"),
+customChannelData: msg.getCustomChannelData_asB64()
   };
 
   if (includeInstance) {
@@ -36147,9 +36147,9 @@ proto.lnrpc.NodeInfoRequest.prototype.toObject = function(opt_includeInstance) {
  */
 proto.lnrpc.NodeInfoRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    pubKey: jspb.Message.getFieldWithDefault(msg, 1, ""),
-    includeChannels: jspb.Message.getBooleanFieldWithDefault(msg, 2, false),
-    includeAuthProof: jspb.Message.getBooleanFieldWithDefault(msg, 3, false)
+pubKey: jspb.Message.getFieldWithDefault(msg, 1, ""),
+includeChannels: jspb.Message.getBooleanFieldWithDefault(msg, 2, false),
+includeAuthProof: jspb.Message.getBooleanFieldWithDefault(msg, 3, false)
   };
 
   if (includeInstance) {
@@ -36344,10 +36344,10 @@ proto.lnrpc.NodeInfo.prototype.toObject = function(opt_includeInstance) {
  */
 proto.lnrpc.NodeInfo.toObject = function(includeInstance, msg) {
   var f, obj = {
-    node: (f = msg.getNode()) && proto.lnrpc.LightningNode.toObject(includeInstance, f),
-    numChannels: jspb.Message.getFieldWithDefault(msg, 2, 0),
-    totalCapacity: jspb.Message.getFieldWithDefault(msg, 3, "0"),
-    channelsList: jspb.Message.toObjectList(msg.getChannelsList(),
+node: (f = msg.getNode()) && proto.lnrpc.LightningNode.toObject(includeInstance, f),
+numChannels: jspb.Message.getFieldWithDefault(msg, 2, 0),
+totalCapacity: jspb.Message.getFieldWithDefault(msg, 3, "0"),
+channelsList: jspb.Message.toObjectList(msg.getChannelsList(),
     proto.lnrpc.ChannelEdge.toObject, includeInstance)
   };
 
@@ -36615,14 +36615,14 @@ proto.lnrpc.LightningNode.prototype.toObject = function(opt_includeInstance) {
  */
 proto.lnrpc.LightningNode.toObject = function(includeInstance, msg) {
   var f, obj = {
-    lastUpdate: jspb.Message.getFieldWithDefault(msg, 1, 0),
-    pubKey: jspb.Message.getFieldWithDefault(msg, 2, ""),
-    alias: jspb.Message.getFieldWithDefault(msg, 3, ""),
-    addressesList: jspb.Message.toObjectList(msg.getAddressesList(),
+lastUpdate: jspb.Message.getFieldWithDefault(msg, 1, 0),
+pubKey: jspb.Message.getFieldWithDefault(msg, 2, ""),
+alias: jspb.Message.getFieldWithDefault(msg, 3, ""),
+addressesList: jspb.Message.toObjectList(msg.getAddressesList(),
     proto.lnrpc.NodeAddress.toObject, includeInstance),
-    color: jspb.Message.getFieldWithDefault(msg, 5, ""),
-    featuresMap: (f = msg.getFeaturesMap()) ? f.toObject(includeInstance, proto.lnrpc.Feature.toObject) : [],
-    customRecordsMap: (f = msg.getCustomRecordsMap()) ? f.toObject(includeInstance, undefined) : []
+color: jspb.Message.getFieldWithDefault(msg, 5, ""),
+featuresMap: (f = msg.getFeaturesMap()) ? f.toObject(includeInstance, proto.lnrpc.Feature.toObject) : [],
+customRecordsMap: (f = msg.getCustomRecordsMap()) ? f.toObject(includeInstance, undefined) : []
   };
 
   if (includeInstance) {
@@ -36956,8 +36956,8 @@ proto.lnrpc.NodeAddress.prototype.toObject = function(opt_includeInstance) {
  */
 proto.lnrpc.NodeAddress.toObject = function(includeInstance, msg) {
   var f, obj = {
-    network: jspb.Message.getFieldWithDefault(msg, 1, ""),
-    addr: jspb.Message.getFieldWithDefault(msg, 2, "")
+network: jspb.Message.getFieldWithDefault(msg, 1, ""),
+addr: jspb.Message.getFieldWithDefault(msg, 2, "")
   };
 
   if (includeInstance) {
@@ -37116,16 +37116,16 @@ proto.lnrpc.RoutingPolicy.prototype.toObject = function(opt_includeInstance) {
  */
 proto.lnrpc.RoutingPolicy.toObject = function(includeInstance, msg) {
   var f, obj = {
-    timeLockDelta: jspb.Message.getFieldWithDefault(msg, 1, 0),
-    minHtlc: jspb.Message.getFieldWithDefault(msg, 2, "0"),
-    feeBaseMsat: jspb.Message.getFieldWithDefault(msg, 3, "0"),
-    feeRateMilliMsat: jspb.Message.getFieldWithDefault(msg, 4, "0"),
-    disabled: jspb.Message.getBooleanFieldWithDefault(msg, 5, false),
-    maxHtlcMsat: jspb.Message.getFieldWithDefault(msg, 6, "0"),
-    lastUpdate: jspb.Message.getFieldWithDefault(msg, 7, 0),
-    customRecordsMap: (f = msg.getCustomRecordsMap()) ? f.toObject(includeInstance, undefined) : [],
-    inboundFeeBaseMsat: jspb.Message.getFieldWithDefault(msg, 9, 0),
-    inboundFeeRateMilliMsat: jspb.Message.getFieldWithDefault(msg, 10, 0)
+timeLockDelta: jspb.Message.getFieldWithDefault(msg, 1, 0),
+minHtlc: jspb.Message.getFieldWithDefault(msg, 2, "0"),
+feeBaseMsat: jspb.Message.getFieldWithDefault(msg, 3, "0"),
+feeRateMilliMsat: jspb.Message.getFieldWithDefault(msg, 4, "0"),
+disabled: jspb.Message.getBooleanFieldWithDefault(msg, 5, false),
+maxHtlcMsat: jspb.Message.getFieldWithDefault(msg, 6, "0"),
+lastUpdate: jspb.Message.getFieldWithDefault(msg, 7, 0),
+customRecordsMap: (f = msg.getCustomRecordsMap()) ? f.toObject(includeInstance, undefined) : [],
+inboundFeeBaseMsat: jspb.Message.getFieldWithDefault(msg, 9, 0),
+inboundFeeRateMilliMsat: jspb.Message.getFieldWithDefault(msg, 10, 0)
   };
 
   if (includeInstance) {
@@ -37520,10 +37520,10 @@ proto.lnrpc.ChannelAuthProof.prototype.toObject = function(opt_includeInstance) 
  */
 proto.lnrpc.ChannelAuthProof.toObject = function(includeInstance, msg) {
   var f, obj = {
-    nodeSig1: msg.getNodeSig1_asB64(),
-    bitcoinSig1: msg.getBitcoinSig1_asB64(),
-    nodeSig2: msg.getNodeSig2_asB64(),
-    bitcoinSig2: msg.getBitcoinSig2_asB64()
+nodeSig1: msg.getNodeSig1_asB64(),
+bitcoinSig1: msg.getBitcoinSig1_asB64(),
+nodeSig2: msg.getNodeSig2_asB64(),
+bitcoinSig2: msg.getBitcoinSig2_asB64()
   };
 
   if (includeInstance) {
@@ -37836,16 +37836,16 @@ proto.lnrpc.ChannelEdge.prototype.toObject = function(opt_includeInstance) {
  */
 proto.lnrpc.ChannelEdge.toObject = function(includeInstance, msg) {
   var f, obj = {
-    channelId: jspb.Message.getFieldWithDefault(msg, 1, "0"),
-    chanPoint: jspb.Message.getFieldWithDefault(msg, 2, ""),
-    lastUpdate: jspb.Message.getFieldWithDefault(msg, 3, 0),
-    node1Pub: jspb.Message.getFieldWithDefault(msg, 4, ""),
-    node2Pub: jspb.Message.getFieldWithDefault(msg, 5, ""),
-    capacity: jspb.Message.getFieldWithDefault(msg, 6, "0"),
-    node1Policy: (f = msg.getNode1Policy()) && proto.lnrpc.RoutingPolicy.toObject(includeInstance, f),
-    node2Policy: (f = msg.getNode2Policy()) && proto.lnrpc.RoutingPolicy.toObject(includeInstance, f),
-    customRecordsMap: (f = msg.getCustomRecordsMap()) ? f.toObject(includeInstance, undefined) : [],
-    authProof: (f = msg.getAuthProof()) && proto.lnrpc.ChannelAuthProof.toObject(includeInstance, f)
+channelId: jspb.Message.getFieldWithDefault(msg, 1, "0"),
+chanPoint: jspb.Message.getFieldWithDefault(msg, 2, ""),
+lastUpdate: jspb.Message.getFieldWithDefault(msg, 3, 0),
+node1Pub: jspb.Message.getFieldWithDefault(msg, 4, ""),
+node2Pub: jspb.Message.getFieldWithDefault(msg, 5, ""),
+capacity: jspb.Message.getFieldWithDefault(msg, 6, "0"),
+node1Policy: (f = msg.getNode1Policy()) && proto.lnrpc.RoutingPolicy.toObject(includeInstance, f),
+node2Policy: (f = msg.getNode2Policy()) && proto.lnrpc.RoutingPolicy.toObject(includeInstance, f),
+customRecordsMap: (f = msg.getCustomRecordsMap()) ? f.toObject(includeInstance, undefined) : [],
+authProof: (f = msg.getAuthProof()) && proto.lnrpc.ChannelAuthProof.toObject(includeInstance, f)
   };
 
   if (includeInstance) {
@@ -38303,8 +38303,8 @@ proto.lnrpc.ChannelGraphRequest.prototype.toObject = function(opt_includeInstanc
  */
 proto.lnrpc.ChannelGraphRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    includeUnannounced: jspb.Message.getBooleanFieldWithDefault(msg, 1, false),
-    includeAuthProof: jspb.Message.getBooleanFieldWithDefault(msg, 2, false)
+includeUnannounced: jspb.Message.getBooleanFieldWithDefault(msg, 1, false),
+includeAuthProof: jspb.Message.getBooleanFieldWithDefault(msg, 2, false)
   };
 
   if (includeInstance) {
@@ -38470,9 +38470,9 @@ proto.lnrpc.ChannelGraph.prototype.toObject = function(opt_includeInstance) {
  */
 proto.lnrpc.ChannelGraph.toObject = function(includeInstance, msg) {
   var f, obj = {
-    nodesList: jspb.Message.toObjectList(msg.getNodesList(),
+nodesList: jspb.Message.toObjectList(msg.getNodesList(),
     proto.lnrpc.LightningNode.toObject, includeInstance),
-    edgesList: jspb.Message.toObjectList(msg.getEdgesList(),
+edgesList: jspb.Message.toObjectList(msg.getEdgesList(),
     proto.lnrpc.ChannelEdge.toObject, includeInstance)
   };
 
@@ -38683,7 +38683,7 @@ proto.lnrpc.NodeMetricsRequest.prototype.toObject = function(opt_includeInstance
  */
 proto.lnrpc.NodeMetricsRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    typesList: (f = jspb.Message.getRepeatedField(msg, 1)) == null ? undefined : f
+typesList: (f = jspb.Message.getRepeatedField(msg, 1)) == null ? undefined : f
   };
 
   if (includeInstance) {
@@ -38834,7 +38834,7 @@ proto.lnrpc.NodeMetricsResponse.prototype.toObject = function(opt_includeInstanc
  */
 proto.lnrpc.NodeMetricsResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    betweennessCentralityMap: (f = msg.getBetweennessCentralityMap()) ? f.toObject(includeInstance, proto.lnrpc.FloatMetric.toObject) : []
+betweennessCentralityMap: (f = msg.getBetweennessCentralityMap()) ? f.toObject(includeInstance, proto.lnrpc.FloatMetric.toObject) : []
   };
 
   if (includeInstance) {
@@ -38968,8 +38968,8 @@ proto.lnrpc.FloatMetric.prototype.toObject = function(opt_includeInstance) {
  */
 proto.lnrpc.FloatMetric.toObject = function(includeInstance, msg) {
   var f, obj = {
-    value: jspb.Message.getFloatingPointFieldWithDefault(msg, 1, 0.0),
-    normalizedValue: jspb.Message.getFloatingPointFieldWithDefault(msg, 2, 0.0)
+value: jspb.Message.getFloatingPointFieldWithDefault(msg, 1, 0.0),
+normalizedValue: jspb.Message.getFloatingPointFieldWithDefault(msg, 2, 0.0)
   };
 
   if (includeInstance) {
@@ -39128,9 +39128,9 @@ proto.lnrpc.ChanInfoRequest.prototype.toObject = function(opt_includeInstance) {
  */
 proto.lnrpc.ChanInfoRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    chanId: jspb.Message.getFieldWithDefault(msg, 1, "0"),
-    chanPoint: jspb.Message.getFieldWithDefault(msg, 2, ""),
-    includeAuthProof: jspb.Message.getBooleanFieldWithDefault(msg, 3, false)
+chanId: jspb.Message.getFieldWithDefault(msg, 1, "0"),
+chanPoint: jspb.Message.getFieldWithDefault(msg, 2, ""),
+includeAuthProof: jspb.Message.getBooleanFieldWithDefault(msg, 3, false)
   };
 
   if (includeInstance) {
@@ -39419,17 +39419,17 @@ proto.lnrpc.NetworkInfo.prototype.toObject = function(opt_includeInstance) {
  */
 proto.lnrpc.NetworkInfo.toObject = function(includeInstance, msg) {
   var f, obj = {
-    graphDiameter: jspb.Message.getFieldWithDefault(msg, 1, 0),
-    avgOutDegree: jspb.Message.getFloatingPointFieldWithDefault(msg, 2, 0.0),
-    maxOutDegree: jspb.Message.getFieldWithDefault(msg, 3, 0),
-    numNodes: jspb.Message.getFieldWithDefault(msg, 4, 0),
-    numChannels: jspb.Message.getFieldWithDefault(msg, 5, 0),
-    totalNetworkCapacity: jspb.Message.getFieldWithDefault(msg, 6, "0"),
-    avgChannelSize: jspb.Message.getFloatingPointFieldWithDefault(msg, 7, 0.0),
-    minChannelSize: jspb.Message.getFieldWithDefault(msg, 8, "0"),
-    maxChannelSize: jspb.Message.getFieldWithDefault(msg, 9, "0"),
-    medianChannelSizeSat: jspb.Message.getFieldWithDefault(msg, 10, "0"),
-    numZombieChans: jspb.Message.getFieldWithDefault(msg, 11, "0")
+graphDiameter: jspb.Message.getFieldWithDefault(msg, 1, 0),
+avgOutDegree: jspb.Message.getFloatingPointFieldWithDefault(msg, 2, 0.0),
+maxOutDegree: jspb.Message.getFieldWithDefault(msg, 3, 0),
+numNodes: jspb.Message.getFieldWithDefault(msg, 4, 0),
+numChannels: jspb.Message.getFieldWithDefault(msg, 5, 0),
+totalNetworkCapacity: jspb.Message.getFieldWithDefault(msg, 6, "0"),
+avgChannelSize: jspb.Message.getFloatingPointFieldWithDefault(msg, 7, 0.0),
+minChannelSize: jspb.Message.getFieldWithDefault(msg, 8, "0"),
+maxChannelSize: jspb.Message.getFieldWithDefault(msg, 9, "0"),
+medianChannelSizeSat: jspb.Message.getFieldWithDefault(msg, 10, "0"),
+numZombieChans: jspb.Message.getFieldWithDefault(msg, 11, "0")
   };
 
   if (includeInstance) {
@@ -39950,7 +39950,7 @@ proto.lnrpc.StopResponse.prototype.toObject = function(opt_includeInstance) {
  */
 proto.lnrpc.StopResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    status: jspb.Message.getFieldWithDefault(msg, 1, "")
+status: jspb.Message.getFieldWithDefault(msg, 1, "")
   };
 
   if (includeInstance) {
@@ -40188,11 +40188,11 @@ proto.lnrpc.GraphTopologyUpdate.prototype.toObject = function(opt_includeInstanc
  */
 proto.lnrpc.GraphTopologyUpdate.toObject = function(includeInstance, msg) {
   var f, obj = {
-    nodeUpdatesList: jspb.Message.toObjectList(msg.getNodeUpdatesList(),
+nodeUpdatesList: jspb.Message.toObjectList(msg.getNodeUpdatesList(),
     proto.lnrpc.NodeUpdate.toObject, includeInstance),
-    channelUpdatesList: jspb.Message.toObjectList(msg.getChannelUpdatesList(),
+channelUpdatesList: jspb.Message.toObjectList(msg.getChannelUpdatesList(),
     proto.lnrpc.ChannelEdgeUpdate.toObject, includeInstance),
-    closedChansList: jspb.Message.toObjectList(msg.getClosedChansList(),
+closedChansList: jspb.Message.toObjectList(msg.getClosedChansList(),
     proto.lnrpc.ClosedChannelUpdate.toObject, includeInstance)
   };
 
@@ -40454,14 +40454,14 @@ proto.lnrpc.NodeUpdate.prototype.toObject = function(opt_includeInstance) {
  */
 proto.lnrpc.NodeUpdate.toObject = function(includeInstance, msg) {
   var f, obj = {
-    addressesList: (f = jspb.Message.getRepeatedField(msg, 1)) == null ? undefined : f,
-    identityKey: jspb.Message.getFieldWithDefault(msg, 2, ""),
-    globalFeatures: msg.getGlobalFeatures_asB64(),
-    alias: jspb.Message.getFieldWithDefault(msg, 4, ""),
-    color: jspb.Message.getFieldWithDefault(msg, 5, ""),
-    nodeAddressesList: jspb.Message.toObjectList(msg.getNodeAddressesList(),
+addressesList: (f = jspb.Message.getRepeatedField(msg, 1)) == null ? undefined : f,
+identityKey: jspb.Message.getFieldWithDefault(msg, 2, ""),
+globalFeatures: msg.getGlobalFeatures_asB64(),
+alias: jspb.Message.getFieldWithDefault(msg, 4, ""),
+color: jspb.Message.getFieldWithDefault(msg, 5, ""),
+nodeAddressesList: jspb.Message.toObjectList(msg.getNodeAddressesList(),
     proto.lnrpc.NodeAddress.toObject, includeInstance),
-    featuresMap: (f = msg.getFeaturesMap()) ? f.toObject(includeInstance, proto.lnrpc.Feature.toObject) : []
+featuresMap: (f = msg.getFeaturesMap()) ? f.toObject(includeInstance, proto.lnrpc.Feature.toObject) : []
   };
 
   if (includeInstance) {
@@ -40834,12 +40834,12 @@ proto.lnrpc.ChannelEdgeUpdate.prototype.toObject = function(opt_includeInstance)
  */
 proto.lnrpc.ChannelEdgeUpdate.toObject = function(includeInstance, msg) {
   var f, obj = {
-    chanId: jspb.Message.getFieldWithDefault(msg, 1, "0"),
-    chanPoint: (f = msg.getChanPoint()) && proto.lnrpc.ChannelPoint.toObject(includeInstance, f),
-    capacity: jspb.Message.getFieldWithDefault(msg, 3, "0"),
-    routingPolicy: (f = msg.getRoutingPolicy()) && proto.lnrpc.RoutingPolicy.toObject(includeInstance, f),
-    advertisingNode: jspb.Message.getFieldWithDefault(msg, 5, ""),
-    connectingNode: jspb.Message.getFieldWithDefault(msg, 6, "")
+chanId: jspb.Message.getFieldWithDefault(msg, 1, "0"),
+chanPoint: (f = msg.getChanPoint()) && proto.lnrpc.ChannelPoint.toObject(includeInstance, f),
+capacity: jspb.Message.getFieldWithDefault(msg, 3, "0"),
+routingPolicy: (f = msg.getRoutingPolicy()) && proto.lnrpc.RoutingPolicy.toObject(includeInstance, f),
+advertisingNode: jspb.Message.getFieldWithDefault(msg, 5, ""),
+connectingNode: jspb.Message.getFieldWithDefault(msg, 6, "")
   };
 
   if (includeInstance) {
@@ -41156,10 +41156,10 @@ proto.lnrpc.ClosedChannelUpdate.prototype.toObject = function(opt_includeInstanc
  */
 proto.lnrpc.ClosedChannelUpdate.toObject = function(includeInstance, msg) {
   var f, obj = {
-    chanId: jspb.Message.getFieldWithDefault(msg, 1, "0"),
-    capacity: jspb.Message.getFieldWithDefault(msg, 2, "0"),
-    closedHeight: jspb.Message.getFieldWithDefault(msg, 3, 0),
-    chanPoint: (f = msg.getChanPoint()) && proto.lnrpc.ChannelPoint.toObject(includeInstance, f)
+chanId: jspb.Message.getFieldWithDefault(msg, 1, "0"),
+capacity: jspb.Message.getFieldWithDefault(msg, 2, "0"),
+closedHeight: jspb.Message.getFieldWithDefault(msg, 3, 0),
+chanPoint: (f = msg.getChanPoint()) && proto.lnrpc.ChannelPoint.toObject(includeInstance, f)
   };
 
   if (includeInstance) {
@@ -41397,11 +41397,11 @@ proto.lnrpc.HopHint.prototype.toObject = function(opt_includeInstance) {
  */
 proto.lnrpc.HopHint.toObject = function(includeInstance, msg) {
   var f, obj = {
-    nodeId: jspb.Message.getFieldWithDefault(msg, 1, ""),
-    chanId: jspb.Message.getFieldWithDefault(msg, 2, "0"),
-    feeBaseMsat: jspb.Message.getFieldWithDefault(msg, 3, 0),
-    feeProportionalMillionths: jspb.Message.getFieldWithDefault(msg, 4, 0),
-    cltvExpiryDelta: jspb.Message.getFieldWithDefault(msg, 5, 0)
+nodeId: jspb.Message.getFieldWithDefault(msg, 1, ""),
+chanId: jspb.Message.getFieldWithDefault(msg, 2, "0"),
+feeBaseMsat: jspb.Message.getFieldWithDefault(msg, 3, 0),
+feeProportionalMillionths: jspb.Message.getFieldWithDefault(msg, 4, 0),
+cltvExpiryDelta: jspb.Message.getFieldWithDefault(msg, 5, 0)
   };
 
   if (includeInstance) {
@@ -41647,7 +41647,7 @@ proto.lnrpc.SetID.prototype.toObject = function(opt_includeInstance) {
  */
 proto.lnrpc.SetID.toObject = function(includeInstance, msg) {
   var f, obj = {
-    setId: msg.getSetId_asB64()
+setId: msg.getSetId_asB64()
   };
 
   if (includeInstance) {
@@ -41808,7 +41808,7 @@ proto.lnrpc.RouteHint.prototype.toObject = function(opt_includeInstance) {
  */
 proto.lnrpc.RouteHint.toObject = function(includeInstance, msg) {
   var f, obj = {
-    hopHintsList: jspb.Message.toObjectList(msg.getHopHintsList(),
+hopHintsList: jspb.Message.toObjectList(msg.getHopHintsList(),
     proto.lnrpc.HopHint.toObject, includeInstance)
   };
 
@@ -41968,13 +41968,13 @@ proto.lnrpc.BlindedPaymentPath.prototype.toObject = function(opt_includeInstance
  */
 proto.lnrpc.BlindedPaymentPath.toObject = function(includeInstance, msg) {
   var f, obj = {
-    blindedPath: (f = msg.getBlindedPath()) && proto.lnrpc.BlindedPath.toObject(includeInstance, f),
-    baseFeeMsat: jspb.Message.getFieldWithDefault(msg, 2, "0"),
-    proportionalFeeRate: jspb.Message.getFieldWithDefault(msg, 3, 0),
-    totalCltvDelta: jspb.Message.getFieldWithDefault(msg, 4, 0),
-    htlcMinMsat: jspb.Message.getFieldWithDefault(msg, 5, "0"),
-    htlcMaxMsat: jspb.Message.getFieldWithDefault(msg, 6, "0"),
-    featuresList: (f = jspb.Message.getRepeatedField(msg, 7)) == null ? undefined : f
+blindedPath: (f = msg.getBlindedPath()) && proto.lnrpc.BlindedPath.toObject(includeInstance, f),
+baseFeeMsat: jspb.Message.getFieldWithDefault(msg, 2, "0"),
+proportionalFeeRate: jspb.Message.getFieldWithDefault(msg, 3, 0),
+totalCltvDelta: jspb.Message.getFieldWithDefault(msg, 4, 0),
+htlcMinMsat: jspb.Message.getFieldWithDefault(msg, 5, "0"),
+htlcMaxMsat: jspb.Message.getFieldWithDefault(msg, 6, "0"),
+featuresList: (f = jspb.Message.getRepeatedField(msg, 7)) == null ? undefined : f
   };
 
   if (includeInstance) {
@@ -42327,9 +42327,9 @@ proto.lnrpc.BlindedPath.prototype.toObject = function(opt_includeInstance) {
  */
 proto.lnrpc.BlindedPath.toObject = function(includeInstance, msg) {
   var f, obj = {
-    introductionNode: msg.getIntroductionNode_asB64(),
-    blindingPoint: msg.getBlindingPoint_asB64(),
-    blindedHopsList: jspb.Message.toObjectList(msg.getBlindedHopsList(),
+introductionNode: msg.getIntroductionNode_asB64(),
+blindingPoint: msg.getBlindingPoint_asB64(),
+blindedHopsList: jspb.Message.toObjectList(msg.getBlindedHopsList(),
     proto.lnrpc.BlindedHop.toObject, includeInstance)
   };
 
@@ -42588,8 +42588,8 @@ proto.lnrpc.BlindedHop.prototype.toObject = function(opt_includeInstance) {
  */
 proto.lnrpc.BlindedHop.toObject = function(includeInstance, msg) {
   var f, obj = {
-    blindedNode: msg.getBlindedNode_asB64(),
-    encryptedData: msg.getEncryptedData_asB64()
+blindedNode: msg.getBlindedNode_asB64(),
+encryptedData: msg.getEncryptedData_asB64()
   };
 
   if (includeInstance) {
@@ -42796,10 +42796,10 @@ proto.lnrpc.AMPInvoiceState.prototype.toObject = function(opt_includeInstance) {
  */
 proto.lnrpc.AMPInvoiceState.toObject = function(includeInstance, msg) {
   var f, obj = {
-    state: jspb.Message.getFieldWithDefault(msg, 1, 0),
-    settleIndex: jspb.Message.getFieldWithDefault(msg, 2, "0"),
-    settleTime: jspb.Message.getFieldWithDefault(msg, 3, "0"),
-    amtPaidMsat: jspb.Message.getFieldWithDefault(msg, 5, "0")
+state: jspb.Message.getFieldWithDefault(msg, 1, 0),
+settleIndex: jspb.Message.getFieldWithDefault(msg, 2, "0"),
+settleTime: jspb.Message.getFieldWithDefault(msg, 3, "0"),
+amtPaidMsat: jspb.Message.getFieldWithDefault(msg, 5, "0")
   };
 
   if (includeInstance) {
@@ -43023,37 +43023,37 @@ proto.lnrpc.Invoice.prototype.toObject = function(opt_includeInstance) {
  */
 proto.lnrpc.Invoice.toObject = function(includeInstance, msg) {
   var f, obj = {
-    memo: jspb.Message.getFieldWithDefault(msg, 1, ""),
-    rPreimage: msg.getRPreimage_asB64(),
-    rHash: msg.getRHash_asB64(),
-    value: jspb.Message.getFieldWithDefault(msg, 5, "0"),
-    valueMsat: jspb.Message.getFieldWithDefault(msg, 23, "0"),
-    settled: jspb.Message.getBooleanFieldWithDefault(msg, 6, false),
-    creationDate: jspb.Message.getFieldWithDefault(msg, 7, "0"),
-    settleDate: jspb.Message.getFieldWithDefault(msg, 8, "0"),
-    paymentRequest: jspb.Message.getFieldWithDefault(msg, 9, ""),
-    descriptionHash: msg.getDescriptionHash_asB64(),
-    expiry: jspb.Message.getFieldWithDefault(msg, 11, "0"),
-    fallbackAddr: jspb.Message.getFieldWithDefault(msg, 12, ""),
-    cltvExpiry: jspb.Message.getFieldWithDefault(msg, 13, "0"),
-    routeHintsList: jspb.Message.toObjectList(msg.getRouteHintsList(),
+memo: jspb.Message.getFieldWithDefault(msg, 1, ""),
+rPreimage: msg.getRPreimage_asB64(),
+rHash: msg.getRHash_asB64(),
+value: jspb.Message.getFieldWithDefault(msg, 5, "0"),
+valueMsat: jspb.Message.getFieldWithDefault(msg, 23, "0"),
+settled: jspb.Message.getBooleanFieldWithDefault(msg, 6, false),
+creationDate: jspb.Message.getFieldWithDefault(msg, 7, "0"),
+settleDate: jspb.Message.getFieldWithDefault(msg, 8, "0"),
+paymentRequest: jspb.Message.getFieldWithDefault(msg, 9, ""),
+descriptionHash: msg.getDescriptionHash_asB64(),
+expiry: jspb.Message.getFieldWithDefault(msg, 11, "0"),
+fallbackAddr: jspb.Message.getFieldWithDefault(msg, 12, ""),
+cltvExpiry: jspb.Message.getFieldWithDefault(msg, 13, "0"),
+routeHintsList: jspb.Message.toObjectList(msg.getRouteHintsList(),
     proto.lnrpc.RouteHint.toObject, includeInstance),
-    pb_private: jspb.Message.getBooleanFieldWithDefault(msg, 15, false),
-    addIndex: jspb.Message.getFieldWithDefault(msg, 16, "0"),
-    settleIndex: jspb.Message.getFieldWithDefault(msg, 17, "0"),
-    amtPaid: jspb.Message.getFieldWithDefault(msg, 18, "0"),
-    amtPaidSat: jspb.Message.getFieldWithDefault(msg, 19, "0"),
-    amtPaidMsat: jspb.Message.getFieldWithDefault(msg, 20, "0"),
-    state: jspb.Message.getFieldWithDefault(msg, 21, 0),
-    htlcsList: jspb.Message.toObjectList(msg.getHtlcsList(),
+pb_private: jspb.Message.getBooleanFieldWithDefault(msg, 15, false),
+addIndex: jspb.Message.getFieldWithDefault(msg, 16, "0"),
+settleIndex: jspb.Message.getFieldWithDefault(msg, 17, "0"),
+amtPaid: jspb.Message.getFieldWithDefault(msg, 18, "0"),
+amtPaidSat: jspb.Message.getFieldWithDefault(msg, 19, "0"),
+amtPaidMsat: jspb.Message.getFieldWithDefault(msg, 20, "0"),
+state: jspb.Message.getFieldWithDefault(msg, 21, 0),
+htlcsList: jspb.Message.toObjectList(msg.getHtlcsList(),
     proto.lnrpc.InvoiceHTLC.toObject, includeInstance),
-    featuresMap: (f = msg.getFeaturesMap()) ? f.toObject(includeInstance, proto.lnrpc.Feature.toObject) : [],
-    isKeysend: jspb.Message.getBooleanFieldWithDefault(msg, 25, false),
-    paymentAddr: msg.getPaymentAddr_asB64(),
-    isAmp: jspb.Message.getBooleanFieldWithDefault(msg, 27, false),
-    ampInvoiceStateMap: (f = msg.getAmpInvoiceStateMap()) ? f.toObject(includeInstance, proto.lnrpc.AMPInvoiceState.toObject) : [],
-    isBlinded: jspb.Message.getBooleanFieldWithDefault(msg, 29, false),
-    blindedPathConfig: (f = msg.getBlindedPathConfig()) && proto.lnrpc.BlindedPathConfig.toObject(includeInstance, f)
+featuresMap: (f = msg.getFeaturesMap()) ? f.toObject(includeInstance, proto.lnrpc.Feature.toObject) : [],
+isKeysend: jspb.Message.getBooleanFieldWithDefault(msg, 25, false),
+paymentAddr: msg.getPaymentAddr_asB64(),
+isAmp: jspb.Message.getBooleanFieldWithDefault(msg, 27, false),
+ampInvoiceStateMap: (f = msg.getAmpInvoiceStateMap()) ? f.toObject(includeInstance, proto.lnrpc.AMPInvoiceState.toObject) : [],
+isBlinded: jspb.Message.getBooleanFieldWithDefault(msg, 29, false),
+blindedPathConfig: (f = msg.getBlindedPathConfig()) && proto.lnrpc.BlindedPathConfig.toObject(includeInstance, f)
   };
 
   if (includeInstance) {
@@ -44181,11 +44181,11 @@ proto.lnrpc.BlindedPathConfig.prototype.toObject = function(opt_includeInstance)
  */
 proto.lnrpc.BlindedPathConfig.toObject = function(includeInstance, msg) {
   var f, obj = {
-    minNumRealHops: jspb.Message.getFieldWithDefault(msg, 1, 0),
-    numHops: jspb.Message.getFieldWithDefault(msg, 2, 0),
-    maxNumPaths: jspb.Message.getFieldWithDefault(msg, 3, 0),
-    nodeOmissionListList: msg.getNodeOmissionListList_asB64(),
-    incomingChannelListList: (f = jspb.Message.getRepeatedField(msg, 5)) == null ? undefined : f
+minNumRealHops: (f = jspb.Message.getField(msg, 1)) == null ? undefined : f,
+numHops: (f = jspb.Message.getField(msg, 2)) == null ? undefined : f,
+maxNumPaths: (f = jspb.Message.getField(msg, 3)) == null ? undefined : f,
+nodeOmissionListList: msg.getNodeOmissionListList_asB64(),
+incomingChannelListList: (f = jspb.Message.getRepeatedField(msg, 5)) == null ? undefined : f
   };
 
   if (includeInstance) {
@@ -44549,18 +44549,18 @@ proto.lnrpc.InvoiceHTLC.prototype.toObject = function(opt_includeInstance) {
  */
 proto.lnrpc.InvoiceHTLC.toObject = function(includeInstance, msg) {
   var f, obj = {
-    chanId: jspb.Message.getFieldWithDefault(msg, 1, "0"),
-    htlcIndex: jspb.Message.getFieldWithDefault(msg, 2, "0"),
-    amtMsat: jspb.Message.getFieldWithDefault(msg, 3, "0"),
-    acceptHeight: jspb.Message.getFieldWithDefault(msg, 4, 0),
-    acceptTime: jspb.Message.getFieldWithDefault(msg, 5, "0"),
-    resolveTime: jspb.Message.getFieldWithDefault(msg, 6, "0"),
-    expiryHeight: jspb.Message.getFieldWithDefault(msg, 7, 0),
-    state: jspb.Message.getFieldWithDefault(msg, 8, 0),
-    customRecordsMap: (f = msg.getCustomRecordsMap()) ? f.toObject(includeInstance, undefined) : [],
-    mppTotalAmtMsat: jspb.Message.getFieldWithDefault(msg, 10, "0"),
-    amp: (f = msg.getAmp()) && proto.lnrpc.AMP.toObject(includeInstance, f),
-    customChannelData: msg.getCustomChannelData_asB64()
+chanId: jspb.Message.getFieldWithDefault(msg, 1, "0"),
+htlcIndex: jspb.Message.getFieldWithDefault(msg, 2, "0"),
+amtMsat: jspb.Message.getFieldWithDefault(msg, 3, "0"),
+acceptHeight: jspb.Message.getFieldWithDefault(msg, 4, 0),
+acceptTime: jspb.Message.getFieldWithDefault(msg, 5, "0"),
+resolveTime: jspb.Message.getFieldWithDefault(msg, 6, "0"),
+expiryHeight: jspb.Message.getFieldWithDefault(msg, 7, 0),
+state: jspb.Message.getFieldWithDefault(msg, 8, 0),
+customRecordsMap: (f = msg.getCustomRecordsMap()) ? f.toObject(includeInstance, undefined) : [],
+mppTotalAmtMsat: jspb.Message.getFieldWithDefault(msg, 10, "0"),
+amp: (f = msg.getAmp()) && proto.lnrpc.AMP.toObject(includeInstance, f),
+customChannelData: msg.getCustomChannelData_asB64()
   };
 
   if (includeInstance) {
@@ -45058,11 +45058,11 @@ proto.lnrpc.AMP.prototype.toObject = function(opt_includeInstance) {
  */
 proto.lnrpc.AMP.toObject = function(includeInstance, msg) {
   var f, obj = {
-    rootShare: msg.getRootShare_asB64(),
-    setId: msg.getSetId_asB64(),
-    childIndex: jspb.Message.getFieldWithDefault(msg, 3, 0),
-    hash: msg.getHash_asB64(),
-    preimage: msg.getPreimage_asB64()
+rootShare: msg.getRootShare_asB64(),
+setId: msg.getSetId_asB64(),
+childIndex: jspb.Message.getFieldWithDefault(msg, 3, 0),
+hash: msg.getHash_asB64(),
+preimage: msg.getPreimage_asB64()
   };
 
   if (includeInstance) {
@@ -45404,10 +45404,10 @@ proto.lnrpc.AddInvoiceResponse.prototype.toObject = function(opt_includeInstance
  */
 proto.lnrpc.AddInvoiceResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    rHash: msg.getRHash_asB64(),
-    paymentRequest: jspb.Message.getFieldWithDefault(msg, 2, ""),
-    addIndex: jspb.Message.getFieldWithDefault(msg, 16, "0"),
-    paymentAddr: msg.getPaymentAddr_asB64()
+rHash: msg.getRHash_asB64(),
+paymentRequest: jspb.Message.getFieldWithDefault(msg, 2, ""),
+addIndex: jspb.Message.getFieldWithDefault(msg, 16, "0"),
+paymentAddr: msg.getPaymentAddr_asB64()
   };
 
   if (includeInstance) {
@@ -45672,8 +45672,8 @@ proto.lnrpc.PaymentHash.prototype.toObject = function(opt_includeInstance) {
  */
 proto.lnrpc.PaymentHash.toObject = function(includeInstance, msg) {
   var f, obj = {
-    rHashStr: jspb.Message.getFieldWithDefault(msg, 1, ""),
-    rHash: msg.getRHash_asB64()
+rHashStr: jspb.Message.getFieldWithDefault(msg, 1, ""),
+rHash: msg.getRHash_asB64()
   };
 
   if (includeInstance) {
@@ -45856,12 +45856,12 @@ proto.lnrpc.ListInvoiceRequest.prototype.toObject = function(opt_includeInstance
  */
 proto.lnrpc.ListInvoiceRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    pendingOnly: jspb.Message.getBooleanFieldWithDefault(msg, 1, false),
-    indexOffset: jspb.Message.getFieldWithDefault(msg, 4, "0"),
-    numMaxInvoices: jspb.Message.getFieldWithDefault(msg, 5, "0"),
-    reversed: jspb.Message.getBooleanFieldWithDefault(msg, 6, false),
-    creationDateStart: jspb.Message.getFieldWithDefault(msg, 7, "0"),
-    creationDateEnd: jspb.Message.getFieldWithDefault(msg, 8, "0")
+pendingOnly: jspb.Message.getBooleanFieldWithDefault(msg, 1, false),
+indexOffset: jspb.Message.getFieldWithDefault(msg, 4, "0"),
+numMaxInvoices: jspb.Message.getFieldWithDefault(msg, 5, "0"),
+reversed: jspb.Message.getBooleanFieldWithDefault(msg, 6, false),
+creationDateStart: jspb.Message.getFieldWithDefault(msg, 7, "0"),
+creationDateEnd: jspb.Message.getFieldWithDefault(msg, 8, "0")
   };
 
   if (includeInstance) {
@@ -46143,10 +46143,10 @@ proto.lnrpc.ListInvoiceResponse.prototype.toObject = function(opt_includeInstanc
  */
 proto.lnrpc.ListInvoiceResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    invoicesList: jspb.Message.toObjectList(msg.getInvoicesList(),
+invoicesList: jspb.Message.toObjectList(msg.getInvoicesList(),
     proto.lnrpc.Invoice.toObject, includeInstance),
-    lastIndexOffset: jspb.Message.getFieldWithDefault(msg, 2, "0"),
-    firstIndexOffset: jspb.Message.getFieldWithDefault(msg, 3, "0")
+lastIndexOffset: jspb.Message.getFieldWithDefault(msg, 2, "0"),
+firstIndexOffset: jspb.Message.getFieldWithDefault(msg, 3, "0")
   };
 
   if (includeInstance) {
@@ -46356,8 +46356,8 @@ proto.lnrpc.InvoiceSubscription.prototype.toObject = function(opt_includeInstanc
  */
 proto.lnrpc.InvoiceSubscription.toObject = function(includeInstance, msg) {
   var f, obj = {
-    addIndex: jspb.Message.getFieldWithDefault(msg, 1, "0"),
-    settleIndex: jspb.Message.getFieldWithDefault(msg, 2, "0")
+addIndex: jspb.Message.getFieldWithDefault(msg, 1, "0"),
+settleIndex: jspb.Message.getFieldWithDefault(msg, 2, "0")
   };
 
   if (includeInstance) {
@@ -46516,7 +46516,7 @@ proto.lnrpc.DelCanceledInvoiceReq.prototype.toObject = function(opt_includeInsta
  */
 proto.lnrpc.DelCanceledInvoiceReq.toObject = function(includeInstance, msg) {
   var f, obj = {
-    invoiceHash: jspb.Message.getFieldWithDefault(msg, 1, "")
+invoiceHash: jspb.Message.getFieldWithDefault(msg, 1, "")
   };
 
   if (includeInstance) {
@@ -46646,7 +46646,7 @@ proto.lnrpc.DelCanceledInvoiceResp.prototype.toObject = function(opt_includeInst
  */
 proto.lnrpc.DelCanceledInvoiceResp.toObject = function(includeInstance, msg) {
   var f, obj = {
-    status: jspb.Message.getFieldWithDefault(msg, 1, "")
+status: jspb.Message.getFieldWithDefault(msg, 1, "")
   };
 
   if (includeInstance) {
@@ -46783,23 +46783,23 @@ proto.lnrpc.Payment.prototype.toObject = function(opt_includeInstance) {
  */
 proto.lnrpc.Payment.toObject = function(includeInstance, msg) {
   var f, obj = {
-    paymentHash: jspb.Message.getFieldWithDefault(msg, 1, ""),
-    value: jspb.Message.getFieldWithDefault(msg, 2, "0"),
-    creationDate: jspb.Message.getFieldWithDefault(msg, 3, "0"),
-    fee: jspb.Message.getFieldWithDefault(msg, 5, "0"),
-    paymentPreimage: jspb.Message.getFieldWithDefault(msg, 6, ""),
-    valueSat: jspb.Message.getFieldWithDefault(msg, 7, "0"),
-    valueMsat: jspb.Message.getFieldWithDefault(msg, 8, "0"),
-    paymentRequest: jspb.Message.getFieldWithDefault(msg, 9, ""),
-    status: jspb.Message.getFieldWithDefault(msg, 10, 0),
-    feeSat: jspb.Message.getFieldWithDefault(msg, 11, "0"),
-    feeMsat: jspb.Message.getFieldWithDefault(msg, 12, "0"),
-    creationTimeNs: jspb.Message.getFieldWithDefault(msg, 13, "0"),
-    htlcsList: jspb.Message.toObjectList(msg.getHtlcsList(),
+paymentHash: jspb.Message.getFieldWithDefault(msg, 1, ""),
+value: jspb.Message.getFieldWithDefault(msg, 2, "0"),
+creationDate: jspb.Message.getFieldWithDefault(msg, 3, "0"),
+fee: jspb.Message.getFieldWithDefault(msg, 5, "0"),
+paymentPreimage: jspb.Message.getFieldWithDefault(msg, 6, ""),
+valueSat: jspb.Message.getFieldWithDefault(msg, 7, "0"),
+valueMsat: jspb.Message.getFieldWithDefault(msg, 8, "0"),
+paymentRequest: jspb.Message.getFieldWithDefault(msg, 9, ""),
+status: jspb.Message.getFieldWithDefault(msg, 10, 0),
+feeSat: jspb.Message.getFieldWithDefault(msg, 11, "0"),
+feeMsat: jspb.Message.getFieldWithDefault(msg, 12, "0"),
+creationTimeNs: jspb.Message.getFieldWithDefault(msg, 13, "0"),
+htlcsList: jspb.Message.toObjectList(msg.getHtlcsList(),
     proto.lnrpc.HTLCAttempt.toObject, includeInstance),
-    paymentIndex: jspb.Message.getFieldWithDefault(msg, 15, "0"),
-    failureReason: jspb.Message.getFieldWithDefault(msg, 16, 0),
-    firstHopCustomRecordsMap: (f = msg.getFirstHopCustomRecordsMap()) ? f.toObject(includeInstance, undefined) : []
+paymentIndex: jspb.Message.getFieldWithDefault(msg, 15, "0"),
+failureReason: jspb.Message.getFieldWithDefault(msg, 16, 0),
+firstHopCustomRecordsMap: (f = msg.getFirstHopCustomRecordsMap()) ? f.toObject(includeInstance, undefined) : []
   };
 
   if (includeInstance) {
@@ -47401,13 +47401,13 @@ proto.lnrpc.HTLCAttempt.prototype.toObject = function(opt_includeInstance) {
  */
 proto.lnrpc.HTLCAttempt.toObject = function(includeInstance, msg) {
   var f, obj = {
-    attemptId: jspb.Message.getFieldWithDefault(msg, 7, "0"),
-    status: jspb.Message.getFieldWithDefault(msg, 1, 0),
-    route: (f = msg.getRoute()) && proto.lnrpc.Route.toObject(includeInstance, f),
-    attemptTimeNs: jspb.Message.getFieldWithDefault(msg, 3, "0"),
-    resolveTimeNs: jspb.Message.getFieldWithDefault(msg, 4, "0"),
-    failure: (f = msg.getFailure()) && proto.lnrpc.Failure.toObject(includeInstance, f),
-    preimage: msg.getPreimage_asB64()
+attemptId: jspb.Message.getFieldWithDefault(msg, 7, "0"),
+status: jspb.Message.getFieldWithDefault(msg, 1, 0),
+route: (f = msg.getRoute()) && proto.lnrpc.Route.toObject(includeInstance, f),
+attemptTimeNs: jspb.Message.getFieldWithDefault(msg, 3, "0"),
+resolveTimeNs: jspb.Message.getFieldWithDefault(msg, 4, "0"),
+failure: (f = msg.getFailure()) && proto.lnrpc.Failure.toObject(includeInstance, f),
+preimage: msg.getPreimage_asB64()
   };
 
   if (includeInstance) {
@@ -47786,14 +47786,14 @@ proto.lnrpc.ListPaymentsRequest.prototype.toObject = function(opt_includeInstanc
  */
 proto.lnrpc.ListPaymentsRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    includeIncomplete: jspb.Message.getBooleanFieldWithDefault(msg, 1, false),
-    indexOffset: jspb.Message.getFieldWithDefault(msg, 2, "0"),
-    maxPayments: jspb.Message.getFieldWithDefault(msg, 3, "0"),
-    reversed: jspb.Message.getBooleanFieldWithDefault(msg, 4, false),
-    countTotalPayments: jspb.Message.getBooleanFieldWithDefault(msg, 5, false),
-    creationDateStart: jspb.Message.getFieldWithDefault(msg, 6, "0"),
-    creationDateEnd: jspb.Message.getFieldWithDefault(msg, 7, "0"),
-    omitHops: jspb.Message.getBooleanFieldWithDefault(msg, 8, false)
+includeIncomplete: jspb.Message.getBooleanFieldWithDefault(msg, 1, false),
+indexOffset: jspb.Message.getFieldWithDefault(msg, 2, "0"),
+maxPayments: jspb.Message.getFieldWithDefault(msg, 3, "0"),
+reversed: jspb.Message.getBooleanFieldWithDefault(msg, 4, false),
+countTotalPayments: jspb.Message.getBooleanFieldWithDefault(msg, 5, false),
+creationDateStart: jspb.Message.getFieldWithDefault(msg, 6, "0"),
+creationDateEnd: jspb.Message.getFieldWithDefault(msg, 7, "0"),
+omitHops: jspb.Message.getBooleanFieldWithDefault(msg, 8, false)
   };
 
   if (includeInstance) {
@@ -48133,11 +48133,11 @@ proto.lnrpc.ListPaymentsResponse.prototype.toObject = function(opt_includeInstan
  */
 proto.lnrpc.ListPaymentsResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    paymentsList: jspb.Message.toObjectList(msg.getPaymentsList(),
+paymentsList: jspb.Message.toObjectList(msg.getPaymentsList(),
     proto.lnrpc.Payment.toObject, includeInstance),
-    firstIndexOffset: jspb.Message.getFieldWithDefault(msg, 2, "0"),
-    lastIndexOffset: jspb.Message.getFieldWithDefault(msg, 3, "0"),
-    totalNumPayments: jspb.Message.getFieldWithDefault(msg, 4, "0")
+firstIndexOffset: jspb.Message.getFieldWithDefault(msg, 2, "0"),
+lastIndexOffset: jspb.Message.getFieldWithDefault(msg, 3, "0"),
+totalNumPayments: jspb.Message.getFieldWithDefault(msg, 4, "0")
   };
 
   if (includeInstance) {
@@ -48376,8 +48376,8 @@ proto.lnrpc.DeletePaymentRequest.prototype.toObject = function(opt_includeInstan
  */
 proto.lnrpc.DeletePaymentRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    paymentHash: msg.getPaymentHash_asB64(),
-    failedHtlcsOnly: jspb.Message.getBooleanFieldWithDefault(msg, 2, false)
+paymentHash: msg.getPaymentHash_asB64(),
+failedHtlcsOnly: jspb.Message.getBooleanFieldWithDefault(msg, 2, false)
   };
 
   if (includeInstance) {
@@ -48560,9 +48560,9 @@ proto.lnrpc.DeleteAllPaymentsRequest.prototype.toObject = function(opt_includeIn
  */
 proto.lnrpc.DeleteAllPaymentsRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    failedPaymentsOnly: jspb.Message.getBooleanFieldWithDefault(msg, 1, false),
-    failedHtlcsOnly: jspb.Message.getBooleanFieldWithDefault(msg, 2, false),
-    allPayments: jspb.Message.getBooleanFieldWithDefault(msg, 3, false)
+failedPaymentsOnly: jspb.Message.getBooleanFieldWithDefault(msg, 1, false),
+failedHtlcsOnly: jspb.Message.getBooleanFieldWithDefault(msg, 2, false),
+allPayments: jspb.Message.getBooleanFieldWithDefault(msg, 3, false)
   };
 
   if (includeInstance) {
@@ -48750,7 +48750,7 @@ proto.lnrpc.DeletePaymentResponse.prototype.toObject = function(opt_includeInsta
  */
 proto.lnrpc.DeletePaymentResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    status: jspb.Message.getFieldWithDefault(msg, 1, "")
+status: jspb.Message.getFieldWithDefault(msg, 1, "")
   };
 
   if (includeInstance) {
@@ -48880,7 +48880,7 @@ proto.lnrpc.DeleteAllPaymentsResponse.prototype.toObject = function(opt_includeI
  */
 proto.lnrpc.DeleteAllPaymentsResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    status: jspb.Message.getFieldWithDefault(msg, 1, "")
+status: jspb.Message.getFieldWithDefault(msg, 1, "")
   };
 
   if (includeInstance) {
@@ -49010,9 +49010,9 @@ proto.lnrpc.AbandonChannelRequest.prototype.toObject = function(opt_includeInsta
  */
 proto.lnrpc.AbandonChannelRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    channelPoint: (f = msg.getChannelPoint()) && proto.lnrpc.ChannelPoint.toObject(includeInstance, f),
-    pendingFundingShimOnly: jspb.Message.getBooleanFieldWithDefault(msg, 2, false),
-    iKnowWhatIAmDoing: jspb.Message.getBooleanFieldWithDefault(msg, 3, false)
+channelPoint: (f = msg.getChannelPoint()) && proto.lnrpc.ChannelPoint.toObject(includeInstance, f),
+pendingFundingShimOnly: jspb.Message.getBooleanFieldWithDefault(msg, 2, false),
+iKnowWhatIAmDoing: jspb.Message.getBooleanFieldWithDefault(msg, 3, false)
   };
 
   if (includeInstance) {
@@ -49221,7 +49221,7 @@ proto.lnrpc.AbandonChannelResponse.prototype.toObject = function(opt_includeInst
  */
 proto.lnrpc.AbandonChannelResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    status: jspb.Message.getFieldWithDefault(msg, 1, "")
+status: jspb.Message.getFieldWithDefault(msg, 1, "")
   };
 
   if (includeInstance) {
@@ -49351,8 +49351,8 @@ proto.lnrpc.DebugLevelRequest.prototype.toObject = function(opt_includeInstance)
  */
 proto.lnrpc.DebugLevelRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    show: jspb.Message.getBooleanFieldWithDefault(msg, 1, false),
-    levelSpec: jspb.Message.getFieldWithDefault(msg, 2, "")
+show: jspb.Message.getBooleanFieldWithDefault(msg, 1, false),
+levelSpec: jspb.Message.getFieldWithDefault(msg, 2, "")
   };
 
   if (includeInstance) {
@@ -49511,7 +49511,7 @@ proto.lnrpc.DebugLevelResponse.prototype.toObject = function(opt_includeInstance
  */
 proto.lnrpc.DebugLevelResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    subSystems: jspb.Message.getFieldWithDefault(msg, 1, "")
+subSystems: jspb.Message.getFieldWithDefault(msg, 1, "")
   };
 
   if (includeInstance) {
@@ -49641,7 +49641,7 @@ proto.lnrpc.PayReqString.prototype.toObject = function(opt_includeInstance) {
  */
 proto.lnrpc.PayReqString.toObject = function(includeInstance, msg) {
   var f, obj = {
-    payReq: jspb.Message.getFieldWithDefault(msg, 1, "")
+payReq: jspb.Message.getFieldWithDefault(msg, 1, "")
   };
 
   if (includeInstance) {
@@ -49778,21 +49778,21 @@ proto.lnrpc.PayReq.prototype.toObject = function(opt_includeInstance) {
  */
 proto.lnrpc.PayReq.toObject = function(includeInstance, msg) {
   var f, obj = {
-    destination: jspb.Message.getFieldWithDefault(msg, 1, ""),
-    paymentHash: jspb.Message.getFieldWithDefault(msg, 2, ""),
-    numSatoshis: jspb.Message.getFieldWithDefault(msg, 3, "0"),
-    timestamp: jspb.Message.getFieldWithDefault(msg, 4, "0"),
-    expiry: jspb.Message.getFieldWithDefault(msg, 5, "0"),
-    description: jspb.Message.getFieldWithDefault(msg, 6, ""),
-    descriptionHash: jspb.Message.getFieldWithDefault(msg, 7, ""),
-    fallbackAddr: jspb.Message.getFieldWithDefault(msg, 8, ""),
-    cltvExpiry: jspb.Message.getFieldWithDefault(msg, 9, "0"),
-    routeHintsList: jspb.Message.toObjectList(msg.getRouteHintsList(),
+destination: jspb.Message.getFieldWithDefault(msg, 1, ""),
+paymentHash: jspb.Message.getFieldWithDefault(msg, 2, ""),
+numSatoshis: jspb.Message.getFieldWithDefault(msg, 3, "0"),
+timestamp: jspb.Message.getFieldWithDefault(msg, 4, "0"),
+expiry: jspb.Message.getFieldWithDefault(msg, 5, "0"),
+description: jspb.Message.getFieldWithDefault(msg, 6, ""),
+descriptionHash: jspb.Message.getFieldWithDefault(msg, 7, ""),
+fallbackAddr: jspb.Message.getFieldWithDefault(msg, 8, ""),
+cltvExpiry: jspb.Message.getFieldWithDefault(msg, 9, "0"),
+routeHintsList: jspb.Message.toObjectList(msg.getRouteHintsList(),
     proto.lnrpc.RouteHint.toObject, includeInstance),
-    paymentAddr: msg.getPaymentAddr_asB64(),
-    numMsat: jspb.Message.getFieldWithDefault(msg, 12, "0"),
-    featuresMap: (f = msg.getFeaturesMap()) ? f.toObject(includeInstance, proto.lnrpc.Feature.toObject) : [],
-    blindedPathsList: jspb.Message.toObjectList(msg.getBlindedPathsList(),
+paymentAddr: msg.getPaymentAddr_asB64(),
+numMsat: jspb.Message.getFieldWithDefault(msg, 12, "0"),
+featuresMap: (f = msg.getFeaturesMap()) ? f.toObject(includeInstance, proto.lnrpc.Feature.toObject) : [],
+blindedPathsList: jspb.Message.toObjectList(msg.getBlindedPathsList(),
     proto.lnrpc.BlindedPaymentPath.toObject, includeInstance)
   };
 
@@ -50372,9 +50372,9 @@ proto.lnrpc.Feature.prototype.toObject = function(opt_includeInstance) {
  */
 proto.lnrpc.Feature.toObject = function(includeInstance, msg) {
   var f, obj = {
-    name: jspb.Message.getFieldWithDefault(msg, 2, ""),
-    isRequired: jspb.Message.getBooleanFieldWithDefault(msg, 3, false),
-    isKnown: jspb.Message.getBooleanFieldWithDefault(msg, 4, false)
+name: jspb.Message.getFieldWithDefault(msg, 2, ""),
+isRequired: jspb.Message.getBooleanFieldWithDefault(msg, 3, false),
+isKnown: jspb.Message.getBooleanFieldWithDefault(msg, 4, false)
   };
 
   if (includeInstance) {
@@ -50663,13 +50663,13 @@ proto.lnrpc.ChannelFeeReport.prototype.toObject = function(opt_includeInstance) 
  */
 proto.lnrpc.ChannelFeeReport.toObject = function(includeInstance, msg) {
   var f, obj = {
-    chanId: jspb.Message.getFieldWithDefault(msg, 5, "0"),
-    channelPoint: jspb.Message.getFieldWithDefault(msg, 1, ""),
-    baseFeeMsat: jspb.Message.getFieldWithDefault(msg, 2, "0"),
-    feePerMil: jspb.Message.getFieldWithDefault(msg, 3, "0"),
-    feeRate: jspb.Message.getFloatingPointFieldWithDefault(msg, 4, 0.0),
-    inboundBaseFeeMsat: jspb.Message.getFieldWithDefault(msg, 6, 0),
-    inboundFeePerMil: jspb.Message.getFieldWithDefault(msg, 7, 0)
+chanId: jspb.Message.getFieldWithDefault(msg, 5, "0"),
+channelPoint: jspb.Message.getFieldWithDefault(msg, 1, ""),
+baseFeeMsat: jspb.Message.getFieldWithDefault(msg, 2, "0"),
+feePerMil: jspb.Message.getFieldWithDefault(msg, 3, "0"),
+feeRate: jspb.Message.getFloatingPointFieldWithDefault(msg, 4, 0.0),
+inboundBaseFeeMsat: jspb.Message.getFieldWithDefault(msg, 6, 0),
+inboundFeePerMil: jspb.Message.getFieldWithDefault(msg, 7, 0)
   };
 
   if (includeInstance) {
@@ -50980,11 +50980,11 @@ proto.lnrpc.FeeReportResponse.prototype.toObject = function(opt_includeInstance)
  */
 proto.lnrpc.FeeReportResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    channelFeesList: jspb.Message.toObjectList(msg.getChannelFeesList(),
+channelFeesList: jspb.Message.toObjectList(msg.getChannelFeesList(),
     proto.lnrpc.ChannelFeeReport.toObject, includeInstance),
-    dayFeeSum: jspb.Message.getFieldWithDefault(msg, 2, "0"),
-    weekFeeSum: jspb.Message.getFieldWithDefault(msg, 3, "0"),
-    monthFeeSum: jspb.Message.getFieldWithDefault(msg, 4, "0")
+dayFeeSum: jspb.Message.getFieldWithDefault(msg, 2, "0"),
+weekFeeSum: jspb.Message.getFieldWithDefault(msg, 3, "0"),
+monthFeeSum: jspb.Message.getFieldWithDefault(msg, 4, "0")
   };
 
   if (includeInstance) {
@@ -51223,8 +51223,8 @@ proto.lnrpc.InboundFee.prototype.toObject = function(opt_includeInstance) {
  */
 proto.lnrpc.InboundFee.toObject = function(includeInstance, msg) {
   var f, obj = {
-    baseFeeMsat: jspb.Message.getFieldWithDefault(msg, 1, 0),
-    feeRatePpm: jspb.Message.getFieldWithDefault(msg, 2, 0)
+baseFeeMsat: jspb.Message.getFieldWithDefault(msg, 1, 0),
+feeRatePpm: jspb.Message.getFieldWithDefault(msg, 2, 0)
   };
 
   if (includeInstance) {
@@ -51409,17 +51409,17 @@ proto.lnrpc.PolicyUpdateRequest.prototype.toObject = function(opt_includeInstanc
  */
 proto.lnrpc.PolicyUpdateRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    global: jspb.Message.getBooleanFieldWithDefault(msg, 1, false),
-    chanPoint: (f = msg.getChanPoint()) && proto.lnrpc.ChannelPoint.toObject(includeInstance, f),
-    baseFeeMsat: jspb.Message.getFieldWithDefault(msg, 3, "0"),
-    feeRate: jspb.Message.getFloatingPointFieldWithDefault(msg, 4, 0.0),
-    feeRatePpm: jspb.Message.getFieldWithDefault(msg, 9, 0),
-    timeLockDelta: jspb.Message.getFieldWithDefault(msg, 5, 0),
-    maxHtlcMsat: jspb.Message.getFieldWithDefault(msg, 6, "0"),
-    minHtlcMsat: jspb.Message.getFieldWithDefault(msg, 7, "0"),
-    minHtlcMsatSpecified: jspb.Message.getBooleanFieldWithDefault(msg, 8, false),
-    inboundFee: (f = msg.getInboundFee()) && proto.lnrpc.InboundFee.toObject(includeInstance, f),
-    createMissingEdge: jspb.Message.getBooleanFieldWithDefault(msg, 11, false)
+global: (f = jspb.Message.getBooleanField(msg, 1)) == null ? undefined : f,
+chanPoint: (f = msg.getChanPoint()) && proto.lnrpc.ChannelPoint.toObject(includeInstance, f),
+baseFeeMsat: jspb.Message.getFieldWithDefault(msg, 3, "0"),
+feeRate: jspb.Message.getFloatingPointFieldWithDefault(msg, 4, 0.0),
+feeRatePpm: jspb.Message.getFieldWithDefault(msg, 9, 0),
+timeLockDelta: jspb.Message.getFieldWithDefault(msg, 5, 0),
+maxHtlcMsat: jspb.Message.getFieldWithDefault(msg, 6, "0"),
+minHtlcMsat: jspb.Message.getFieldWithDefault(msg, 7, "0"),
+minHtlcMsatSpecified: jspb.Message.getBooleanFieldWithDefault(msg, 8, false),
+inboundFee: (f = msg.getInboundFee()) && proto.lnrpc.InboundFee.toObject(includeInstance, f),
+createMissingEdge: jspb.Message.getBooleanFieldWithDefault(msg, 11, false)
   };
 
   if (includeInstance) {
@@ -51899,9 +51899,9 @@ proto.lnrpc.FailedUpdate.prototype.toObject = function(opt_includeInstance) {
  */
 proto.lnrpc.FailedUpdate.toObject = function(includeInstance, msg) {
   var f, obj = {
-    outpoint: (f = msg.getOutpoint()) && proto.lnrpc.OutPoint.toObject(includeInstance, f),
-    reason: jspb.Message.getFieldWithDefault(msg, 2, 0),
-    updateError: jspb.Message.getFieldWithDefault(msg, 3, "")
+outpoint: (f = msg.getOutpoint()) && proto.lnrpc.OutPoint.toObject(includeInstance, f),
+reason: jspb.Message.getFieldWithDefault(msg, 2, 0),
+updateError: jspb.Message.getFieldWithDefault(msg, 3, "")
   };
 
   if (includeInstance) {
@@ -52117,7 +52117,7 @@ proto.lnrpc.PolicyUpdateResponse.prototype.toObject = function(opt_includeInstan
  */
 proto.lnrpc.PolicyUpdateResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    failedUpdatesList: jspb.Message.toObjectList(msg.getFailedUpdatesList(),
+failedUpdatesList: jspb.Message.toObjectList(msg.getFailedUpdatesList(),
     proto.lnrpc.FailedUpdate.toObject, includeInstance)
   };
 
@@ -52277,13 +52277,13 @@ proto.lnrpc.ForwardingHistoryRequest.prototype.toObject = function(opt_includeIn
  */
 proto.lnrpc.ForwardingHistoryRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    startTime: jspb.Message.getFieldWithDefault(msg, 1, "0"),
-    endTime: jspb.Message.getFieldWithDefault(msg, 2, "0"),
-    indexOffset: jspb.Message.getFieldWithDefault(msg, 3, 0),
-    numMaxEvents: jspb.Message.getFieldWithDefault(msg, 4, 0),
-    peerAliasLookup: jspb.Message.getBooleanFieldWithDefault(msg, 5, false),
-    incomingChanIdsList: (f = jspb.Message.getRepeatedField(msg, 6)) == null ? undefined : f,
-    outgoingChanIdsList: (f = jspb.Message.getRepeatedField(msg, 7)) == null ? undefined : f
+startTime: jspb.Message.getFieldWithDefault(msg, 1, "0"),
+endTime: jspb.Message.getFieldWithDefault(msg, 2, "0"),
+indexOffset: jspb.Message.getFieldWithDefault(msg, 3, 0),
+numMaxEvents: jspb.Message.getFieldWithDefault(msg, 4, 0),
+peerAliasLookup: jspb.Message.getBooleanFieldWithDefault(msg, 5, false),
+incomingChanIdsList: (f = jspb.Message.getRepeatedField(msg, 6)) == null ? undefined : f,
+outgoingChanIdsList: (f = jspb.Message.getRepeatedField(msg, 7)) == null ? undefined : f
   };
 
   if (includeInstance) {
@@ -52629,20 +52629,20 @@ proto.lnrpc.ForwardingEvent.prototype.toObject = function(opt_includeInstance) {
  */
 proto.lnrpc.ForwardingEvent.toObject = function(includeInstance, msg) {
   var f, obj = {
-    timestamp: jspb.Message.getFieldWithDefault(msg, 1, "0"),
-    chanIdIn: jspb.Message.getFieldWithDefault(msg, 2, "0"),
-    chanIdOut: jspb.Message.getFieldWithDefault(msg, 4, "0"),
-    amtIn: jspb.Message.getFieldWithDefault(msg, 5, "0"),
-    amtOut: jspb.Message.getFieldWithDefault(msg, 6, "0"),
-    fee: jspb.Message.getFieldWithDefault(msg, 7, "0"),
-    feeMsat: jspb.Message.getFieldWithDefault(msg, 8, "0"),
-    amtInMsat: jspb.Message.getFieldWithDefault(msg, 9, "0"),
-    amtOutMsat: jspb.Message.getFieldWithDefault(msg, 10, "0"),
-    timestampNs: jspb.Message.getFieldWithDefault(msg, 11, "0"),
-    peerAliasIn: jspb.Message.getFieldWithDefault(msg, 12, ""),
-    peerAliasOut: jspb.Message.getFieldWithDefault(msg, 13, ""),
-    incomingHtlcId: jspb.Message.getFieldWithDefault(msg, 14, 0),
-    outgoingHtlcId: jspb.Message.getFieldWithDefault(msg, 15, 0)
+timestamp: jspb.Message.getFieldWithDefault(msg, 1, "0"),
+chanIdIn: jspb.Message.getFieldWithDefault(msg, 2, "0"),
+chanIdOut: jspb.Message.getFieldWithDefault(msg, 4, "0"),
+amtIn: jspb.Message.getFieldWithDefault(msg, 5, "0"),
+amtOut: jspb.Message.getFieldWithDefault(msg, 6, "0"),
+fee: jspb.Message.getFieldWithDefault(msg, 7, "0"),
+feeMsat: jspb.Message.getFieldWithDefault(msg, 8, "0"),
+amtInMsat: jspb.Message.getFieldWithDefault(msg, 9, "0"),
+amtOutMsat: jspb.Message.getFieldWithDefault(msg, 10, "0"),
+timestampNs: jspb.Message.getFieldWithDefault(msg, 11, "0"),
+peerAliasIn: jspb.Message.getFieldWithDefault(msg, 12, ""),
+peerAliasOut: jspb.Message.getFieldWithDefault(msg, 13, ""),
+incomingHtlcId: (f = jspb.Message.getField(msg, 14)) == null ? undefined : f,
+outgoingHtlcId: (f = jspb.Message.getField(msg, 15)) == null ? undefined : f
   };
 
   if (includeInstance) {
@@ -53192,9 +53192,9 @@ proto.lnrpc.ForwardingHistoryResponse.prototype.toObject = function(opt_includeI
  */
 proto.lnrpc.ForwardingHistoryResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    forwardingEventsList: jspb.Message.toObjectList(msg.getForwardingEventsList(),
+forwardingEventsList: jspb.Message.toObjectList(msg.getForwardingEventsList(),
     proto.lnrpc.ForwardingEvent.toObject, includeInstance),
-    lastOffsetIndex: jspb.Message.getFieldWithDefault(msg, 2, 0)
+lastOffsetIndex: jspb.Message.getFieldWithDefault(msg, 2, 0)
   };
 
   if (includeInstance) {
@@ -53375,7 +53375,7 @@ proto.lnrpc.ExportChannelBackupRequest.prototype.toObject = function(opt_include
  */
 proto.lnrpc.ExportChannelBackupRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    chanPoint: (f = msg.getChanPoint()) && proto.lnrpc.ChannelPoint.toObject(includeInstance, f)
+chanPoint: (f = msg.getChanPoint()) && proto.lnrpc.ChannelPoint.toObject(includeInstance, f)
   };
 
   if (includeInstance) {
@@ -53526,8 +53526,8 @@ proto.lnrpc.ChannelBackup.prototype.toObject = function(opt_includeInstance) {
  */
 proto.lnrpc.ChannelBackup.toObject = function(includeInstance, msg) {
   var f, obj = {
-    chanPoint: (f = msg.getChanPoint()) && proto.lnrpc.ChannelPoint.toObject(includeInstance, f),
-    chanBackup: msg.getChanBackup_asB64()
+chanPoint: (f = msg.getChanPoint()) && proto.lnrpc.ChannelPoint.toObject(includeInstance, f),
+chanBackup: msg.getChanBackup_asB64()
   };
 
   if (includeInstance) {
@@ -53738,9 +53738,9 @@ proto.lnrpc.MultiChanBackup.prototype.toObject = function(opt_includeInstance) {
  */
 proto.lnrpc.MultiChanBackup.toObject = function(includeInstance, msg) {
   var f, obj = {
-    chanPointsList: jspb.Message.toObjectList(msg.getChanPointsList(),
+chanPointsList: jspb.Message.toObjectList(msg.getChanPointsList(),
     proto.lnrpc.ChannelPoint.toObject, includeInstance),
-    multiChanBackup: msg.getMultiChanBackup_asB64()
+multiChanBackup: msg.getMultiChanBackup_asB64()
   };
 
   if (includeInstance) {
@@ -54046,8 +54046,8 @@ proto.lnrpc.ChanBackupSnapshot.prototype.toObject = function(opt_includeInstance
  */
 proto.lnrpc.ChanBackupSnapshot.toObject = function(includeInstance, msg) {
   var f, obj = {
-    singleChanBackups: (f = msg.getSingleChanBackups()) && proto.lnrpc.ChannelBackups.toObject(includeInstance, f),
-    multiChanBackup: (f = msg.getMultiChanBackup()) && proto.lnrpc.MultiChanBackup.toObject(includeInstance, f)
+singleChanBackups: (f = msg.getSingleChanBackups()) && proto.lnrpc.ChannelBackups.toObject(includeInstance, f),
+multiChanBackup: (f = msg.getMultiChanBackup()) && proto.lnrpc.MultiChanBackup.toObject(includeInstance, f)
   };
 
   if (includeInstance) {
@@ -54255,7 +54255,7 @@ proto.lnrpc.ChannelBackups.prototype.toObject = function(opt_includeInstance) {
  */
 proto.lnrpc.ChannelBackups.toObject = function(includeInstance, msg) {
   var f, obj = {
-    chanBackupsList: jspb.Message.toObjectList(msg.getChanBackupsList(),
+chanBackupsList: jspb.Message.toObjectList(msg.getChanBackupsList(),
     proto.lnrpc.ChannelBackup.toObject, includeInstance)
   };
 
@@ -54434,8 +54434,8 @@ proto.lnrpc.RestoreChanBackupRequest.prototype.toObject = function(opt_includeIn
  */
 proto.lnrpc.RestoreChanBackupRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    chanBackups: (f = msg.getChanBackups()) && proto.lnrpc.ChannelBackups.toObject(includeInstance, f),
-    multiChanBackup: msg.getMultiChanBackup_asB64()
+chanBackups: (f = msg.getChanBackups()) && proto.lnrpc.ChannelBackups.toObject(includeInstance, f),
+multiChanBackup: msg.getMultiChanBackup_asB64()
   };
 
   if (includeInstance) {
@@ -54657,7 +54657,7 @@ proto.lnrpc.RestoreBackupResponse.prototype.toObject = function(opt_includeInsta
  */
 proto.lnrpc.RestoreBackupResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    numRestored: jspb.Message.getFieldWithDefault(msg, 1, 0)
+numRestored: jspb.Message.getFieldWithDefault(msg, 1, 0)
   };
 
   if (includeInstance) {
@@ -54895,7 +54895,7 @@ proto.lnrpc.VerifyChanBackupResponse.prototype.toObject = function(opt_includeIn
  */
 proto.lnrpc.VerifyChanBackupResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    chanPointsList: (f = jspb.Message.getRepeatedField(msg, 1)) == null ? undefined : f
+chanPointsList: (f = jspb.Message.getRepeatedField(msg, 1)) == null ? undefined : f
   };
 
   if (includeInstance) {
@@ -55044,8 +55044,8 @@ proto.lnrpc.MacaroonPermission.prototype.toObject = function(opt_includeInstance
  */
 proto.lnrpc.MacaroonPermission.toObject = function(includeInstance, msg) {
   var f, obj = {
-    entity: jspb.Message.getFieldWithDefault(msg, 1, ""),
-    action: jspb.Message.getFieldWithDefault(msg, 2, "")
+entity: jspb.Message.getFieldWithDefault(msg, 1, ""),
+action: jspb.Message.getFieldWithDefault(msg, 2, "")
   };
 
   if (includeInstance) {
@@ -55211,10 +55211,10 @@ proto.lnrpc.BakeMacaroonRequest.prototype.toObject = function(opt_includeInstanc
  */
 proto.lnrpc.BakeMacaroonRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    permissionsList: jspb.Message.toObjectList(msg.getPermissionsList(),
+permissionsList: jspb.Message.toObjectList(msg.getPermissionsList(),
     proto.lnrpc.MacaroonPermission.toObject, includeInstance),
-    rootKeyId: jspb.Message.getFieldWithDefault(msg, 2, "0"),
-    allowExternalPermissions: jspb.Message.getBooleanFieldWithDefault(msg, 3, false)
+rootKeyId: jspb.Message.getFieldWithDefault(msg, 2, "0"),
+allowExternalPermissions: jspb.Message.getBooleanFieldWithDefault(msg, 3, false)
   };
 
   if (includeInstance) {
@@ -55424,7 +55424,7 @@ proto.lnrpc.BakeMacaroonResponse.prototype.toObject = function(opt_includeInstan
  */
 proto.lnrpc.BakeMacaroonResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    macaroon: jspb.Message.getFieldWithDefault(msg, 1, "")
+macaroon: jspb.Message.getFieldWithDefault(msg, 1, "")
   };
 
   if (includeInstance) {
@@ -55662,7 +55662,7 @@ proto.lnrpc.ListMacaroonIDsResponse.prototype.toObject = function(opt_includeIns
  */
 proto.lnrpc.ListMacaroonIDsResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    rootKeyIdsList: (f = jspb.Message.getRepeatedField(msg, 1)) == null ? undefined : f
+rootKeyIdsList: (f = jspb.Message.getRepeatedField(msg, 1)) == null ? undefined : f
   };
 
   if (includeInstance) {
@@ -55813,7 +55813,7 @@ proto.lnrpc.DeleteMacaroonIDRequest.prototype.toObject = function(opt_includeIns
  */
 proto.lnrpc.DeleteMacaroonIDRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    rootKeyId: jspb.Message.getFieldWithDefault(msg, 1, "0")
+rootKeyId: jspb.Message.getFieldWithDefault(msg, 1, "0")
   };
 
   if (includeInstance) {
@@ -55943,7 +55943,7 @@ proto.lnrpc.DeleteMacaroonIDResponse.prototype.toObject = function(opt_includeIn
  */
 proto.lnrpc.DeleteMacaroonIDResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    deleted: jspb.Message.getBooleanFieldWithDefault(msg, 1, false)
+deleted: jspb.Message.getBooleanFieldWithDefault(msg, 1, false)
   };
 
   if (includeInstance) {
@@ -56080,7 +56080,7 @@ proto.lnrpc.MacaroonPermissionList.prototype.toObject = function(opt_includeInst
  */
 proto.lnrpc.MacaroonPermissionList.toObject = function(includeInstance, msg) {
   var f, obj = {
-    permissionsList: jspb.Message.toObjectList(msg.getPermissionsList(),
+permissionsList: jspb.Message.toObjectList(msg.getPermissionsList(),
     proto.lnrpc.MacaroonPermission.toObject, includeInstance)
   };
 
@@ -56334,7 +56334,7 @@ proto.lnrpc.ListPermissionsResponse.prototype.toObject = function(opt_includeIns
  */
 proto.lnrpc.ListPermissionsResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    methodPermissionsMap: (f = msg.getMethodPermissionsMap()) ? f.toObject(includeInstance, proto.lnrpc.MacaroonPermissionList.toObject) : []
+methodPermissionsMap: (f = msg.getMethodPermissionsMap()) ? f.toObject(includeInstance, proto.lnrpc.MacaroonPermissionList.toObject) : []
   };
 
   if (includeInstance) {
@@ -56468,14 +56468,14 @@ proto.lnrpc.Failure.prototype.toObject = function(opt_includeInstance) {
  */
 proto.lnrpc.Failure.toObject = function(includeInstance, msg) {
   var f, obj = {
-    code: jspb.Message.getFieldWithDefault(msg, 1, 0),
-    channelUpdate: (f = msg.getChannelUpdate()) && proto.lnrpc.ChannelUpdate.toObject(includeInstance, f),
-    htlcMsat: jspb.Message.getFieldWithDefault(msg, 4, "0"),
-    onionSha256: msg.getOnionSha256_asB64(),
-    cltvExpiry: jspb.Message.getFieldWithDefault(msg, 6, 0),
-    flags: jspb.Message.getFieldWithDefault(msg, 7, 0),
-    failureSourceIndex: jspb.Message.getFieldWithDefault(msg, 8, 0),
-    height: jspb.Message.getFieldWithDefault(msg, 9, 0)
+code: jspb.Message.getFieldWithDefault(msg, 1, 0),
+channelUpdate: (f = msg.getChannelUpdate()) && proto.lnrpc.ChannelUpdate.toObject(includeInstance, f),
+htlcMsat: jspb.Message.getFieldWithDefault(msg, 4, "0"),
+onionSha256: msg.getOnionSha256_asB64(),
+cltvExpiry: jspb.Message.getFieldWithDefault(msg, 6, 0),
+flags: jspb.Message.getFieldWithDefault(msg, 7, 0),
+failureSourceIndex: jspb.Message.getFieldWithDefault(msg, 8, 0),
+height: jspb.Message.getFieldWithDefault(msg, 9, 0)
   };
 
   if (includeInstance) {
@@ -56888,18 +56888,18 @@ proto.lnrpc.ChannelUpdate.prototype.toObject = function(opt_includeInstance) {
  */
 proto.lnrpc.ChannelUpdate.toObject = function(includeInstance, msg) {
   var f, obj = {
-    signature: msg.getSignature_asB64(),
-    chainHash: msg.getChainHash_asB64(),
-    chanId: jspb.Message.getFieldWithDefault(msg, 3, "0"),
-    timestamp: jspb.Message.getFieldWithDefault(msg, 4, 0),
-    messageFlags: jspb.Message.getFieldWithDefault(msg, 10, 0),
-    channelFlags: jspb.Message.getFieldWithDefault(msg, 5, 0),
-    timeLockDelta: jspb.Message.getFieldWithDefault(msg, 6, 0),
-    htlcMinimumMsat: jspb.Message.getFieldWithDefault(msg, 7, "0"),
-    baseFee: jspb.Message.getFieldWithDefault(msg, 8, 0),
-    feeRate: jspb.Message.getFieldWithDefault(msg, 9, 0),
-    htlcMaximumMsat: jspb.Message.getFieldWithDefault(msg, 11, "0"),
-    extraOpaqueData: msg.getExtraOpaqueData_asB64()
+signature: msg.getSignature_asB64(),
+chainHash: msg.getChainHash_asB64(),
+chanId: jspb.Message.getFieldWithDefault(msg, 3, "0"),
+timestamp: jspb.Message.getFieldWithDefault(msg, 4, 0),
+messageFlags: jspb.Message.getFieldWithDefault(msg, 10, 0),
+channelFlags: jspb.Message.getFieldWithDefault(msg, 5, 0),
+timeLockDelta: jspb.Message.getFieldWithDefault(msg, 6, 0),
+htlcMinimumMsat: jspb.Message.getFieldWithDefault(msg, 7, "0"),
+baseFee: jspb.Message.getFieldWithDefault(msg, 8, 0),
+feeRate: jspb.Message.getFieldWithDefault(msg, 9, 0),
+htlcMaximumMsat: jspb.Message.getFieldWithDefault(msg, 11, "0"),
+extraOpaqueData: msg.getExtraOpaqueData_asB64()
   };
 
   if (includeInstance) {
@@ -57427,9 +57427,9 @@ proto.lnrpc.MacaroonId.prototype.toObject = function(opt_includeInstance) {
  */
 proto.lnrpc.MacaroonId.toObject = function(includeInstance, msg) {
   var f, obj = {
-    nonce: msg.getNonce_asB64(),
-    storageid: msg.getStorageid_asB64(),
-    opsList: jspb.Message.toObjectList(msg.getOpsList(),
+nonce: msg.getNonce_asB64(),
+storageid: msg.getStorageid_asB64(),
+opsList: jspb.Message.toObjectList(msg.getOpsList(),
     proto.lnrpc.Op.toObject, includeInstance)
   };
 
@@ -57695,8 +57695,8 @@ proto.lnrpc.Op.prototype.toObject = function(opt_includeInstance) {
  */
 proto.lnrpc.Op.toObject = function(includeInstance, msg) {
   var f, obj = {
-    entity: jspb.Message.getFieldWithDefault(msg, 1, ""),
-    actionsList: (f = jspb.Message.getRepeatedField(msg, 2)) == null ? undefined : f
+entity: jspb.Message.getFieldWithDefault(msg, 1, ""),
+actionsList: (f = jspb.Message.getRepeatedField(msg, 2)) == null ? undefined : f
   };
 
   if (includeInstance) {
@@ -57881,11 +57881,11 @@ proto.lnrpc.CheckMacPermRequest.prototype.toObject = function(opt_includeInstanc
  */
 proto.lnrpc.CheckMacPermRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    macaroon: msg.getMacaroon_asB64(),
-    permissionsList: jspb.Message.toObjectList(msg.getPermissionsList(),
+macaroon: msg.getMacaroon_asB64(),
+permissionsList: jspb.Message.toObjectList(msg.getPermissionsList(),
     proto.lnrpc.MacaroonPermission.toObject, includeInstance),
-    fullmethod: jspb.Message.getFieldWithDefault(msg, 3, ""),
-    checkDefaultPermsFromFullMethod: jspb.Message.getBooleanFieldWithDefault(msg, 4, false)
+fullmethod: jspb.Message.getFieldWithDefault(msg, 3, ""),
+checkDefaultPermsFromFullMethod: jspb.Message.getBooleanFieldWithDefault(msg, 4, false)
   };
 
   if (includeInstance) {
@@ -58148,7 +58148,7 @@ proto.lnrpc.CheckMacPermResponse.prototype.toObject = function(opt_includeInstan
  */
 proto.lnrpc.CheckMacPermResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    valid: jspb.Message.getBooleanFieldWithDefault(msg, 1, false)
+valid: jspb.Message.getBooleanFieldWithDefault(msg, 1, false)
   };
 
   if (includeInstance) {
@@ -58306,15 +58306,15 @@ proto.lnrpc.RPCMiddlewareRequest.prototype.toObject = function(opt_includeInstan
  */
 proto.lnrpc.RPCMiddlewareRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    requestId: jspb.Message.getFieldWithDefault(msg, 1, "0"),
-    rawMacaroon: msg.getRawMacaroon_asB64(),
-    customCaveatCondition: jspb.Message.getFieldWithDefault(msg, 3, ""),
-    streamAuth: (f = msg.getStreamAuth()) && proto.lnrpc.StreamAuth.toObject(includeInstance, f),
-    request: (f = msg.getRequest()) && proto.lnrpc.RPCMessage.toObject(includeInstance, f),
-    response: (f = msg.getResponse()) && proto.lnrpc.RPCMessage.toObject(includeInstance, f),
-    regComplete: jspb.Message.getBooleanFieldWithDefault(msg, 8, false),
-    msgId: jspb.Message.getFieldWithDefault(msg, 7, "0"),
-    metadataPairsMap: (f = msg.getMetadataPairsMap()) ? f.toObject(includeInstance, proto.lnrpc.MetadataValues.toObject) : []
+requestId: jspb.Message.getFieldWithDefault(msg, 1, "0"),
+rawMacaroon: msg.getRawMacaroon_asB64(),
+customCaveatCondition: jspb.Message.getFieldWithDefault(msg, 3, ""),
+streamAuth: (f = msg.getStreamAuth()) && proto.lnrpc.StreamAuth.toObject(includeInstance, f),
+request: (f = msg.getRequest()) && proto.lnrpc.RPCMessage.toObject(includeInstance, f),
+response: (f = msg.getResponse()) && proto.lnrpc.RPCMessage.toObject(includeInstance, f),
+regComplete: (f = jspb.Message.getBooleanField(msg, 8)) == null ? undefined : f,
+msgId: jspb.Message.getFieldWithDefault(msg, 7, "0"),
+metadataPairsMap: (f = msg.getMetadataPairsMap()) ? f.toObject(includeInstance, proto.lnrpc.MetadataValues.toObject) : []
   };
 
   if (includeInstance) {
@@ -58792,7 +58792,7 @@ proto.lnrpc.MetadataValues.prototype.toObject = function(opt_includeInstance) {
  */
 proto.lnrpc.MetadataValues.toObject = function(includeInstance, msg) {
   var f, obj = {
-    valuesList: (f = jspb.Message.getRepeatedField(msg, 1)) == null ? undefined : f
+valuesList: (f = jspb.Message.getRepeatedField(msg, 1)) == null ? undefined : f
   };
 
   if (includeInstance) {
@@ -58941,7 +58941,7 @@ proto.lnrpc.StreamAuth.prototype.toObject = function(opt_includeInstance) {
  */
 proto.lnrpc.StreamAuth.toObject = function(includeInstance, msg) {
   var f, obj = {
-    methodFullUri: jspb.Message.getFieldWithDefault(msg, 1, "")
+methodFullUri: jspb.Message.getFieldWithDefault(msg, 1, "")
   };
 
   if (includeInstance) {
@@ -59071,11 +59071,11 @@ proto.lnrpc.RPCMessage.prototype.toObject = function(opt_includeInstance) {
  */
 proto.lnrpc.RPCMessage.toObject = function(includeInstance, msg) {
   var f, obj = {
-    methodFullUri: jspb.Message.getFieldWithDefault(msg, 1, ""),
-    streamRpc: jspb.Message.getBooleanFieldWithDefault(msg, 2, false),
-    typeName: jspb.Message.getFieldWithDefault(msg, 3, ""),
-    serialized: msg.getSerialized_asB64(),
-    isError: jspb.Message.getBooleanFieldWithDefault(msg, 5, false)
+methodFullUri: jspb.Message.getFieldWithDefault(msg, 1, ""),
+streamRpc: jspb.Message.getBooleanFieldWithDefault(msg, 2, false),
+typeName: jspb.Message.getFieldWithDefault(msg, 3, ""),
+serialized: msg.getSerialized_asB64(),
+isError: jspb.Message.getBooleanFieldWithDefault(msg, 5, false)
   };
 
   if (includeInstance) {
@@ -59371,9 +59371,9 @@ proto.lnrpc.RPCMiddlewareResponse.prototype.toObject = function(opt_includeInsta
  */
 proto.lnrpc.RPCMiddlewareResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    refMsgId: jspb.Message.getFieldWithDefault(msg, 1, "0"),
-    register: (f = msg.getRegister()) && proto.lnrpc.MiddlewareRegistration.toObject(includeInstance, f),
-    feedback: (f = msg.getFeedback()) && proto.lnrpc.InterceptFeedback.toObject(includeInstance, f)
+refMsgId: jspb.Message.getFieldWithDefault(msg, 1, "0"),
+register: (f = msg.getRegister()) && proto.lnrpc.MiddlewareRegistration.toObject(includeInstance, f),
+feedback: (f = msg.getFeedback()) && proto.lnrpc.InterceptFeedback.toObject(includeInstance, f)
   };
 
   if (includeInstance) {
@@ -59603,9 +59603,9 @@ proto.lnrpc.MiddlewareRegistration.prototype.toObject = function(opt_includeInst
  */
 proto.lnrpc.MiddlewareRegistration.toObject = function(includeInstance, msg) {
   var f, obj = {
-    middlewareName: jspb.Message.getFieldWithDefault(msg, 1, ""),
-    customMacaroonCaveatName: jspb.Message.getFieldWithDefault(msg, 2, ""),
-    readOnlyMode: jspb.Message.getBooleanFieldWithDefault(msg, 3, false)
+middlewareName: jspb.Message.getFieldWithDefault(msg, 1, ""),
+customMacaroonCaveatName: jspb.Message.getFieldWithDefault(msg, 2, ""),
+readOnlyMode: jspb.Message.getBooleanFieldWithDefault(msg, 3, false)
   };
 
   if (includeInstance) {
@@ -59793,9 +59793,9 @@ proto.lnrpc.InterceptFeedback.prototype.toObject = function(opt_includeInstance)
  */
 proto.lnrpc.InterceptFeedback.toObject = function(includeInstance, msg) {
   var f, obj = {
-    error: jspb.Message.getFieldWithDefault(msg, 1, ""),
-    replaceResponse: jspb.Message.getBooleanFieldWithDefault(msg, 2, false),
-    replacementSerialized: msg.getReplacementSerialized_asB64()
+error: jspb.Message.getFieldWithDefault(msg, 1, ""),
+replaceResponse: jspb.Message.getBooleanFieldWithDefault(msg, 2, false),
+replacementSerialized: msg.getReplacementSerialized_asB64()
   };
 
   if (includeInstance) {

@@ -223,7 +223,7 @@ proto.litrpc.SubServerStatusResp.prototype.toObject = function(opt_includeInstan
  */
 proto.litrpc.SubServerStatusResp.toObject = function(includeInstance, msg) {
   var f, obj = {
-    subServersMap: (f = msg.getSubServersMap()) ? f.toObject(includeInstance, proto.litrpc.SubServerStatus.toObject) : []
+subServersMap: (f = msg.getSubServersMap()) ? f.toObject(includeInstance, proto.litrpc.SubServerStatus.toObject) : []
   };
 
   if (includeInstance) {
@@ -357,10 +357,10 @@ proto.litrpc.SubServerStatus.prototype.toObject = function(opt_includeInstance) 
  */
 proto.litrpc.SubServerStatus.toObject = function(includeInstance, msg) {
   var f, obj = {
-    disabled: jspb.Message.getBooleanFieldWithDefault(msg, 1, false),
-    running: jspb.Message.getBooleanFieldWithDefault(msg, 2, false),
-    error: jspb.Message.getFieldWithDefault(msg, 3, ""),
-    customStatus: jspb.Message.getFieldWithDefault(msg, 4, "")
+disabled: jspb.Message.getBooleanFieldWithDefault(msg, 1, false),
+running: jspb.Message.getBooleanFieldWithDefault(msg, 2, false),
+error: jspb.Message.getFieldWithDefault(msg, 3, ""),
+customStatus: jspb.Message.getFieldWithDefault(msg, 4, "")
   };
 
   if (includeInstance) {
