@@ -99,7 +99,7 @@ export default class AuthStore {
       } else if (!status.lnd?.running) {
         this.errors.lndDetail = l('lndNotRunning');
       }
-    } catch (e) {
+    } catch {
       this.errors.litDetail = l('litNotConnected');
     }
 
@@ -155,7 +155,7 @@ export default class AuthStore {
       try {
         // test the credentials by making an API call to getInfo
         await this.validate();
-      } catch (error) {
+      } catch {
         // clear the credentials and swallow the error
         this.setCredentials('');
         this._store.log.error('cleared invalid credentials in sessionStorage');

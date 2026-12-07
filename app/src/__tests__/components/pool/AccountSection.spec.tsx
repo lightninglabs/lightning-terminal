@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-non-null-assertion */
 import React from 'react';
 import { runInAction } from 'mobx';
 import * as POOL from 'types/generated/trader_pb';

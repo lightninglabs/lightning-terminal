@@ -8,7 +8,7 @@ export const Container: React.FC<{
   style?: CSSProperties;
 }> = ({ children, className, style }) => {
   const cn: string[] = ['container'];
-  className && cn.push(className);
+  if (className) cn.push(className);
   return (
     <div className={cn.join(' ')} style={style}>
       {children}
@@ -25,7 +25,7 @@ export const Row: React.FC<{
   onClick?: () => void;
 }> = ({ children, className, style, onClick }) => {
   const cn: string[] = ['row'];
-  className && cn.push(className);
+  if (className) cn.push(className);
   return (
     <div className={cn.join(' ')} style={style} onClick={onClick}>
       {children}
@@ -46,11 +46,11 @@ export const Column: React.FC<{
   className?: string;
 }> = ({ cols, colsXl, right, center, truncate, children, className }) => {
   const cn: string[] = ['col'];
-  cols && cn.push(`col-${cols}`);
-  colsXl && cn.push(`col-xl-${colsXl}`);
-  className && cn.push(className);
-  right && cn.push('text-right');
-  center && cn.push('text-center');
-  truncate && cn.push('text-truncate');
+  if (cols) cn.push(`col-${cols}`);
+  if (colsXl) cn.push(`col-xl-${colsXl}`);
+  if (className) cn.push(className);
+  if (right) cn.push('text-right');
+  if (center) cn.push('text-center');
+  if (truncate) cn.push('text-truncate');
   return <div className={cn.join(' ')}>{children}</div>;
 };
