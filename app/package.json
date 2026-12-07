@@ -48,7 +48,7 @@
     "react-collapse": "^5.1.1",
     "react-dom": "18.3.1",
     "react-i18next": "13.5.0",
-    "react-router-dom": "6.30.6",
+    "react-router-dom": "7.18.7",
     "react-toastify": "6.0.6",
     "react-virtualized": "9.22.6",
     "reactour": "1.19.4",
