@@ -10,8 +10,7 @@ import BaseApi from './base';
 import GrpcClient from './grpc';
 
 /** the names and argument types for the subscription events */
-// eslint-disable-next-line @typescript-eslint/no-empty-interface
-interface LitEvents {}
+type LitEvents = Record<never, never>;
 
 class LitApi extends BaseApi<LitEvents> {
   _grpc: GrpcClient;
