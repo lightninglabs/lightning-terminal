@@ -25,7 +25,14 @@ interface Props {
   className?: string;
 }
 
-const FormField: React.FC<Props> = ({ label, info, error, tip, children, className }) => {
+const FormField: React.FC<React.PropsWithChildren<Props>> = ({
+  label,
+  info,
+  error,
+  tip,
+  children,
+  className,
+}) => {
   const { Wrapper, Info } = Styled;
   return (
     <Wrapper className={className}>

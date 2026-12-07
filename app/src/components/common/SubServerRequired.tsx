@@ -64,7 +64,10 @@ interface Props {
   status: SubServerStatus;
 }
 
-const SubServerRequired: React.FC<Props> = ({ status, children }) => {
+const SubServerRequired: React.FC<React.PropsWithChildren<Props>> = ({
+  status,
+  children,
+}) => {
   if (status.disabled) {
     return <SubServerStatusMessage isDisabled />;
   } else if (status.error) {

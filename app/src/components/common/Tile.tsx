@@ -55,7 +55,13 @@ interface Props {
   onMaximizeClick?: () => void;
 }
 
-const Tile: React.FC<Props> = ({ title, text, tour, onMaximizeClick, children }) => {
+const Tile: React.FC<React.PropsWithChildren<Props>> = ({
+  title,
+  text,
+  tour,
+  onMaximizeClick,
+  children,
+}) => {
   const { l } = usePrefixedTranslation('cmps.common.Tile');
 
   const { TileWrap, Header, MaximizeIcon, Text } = Styled;

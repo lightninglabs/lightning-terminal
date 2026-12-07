@@ -2,7 +2,7 @@ import React from 'react';
 import { runInAction } from 'mobx';
 import { SwapState, SwapType } from 'types/generated/loop_pb';
 import { SwapDirection } from 'types/state';
-import { fireEvent, waitFor } from '@testing-library/react';
+import { act, fireEvent, waitFor } from '@testing-library/react';
 import { formatSats } from 'util/formatters';
 import { renderWithProviders } from 'util/tests';
 import { createStore, Store } from 'store';
@@ -53,8 +53,10 @@ describe('ChannelRow component', () => {
 
   it('should display the fee rate', async () => {
     const { getByText } = render();
-    runInAction(() => {
-      channel.remoteFeeRate = 500;
+    act(() => {
+      runInAction(() => {
+        channel.remoteFeeRate = 500;
+      });
     });
     expect(getByText(channel.remoteFeePct)).toBeInTheDocument();
     fireEvent.mouseEnter(getByText(channel.remoteFeePct));
@@ -70,8 +72,10 @@ describe('ChannelRow component', () => {
 
   it('should display the peer pubkey & alias tooltip', async () => {
     const { getByText, getAllByText } = render();
-    runInAction(() => {
-      channel.alias = 'test-alias';
+    act(() => {
+      runInAction(() => {
+        channel.alias = 'test-alias';
+      });
     });
     fireEvent.mouseEnter(getByText(channel.aliasLabel));
     await waitFor(() => {

@@ -140,7 +140,7 @@ const Styled = {
   `,
 };
 
-export const Layout: React.FC = ({ children }) => {
+export const Layout: React.FC<React.PropsWithChildren> = ({ children }) => {
   const { settingsStore, appView } = useStore();
 
   // the breakpoint is only checked on startup, so the sidebar would remain expanded

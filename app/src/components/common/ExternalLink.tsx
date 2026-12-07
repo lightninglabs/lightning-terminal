@@ -17,7 +17,11 @@ interface Props {
   className?: string;
 }
 
-const ExternalLink: React.FC<Props> = ({ href, className, children }) => {
+const ExternalLink: React.FC<React.PropsWithChildren<Props>> = ({
+  href,
+  className,
+  children,
+}) => {
   const { Wrapper } = Styled;
   return (
     <Wrapper href={href} target="_blank" className={className}>

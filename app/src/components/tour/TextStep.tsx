@@ -30,7 +30,7 @@ interface Props extends ReactourStepContentArgs {
   showNext?: boolean;
 }
 
-const TextStep: React.FC<Props> = ({
+const TextStep: React.FC<React.PropsWithChildren<Props>> = ({
   step,
   goTo,
   header,

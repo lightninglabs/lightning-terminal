@@ -59,11 +59,6 @@ export default defineConfig(({ mode }) => {
       // Resolve imports such as `components/base` from the `baseUrl` set in
       // tsconfig.json.
       tsconfigPaths: true,
-      alias: [
-        // The ES module build of react-virtualized imports a name that does
-        // not exist, which fails the build. Its CommonJS build does not.
-        { find: /^react-virtualized$/, replacement: 'react-virtualized/dist/commonjs' },
-      ],
     },
     css: {
       preprocessorOptions: {

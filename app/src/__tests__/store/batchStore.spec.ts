@@ -254,7 +254,7 @@ describe('BatchStore', () => {
 
     // allow polling in this test
     Object.defineProperty(config, 'IS_TEST', { get: () => false });
-    vi.useFakeTimers();
+    vi.useFakeTimers({ shouldAdvanceTime: true });
     vi.spyOn(global, 'setInterval');
 
     store.startPolling();

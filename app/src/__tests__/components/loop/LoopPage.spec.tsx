@@ -2,7 +2,7 @@ import React, { Suspense } from 'react';
 import { runInAction } from 'mobx';
 import { SwapStatus } from 'types/generated/loop_pb';
 import { grpc } from '@improbable-eng/grpc-web';
-import { fireEvent, waitFor } from '@testing-library/react';
+import { act, fireEvent, waitFor } from '@testing-library/react';
 import Big from 'big.js';
 import { saveAs } from 'file-saver';
 import { formatSats } from 'util/formatters';
@@ -42,8 +42,10 @@ describe('LoopPage component', () => {
     const { getByText, queryByText } = render();
 
     const setNetwork = (network: string) => {
-      runInAction(() => {
-        store.nodeStore.network = network as any;
+      act(() => {
+        runInAction(() => {
+          store.nodeStore.network = network as any;
+        });
       });
     };
     setNetwork('regtest');
