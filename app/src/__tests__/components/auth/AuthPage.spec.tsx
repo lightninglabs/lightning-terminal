@@ -1,12 +1,13 @@
 import React from 'react';
 import { runInAction } from 'mobx';
 import { grpc } from '@improbable-eng/grpc-web';
-import { fireEvent } from '@testing-library/react';
+import { act, fireEvent } from '@testing-library/react';
 import { renderWithProviders } from 'util/tests';
+import { Mocked } from 'vitest';
 import { createStore, Store } from 'store';
 import AuthPage from 'components/auth/AuthPage';
 
-const grpcMock = grpc as jest.Mocked<typeof grpc>;
+const grpcMock = grpc as Mocked<typeof grpc>;
 
 describe('AuthPage ', () => {
   let store: Store;
@@ -40,8 +41,10 @@ describe('AuthPage ', () => {
     const { getByText, queryByText } = render();
     expect(getByText('Lightning')).toBeInTheDocument();
     expect(getByText('Terminal')).toBeInTheDocument();
-    runInAction(() => {
-      store.initialized = false;
+    act(() => {
+      runInAction(() => {
+        store.initialized = false;
+      });
     });
     expect(queryByText('Lightning')).not.toBeInTheDocument();
     expect(queryByText('Terminal')).not.toBeInTheDocument();

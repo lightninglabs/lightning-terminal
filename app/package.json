@@ -9,12 +9,12 @@
     "develop": "REACT_APP_USE_SAMPLE_DATA=true yarn start",
     "build": "vite build",
     "postbuild": "git restore build/.gitkeep 2>/dev/null || printf '# Keep directory in git.\\n' > build/.gitkeep",
-    "test": "jest",
+    "test": "vitest run",
     "test:ci": "cross-env CI=true yarn test --coverage",
-    "lint": "eslint --ext .ts,.tsx --ignore-path .eslintignore .",
+    "lint": "eslint .",
     "tsc": "tsc --noEmit",
     "protos": "node ./scripts/build-protos.js",
-    "storybook": "storybook dev -p 9009",
+    "storybook": "storybook dev -p 9009 --open",
     "build-storybook": "storybook build"
   },
   "dependencies": {
@@ -32,141 +32,73 @@
     "debug": "4.3.1",
     "events": "3.3.0",
     "file-saver": "2.0.2",
-    "i18next": "19.5.1",
+    "i18next": "26.7.2",
     "i18next-browser-languagedetector": "5.0.0",
     "lodash": "4.18.1",
     "lottie-web": "5.7.0",
     "mobx": "6.3.2",
-    "mobx-react-lite": "3.2.0",
+    "mobx-react-lite": "3.4.3",
     "mobx-utils": "6.0.4",
     "qrcode.react": "^3.1.0",
     "rc-dialog": "^8.9.0",
     "rc-select": "11.5.0",
     "rc-switch": "^4.0.0",
     "rc-tooltip": "4.2.1",
-    "react": "17.0.2",
+    "react": "18.3.1",
     "react-collapse": "^5.1.1",
-    "react-dom": "17.0.2",
+    "react-dom": "18.3.1",
     "react-i18next": "13.5.0",
-    "react-router-dom": "6.30.6",
+    "react-router-dom": "7.18.7",
     "react-toastify": "6.0.6",
-    "react-virtualized": "9.21.2",
-    "reactour": "1.18.0",
+    "react-virtualized": "9.22.6",
+    "reactour": "1.19.4",
     "semver": "^7.5.2",
     "styled-components": "5.1.1"
   },
   "devDependencies": {
-    "@babel/core": "7.29.7",
-    "@babel/preset-env": "7.29.7",
-    "@babel/preset-react": "7.29.7",
-    "@babel/preset-typescript": "7.29.7",
-    "@storybook/addon-docs": "10.6.10",
-    "@storybook/addon-links": "10.6.10",
-    "@storybook/react-vite": "10.6.10",
-    "@testing-library/jest-dom": "5.11.5",
-    "@testing-library/react": "11.1.1",
+    "@eslint/compat": "2.1.1",
+    "@storybook/addon-docs": "11.0.3",
+    "@storybook/addon-links": "11.0.3",
+    "@storybook/react-vite": "11.0.3",
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/jest-dom": "6.6.3",
+    "@testing-library/react": "16.3.3",
     "@testing-library/user-event": "12.2.0",
     "@types/big.js": "6.1.1",
     "@types/d3": "7.4.3",
     "@types/debug": "4.1.5",
     "@types/file-saver": "2.0.1",
     "@types/google-protobuf": "3.15.10",
-    "@types/jest": "27.4.1",
     "@types/lodash": "4.14.157",
     "@types/node": "14.0.14",
-    "@types/react": "17.0.13",
-    "@types/react-dom": "17.0.8",
-    "@types/react-virtualized": "9.21.10",
+    "@types/react": "18.3.32",
+    "@types/react-dom": "18.3.7",
+    "@types/react-virtualized": "9.22.4",
     "@types/reactour": "1.17.1",
     "@types/semver": "^7.3.9",
-    "@typescript-eslint/eslint-plugin": "5.17.0",
-    "@typescript-eslint/parser": "5.17.0",
     "@vitejs/plugin-react": "6.3.1",
-    "babel-jest": "27.5.1",
+    "@vitest/coverage-v8": "5.1.2",
     "cross-env": "7.0.2",
-    "eslint": "8.12.0",
+    "eslint": "10.16.0",
     "eslint-config-prettier": "8.5.0",
-    "eslint-plugin-prettier": "4.0.0",
-    "eslint-plugin-react": "7.29.4",
+    "eslint-plugin-prettier": "4.2.5",
+    "eslint-plugin-react": "7.37.5",
     "google-protobuf": "3.14.0",
-    "jest": "27.5.1",
-    "jest-canvas-mock": "2.3.0",
-    "jest-environment-jsdom": "27.5.1",
+    "jsdom": "29.1.1",
     "prettier": "2.1.2",
-    "protoc-gen-js": "3.21.2",
+    "protoc-gen-js": "3.21.4",
     "sass": "1.108.2",
-    "storybook": "10.6.10",
+    "storybook": "11.0.3",
     "ts-protoc-gen": "0.15.0",
-    "typescript": "4.9.5",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.75.0",
     "vite": "8.4.1",
-    "vite-plugin-svgr": "5.2.0"
+    "vite-plugin-svgr": "5.2.0",
+    "vitest": "5.1.2",
+    "vitest-canvas-mock": "1.2.0"
   },
   "resolutions": {
-    "@tootallnate/once": "2.0.1",
     "adm-zip": "0.6.1",
     "esbuild": "0.25.12"
-  },
-  "jest": {
-    "roots": [
-      "<rootDir>/src"
-    ],
-    "testEnvironment": "jsdom",
-    "testMatch": [
-      "<rootDir>/src/**/__tests__/**/*.{js,jsx,ts,tsx}",
-      "<rootDir>/src/**/*.{spec,test}.{js,jsx,ts,tsx}"
-    ],
-    "globalSetup": "./src/setupTestsGlobal.ts",
-    "setupFilesAfterEnv": [
-      "<rootDir>/src/setupTests.ts"
-    ],
-    "modulePaths": [
-      "<rootDir>/src"
-    ],
-    "moduleNameMapper": {
-      "^(.+\\.svg)\\?url$": "$1"
-    },
-    "transform": {
-      "^.+\\.(js|jsx|mjs|cjs|ts|tsx)$": [
-        "babel-jest",
-        {
-          "presets": [
-            [
-              "@babel/preset-env",
-              {
-                "targets": {
-                  "node": "current"
-                }
-              }
-            ],
-            [
-              "@babel/preset-react",
-              {
-                "runtime": "automatic"
-              }
-            ],
-            [
-              "@babel/preset-typescript",
-              {
-                "allowDeclareFields": true
-              }
-            ]
-          ]
-        }
-      ],
-      "^(?!.*\\.(js|jsx|mjs|cjs|ts|tsx|json)$)": "<rootDir>/scripts/jest-file-transform.js"
-    },
-    "transformIgnorePatterns": [
-      "node_modules/(?!d3)/"
-    ],
-    "resetMocks": false,
-    "collectCoverageFrom": [
-      "src/**/*.{js,jsx,ts,tsx}",
-      "!src/**/*.d.ts",
-      "!src/__(stories|mocks)__/**/*.{ts,tsx}",
-      "!src/types/**/*.{js,ts}",
-      "!src/i18n/**/*.{js,ts}",
-      "!src/util/tests/**/*.{ts,tsx}",
-      "!src/index.tsx"
-    ]
   }
 }

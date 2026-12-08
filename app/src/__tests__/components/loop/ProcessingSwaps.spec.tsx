@@ -1,7 +1,7 @@
 import React from 'react';
 import { runInAction } from 'mobx';
 import * as LOOP from 'types/generated/loop_pb';
-import { fireEvent } from '@testing-library/react';
+import { act, fireEvent } from '@testing-library/react';
 import Big from 'big.js';
 import { renderWithProviders } from 'util/tests';
 import { loopListSwaps } from 'util/tests/sampleData';
@@ -29,8 +29,10 @@ describe('ProcessingSwaps component', () => {
     swap.type = type;
     swap.state = state;
     swap.lastUpdateTime = Big(Date.now() * 1000 * 1000);
-    runInAction(() => {
-      store.swapStore.swaps.set(swap.id, swap);
+    act(() => {
+      runInAction(() => {
+        store.swapStore.swaps.set(swap.id, swap);
+      });
     });
 
     return swap;

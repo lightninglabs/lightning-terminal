@@ -31,7 +31,11 @@ interface Props {
   onBackClick?: () => void;
 }
 
-const Wizard: React.FC<Props> = ({ sidebar, onBackClick, children }) => {
+const Wizard: React.FC<React.PropsWithChildren<Props>> = ({
+  sidebar,
+  onBackClick,
+  children,
+}) => {
   const { l } = usePrefixedTranslation('cmps.common.Wizard');
 
   const { Wrapper, Nav, Content } = Styled;

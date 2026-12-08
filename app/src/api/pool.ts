@@ -36,8 +36,7 @@ export const ORDER_VERSION_COMPAT: Record<string, number> = {
 const POOL_INITIATOR = 'lit-ui';
 
 /** the names and argument types for the subscription events */
-// eslint-disable-next-line @typescript-eslint/no-empty-interface
-interface PoolEvents {}
+type PoolEvents = Record<never, never>;
 
 /**
  * An API wrapper to communicate with the pool node via GRPC

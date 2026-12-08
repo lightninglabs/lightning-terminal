@@ -1,7 +1,7 @@
 // export this mock function so the executions can be checked in tests
-export const debugMock = jest.fn();
+export const debugMock = vi.fn();
 
-const debug = jest.fn(() => {
+const debug = vi.fn(() => {
   // return the exported mock above each time `debug()` is called
   return debugMock;
 });

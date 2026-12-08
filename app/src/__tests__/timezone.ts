@@ -6,8 +6,8 @@ import { Swap } from 'store/models';
  * the system time zone set to UTC. This prevents tests from passing
  * on one machine and failing on another due to different time zones
  *
- * The `process.env.TZ` value is set to UTC in the jest global
- * config file setupTestsGlobal.ts
+ * The `process.env.TZ` value is set to UTC in the global setup
+ * file setupTestsGlobal.ts
  */
 describe('Timezone', () => {
   it('should always run unit tests in UTC', () => {

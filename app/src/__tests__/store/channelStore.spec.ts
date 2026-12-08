@@ -11,11 +11,12 @@ import {
   lndGetNodeInfo,
   lndListChannels,
 } from 'util/tests/sampleData';
+import { Mocked } from 'vitest';
 import { createStore, Store } from 'store';
 import Channel from 'store/models/channel';
 import ChannelStore from 'store/stores/channelStore';
 
-const grpcMock = grpc as jest.Mocked<typeof grpc>;
+const grpcMock = grpc as Mocked<typeof grpc>;
 
 describe('ChannelStore', () => {
   let rootStore: Store;
@@ -169,9 +170,9 @@ describe('ChannelStore', () => {
         [lndGetNodeInfo.node.pubKey]: lndGetNodeInfo.node.alias,
       },
     };
-    jest
-      .spyOn(window.sessionStorage.__proto__, 'getItem')
-      .mockReturnValue(JSON.stringify(cache));
+    vi.spyOn(window.sessionStorage.__proto__, 'getItem').mockReturnValue(
+      JSON.stringify(cache),
+    );
 
     const channel = Channel.create(rootStore, lndChannel);
     store.channels = observable.map({
@@ -203,9 +204,9 @@ describe('ChannelStore', () => {
         [lndGetChanInfo.channelId]: rate,
       },
     };
-    jest
-      .spyOn(window.sessionStorage.__proto__, 'getItem')
-      .mockReturnValue(JSON.stringify(cache));
+    vi.spyOn(window.sessionStorage.__proto__, 'getItem').mockReturnValue(
+      JSON.stringify(cache),
+    );
 
     const channel = Channel.create(rootStore, lndChannel);
     store.channels = observable.map({

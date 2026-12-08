@@ -1,9 +1,8 @@
-/* eslint-disable @typescript-eslint/no-non-null-assertion */
 import React from 'react';
 import { runInAction } from 'mobx';
 import * as POOL from 'types/generated/trader_pb';
 import { grpc } from '@improbable-eng/grpc-web';
-import { fireEvent, waitFor } from '@testing-library/react';
+import { act, fireEvent, waitFor } from '@testing-library/react';
 import Big from 'big.js';
 import { formatSats } from 'util/formatters';
 import { b64, hex } from 'util/strings';
@@ -14,6 +13,7 @@ import {
   poolQuoteAccount,
   sampleApiResponses,
 } from 'util/tests/sampleData';
+import { Mocked } from 'vitest';
 import { createStore, Store } from 'store';
 import {
   DEFAULT_CONF_TARGET,
@@ -21,7 +21,7 @@ import {
 } from 'store/views/fundNewAccountView';
 import AccountSection from 'components/pool/AccountSection';
 
-const grpcMock = grpc as jest.Mocked<typeof grpc>;
+const grpcMock = grpc as Mocked<typeof grpc>;
 
 describe('AccountSection', () => {
   let store: Store;
@@ -240,9 +240,12 @@ describe('AccountSection', () => {
     const { getByText, queryByText } = render();
 
     const expectExpires = (blocksTilExpire: number, expected: string) => {
-      runInAction(() => {
-        const currHeight = store.nodeStore.blockHeight;
-        store.accountStore.activeAccount.expirationHeight = currHeight + blocksTilExpire;
+      act(() => {
+        runInAction(() => {
+          const currHeight = store.nodeStore.blockHeight;
+          store.accountStore.activeAccount.expirationHeight =
+            currHeight + blocksTilExpire;
+        });
       });
       if (expected) {
         expect(getByText(`Expires in ${expected}`)).toBeInTheDocument();
@@ -259,8 +262,10 @@ describe('AccountSection', () => {
     expectExpires(8064, '~1.9 months');
     expectExpires(8640, '~60 days');
 
-    runInAction(() => {
-      store.accountStore.activeAccount.state = POOL.AccountState.EXPIRED;
+    act(() => {
+      runInAction(() => {
+        store.accountStore.activeAccount.state = POOL.AccountState.EXPIRED;
+      });
     });
     expectExpires(100, '');
   });

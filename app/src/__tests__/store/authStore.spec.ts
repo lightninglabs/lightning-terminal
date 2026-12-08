@@ -1,9 +1,10 @@
 import { grpc } from '@improbable-eng/grpc-web';
 import { waitFor } from '@testing-library/react';
 import { lndListChannels } from 'util/tests/sampleData';
+import { Mocked } from 'vitest';
 import { AuthStore, createStore, Store } from 'store';
 
-const grpcMock = grpc as jest.Mocked<typeof grpc>;
+const grpcMock = grpc as Mocked<typeof grpc>;
 
 describe('AuthStore', () => {
   let rootStore: Store;
@@ -42,9 +43,9 @@ describe('AuthStore', () => {
   });
 
   it('should load credentials from session storage', async () => {
-    jest
-      .spyOn(window.sessionStorage.__proto__, 'getItem')
-      .mockReturnValueOnce('test-creds');
+    vi.spyOn(window.sessionStorage.__proto__, 'getItem').mockReturnValueOnce(
+      'test-creds',
+    );
     await store.init();
     expect(store.credentials).toBe('test-creds');
   });
@@ -58,9 +59,9 @@ describe('AuthStore', () => {
       }
       return undefined as any;
     });
-    jest
-      .spyOn(window.sessionStorage.__proto__, 'getItem')
-      .mockReturnValueOnce('test-creds');
+    vi.spyOn(window.sessionStorage.__proto__, 'getItem').mockReturnValueOnce(
+      'test-creds',
+    );
     await store.init();
     expect(store.credentials).toBe('');
   });

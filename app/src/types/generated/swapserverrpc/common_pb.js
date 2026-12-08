@@ -100,11 +100,11 @@ proto.looprpc.HopHint.prototype.toObject = function(opt_includeInstance) {
  */
 proto.looprpc.HopHint.toObject = function(includeInstance, msg) {
   var f, obj = {
-    nodeId: jspb.Message.getFieldWithDefault(msg, 1, ""),
-    chanId: jspb.Message.getFieldWithDefault(msg, 2, "0"),
-    feeBaseMsat: jspb.Message.getFieldWithDefault(msg, 3, 0),
-    feeProportionalMillionths: jspb.Message.getFieldWithDefault(msg, 4, 0),
-    cltvExpiryDelta: jspb.Message.getFieldWithDefault(msg, 5, 0)
+nodeId: jspb.Message.getFieldWithDefault(msg, 1, ""),
+chanId: jspb.Message.getFieldWithDefault(msg, 2, "0"),
+feeBaseMsat: jspb.Message.getFieldWithDefault(msg, 3, 0),
+feeProportionalMillionths: jspb.Message.getFieldWithDefault(msg, 4, 0),
+cltvExpiryDelta: jspb.Message.getFieldWithDefault(msg, 5, 0)
   };
 
   if (includeInstance) {
@@ -357,7 +357,7 @@ proto.looprpc.RouteHint.prototype.toObject = function(opt_includeInstance) {
  */
 proto.looprpc.RouteHint.toObject = function(includeInstance, msg) {
   var f, obj = {
-    hopHintsList: jspb.Message.toObjectList(msg.getHopHintsList(),
+hopHintsList: jspb.Message.toObjectList(msg.getHopHintsList(),
     proto.looprpc.HopHint.toObject, includeInstance)
   };
 
