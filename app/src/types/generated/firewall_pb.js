@@ -14,7 +14,7 @@ var proto = { litrpc: {} };
 /* eslint-disable */
 // @ts-nocheck
 
-var jspb = require('google-protobuf');
+import jspb from 'google-protobuf';
 var goog = jspb;
 var global =
     (typeof globalThis !== 'undefined' && globalThis) ||
@@ -1779,4 +1779,11 @@ proto.litrpc.ActionState = {
   STATE_ERROR: 3
 };
 
-goog.object.extend(exports, proto.litrpc);
+export const {
+  Action,
+  ActionState,
+  ListActionsRequest,
+  ListActionsResponse,
+  PrivacyMapConversionRequest,
+  PrivacyMapConversionResponse,
+} = proto.litrpc;

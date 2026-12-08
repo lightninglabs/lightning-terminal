@@ -1,8 +1,8 @@
 // package: looprpc
 // file: swapserverrpc/server.proto
 
-var swapserverrpc_server_pb = require("../swapserverrpc/server_pb");
-var grpc = require("@improbable-eng/grpc-web").grpc;
+import * as swapserverrpc_server_pb from "../swapserverrpc/server_pb";
+import { grpc } from "@improbable-eng/grpc-web";
 
 var SwapServer = (function () {
   function SwapServer() {}
@@ -163,7 +163,7 @@ SwapServer.SubscribeNotifications = {
   responseType: swapserverrpc_server_pb.SubscribeNotificationsResponse
 };
 
-exports.SwapServer = SwapServer;
+export { SwapServer };
 
 function SwapServerClient(serviceHost, options) {
   this.serviceHost = serviceHost;
@@ -721,5 +721,5 @@ SwapServerClient.prototype.subscribeNotifications = function subscribeNotificati
   };
 };
 
-exports.SwapServerClient = SwapServerClient;
+export { SwapServerClient };
 

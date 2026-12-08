@@ -14,7 +14,7 @@ var proto = { litrpc: {} };
 /* eslint-disable */
 // @ts-nocheck
 
-var jspb = require('google-protobuf');
+import jspb from 'google-protobuf';
 var goog = jspb;
 var global =
     (typeof globalThis !== 'undefined' && globalThis) ||
@@ -545,4 +545,8 @@ proto.litrpc.SubServerStatus.prototype.setCustomStatus = function(value) {
 };
 
 
-goog.object.extend(exports, proto.litrpc);
+export const {
+  SubServerStatus,
+  SubServerStatusReq,
+  SubServerStatusResp,
+} = proto.litrpc;

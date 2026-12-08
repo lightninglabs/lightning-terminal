@@ -14,7 +14,7 @@ var proto = { looprpc: {} };
 /* eslint-disable */
 // @ts-nocheck
 
-var jspb = require('google-protobuf');
+import jspb from 'google-protobuf';
 var goog = jspb;
 var global =
     (typeof globalThis !== 'undefined' && globalThis) ||
@@ -24,9 +24,9 @@ var global =
     (function () { return this; }).call(null) ||
     Function('return this')();
 
-var swapserverrpc_common_pb = require('../swapserverrpc/common_pb.js');
+import * as swapserverrpc_common_pb from '../swapserverrpc/common_pb.js';
 goog.object.extend(proto, swapserverrpc_common_pb);
-var swapserverrpc_reservation_pb = require('../swapserverrpc/reservation_pb.js');
+import * as swapserverrpc_reservation_pb from '../swapserverrpc/reservation_pb.js';
 goog.object.extend(proto, swapserverrpc_reservation_pb);
 goog.exportSymbol('proto.looprpc.CancelLoopOutSwapRequest', null, global);
 goog.exportSymbol('proto.looprpc.CancelLoopOutSwapRequest.CancelInfoCase', null, global);
@@ -10231,4 +10231,51 @@ proto.looprpc.RoutingPlugin = {
   LOW_HIGH: 1
 };
 
-goog.object.extend(exports, proto.looprpc);
+export const {
+  CancelLoopOutSwapRequest,
+  CancelLoopOutSwapResponse,
+  FetchL402Request,
+  FetchL402Response,
+  HtlcAttempt,
+  MuSig2SignSweepReq,
+  MuSig2SignSweepRes,
+  PaymentFailureReason,
+  PrevoutInfo,
+  ProtocolVersion,
+  RecommendRoutingPluginReq,
+  RecommendRoutingPluginRes,
+  ReportRoutingResultReq,
+  ReportRoutingResultRes,
+  RouteCancel,
+  RoutePaymentType,
+  RoutingPlugin,
+  ServerHtlcConfirmedNotification,
+  ServerLoopInQuoteRequest,
+  ServerLoopInQuoteResponse,
+  ServerLoopInRequest,
+  ServerLoopInResponse,
+  ServerLoopInTerms,
+  ServerLoopInTermsRequest,
+  ServerLoopOutPushPreimageRequest,
+  ServerLoopOutPushPreimageResponse,
+  ServerLoopOutQuote,
+  ServerLoopOutQuoteRequest,
+  ServerLoopOutRequest,
+  ServerLoopOutResponse,
+  ServerLoopOutTerms,
+  ServerLoopOutTermsRequest,
+  ServerProbeRequest,
+  ServerProbeResponse,
+  ServerPushKeyReq,
+  ServerPushKeyRes,
+  ServerStaticLoopInRiskAcceptedNotification,
+  ServerStaticLoopInRiskRejectedNotification,
+  ServerStaticLoopInSweepNotification,
+  ServerSwapState,
+  ServerUnfinishedSwapNotification,
+  SubscribeLoopInUpdatesResponse,
+  SubscribeLoopOutUpdatesResponse,
+  SubscribeNotificationsRequest,
+  SubscribeNotificationsResponse,
+  SubscribeUpdatesRequest,
+} = proto.looprpc;

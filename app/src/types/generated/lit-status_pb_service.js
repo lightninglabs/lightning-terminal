@@ -1,8 +1,8 @@
 // package: litrpc
 // file: lit-status.proto
 
-var lit_status_pb = require("./lit-status_pb");
-var grpc = require("@improbable-eng/grpc-web").grpc;
+import * as lit_status_pb from "./lit-status_pb";
+import { grpc } from "@improbable-eng/grpc-web";
 
 var Status = (function () {
   function Status() {}
@@ -19,7 +19,7 @@ Status.SubServerStatus = {
   responseType: lit_status_pb.SubServerStatusResp
 };
 
-exports.Status = Status;
+export { Status };
 
 function StatusClient(serviceHost, options) {
   this.serviceHost = serviceHost;
@@ -57,5 +57,5 @@ StatusClient.prototype.subServerStatus = function subServerStatus(requestMessage
   };
 };
 
-exports.StatusClient = StatusClient;
+export { StatusClient };
 

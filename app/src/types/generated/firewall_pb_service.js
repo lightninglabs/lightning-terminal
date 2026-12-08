@@ -1,8 +1,8 @@
 // package: litrpc
 // file: firewall.proto
 
-var firewall_pb = require("./firewall_pb");
-var grpc = require("@improbable-eng/grpc-web").grpc;
+import * as firewall_pb from "./firewall_pb";
+import { grpc } from "@improbable-eng/grpc-web";
 
 var Firewall = (function () {
   function Firewall() {}
@@ -28,7 +28,7 @@ Firewall.PrivacyMapConversion = {
   responseType: firewall_pb.PrivacyMapConversionResponse
 };
 
-exports.Firewall = Firewall;
+export { Firewall };
 
 function FirewallClient(serviceHost, options) {
   this.serviceHost = serviceHost;
@@ -97,5 +97,5 @@ FirewallClient.prototype.privacyMapConversion = function privacyMapConversion(re
   };
 };
 
-exports.FirewallClient = FirewallClient;
+export { FirewallClient };
 

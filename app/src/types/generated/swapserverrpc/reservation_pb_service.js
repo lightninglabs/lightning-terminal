@@ -1,8 +1,8 @@
 // package: looprpc
 // file: swapserverrpc/reservation.proto
 
-var swapserverrpc_reservation_pb = require("../swapserverrpc/reservation_pb");
-var grpc = require("@improbable-eng/grpc-web").grpc;
+import * as swapserverrpc_reservation_pb from "../swapserverrpc/reservation_pb";
+import { grpc } from "@improbable-eng/grpc-web";
 
 var ReservationService = (function () {
   function ReservationService() {}
@@ -28,7 +28,7 @@ ReservationService.OpenReservation = {
   responseType: swapserverrpc_reservation_pb.ServerOpenReservationResponse
 };
 
-exports.ReservationService = ReservationService;
+export { ReservationService };
 
 function ReservationServiceClient(serviceHost, options) {
   this.serviceHost = serviceHost;
@@ -105,5 +105,5 @@ ReservationServiceClient.prototype.openReservation = function openReservation(re
   };
 };
 
-exports.ReservationServiceClient = ReservationServiceClient;
+export { ReservationServiceClient };
 

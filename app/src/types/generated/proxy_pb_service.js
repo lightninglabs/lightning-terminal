@@ -1,8 +1,8 @@
 // package: litrpc
 // file: proxy.proto
 
-var proxy_pb = require("./proxy_pb");
-var grpc = require("@improbable-eng/grpc-web").grpc;
+import * as proxy_pb from "./proxy_pb";
+import { grpc } from "@improbable-eng/grpc-web";
 
 var Proxy = (function () {
   function Proxy() {}
@@ -37,7 +37,7 @@ Proxy.BakeSuperMacaroon = {
   responseType: proxy_pb.BakeSuperMacaroonResponse
 };
 
-exports.Proxy = Proxy;
+export { Proxy };
 
 function ProxyClient(serviceHost, options) {
   this.serviceHost = serviceHost;
@@ -137,5 +137,5 @@ ProxyClient.prototype.bakeSuperMacaroon = function bakeSuperMacaroon(requestMess
   };
 };
 
-exports.ProxyClient = ProxyClient;
+export { ProxyClient };
 
