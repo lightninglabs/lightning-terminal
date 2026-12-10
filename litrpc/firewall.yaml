@@ -8,6 +8,9 @@ http:
     - selector: litrpc.Firewall.ListActions
       post: "/v1/firewall/actions"
       body: "*"
+    - selector: litrpc.Firewall.DeleteActions
+      post: "/v1/firewall/actions/delete"
+      body: "*"
     - selector: litrpc.Firewall.PrivacyMapConversion
       post: "/v1/firewall/privacy_map/convert"
       body: "*"

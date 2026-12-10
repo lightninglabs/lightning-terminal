@@ -361,3 +361,35 @@ func actionToRulesAction(a *Action) *RuleAction {
 type ActionLocator interface {
 	isActionLocator()
 }
+
+// matches returns true if the given action passes all the filters set in the
+// listActionOptions. Note that the session and group ID filters are not
+// checked here since the action itself does not hold enough information to
+// evaluate them.
+func (o *listActionOptions) matches(a *Action) bool {
+	if !o.endTime.IsZero() && a.AttemptedAt.After(o.endTime) {
+		return false
+	}
+
+	if !o.startTime.IsZero() && a.AttemptedAt.Before(o.startTime) {
+		return false
+	}
+
+	if o.featureName != "" && a.FeatureName != o.featureName {
+		return false
+	}
+
+	if o.actorName != "" && a.ActorName != o.actorName {
+		return false
+	}
+
+	if o.methodName != "" && a.RPCMethod != o.methodName {
+		return false
+	}
+
+	if o.state != ActionStateUnknown && a.State != o.state {
+		return false
+	}
+
+	return true
+}

@@ -3,6 +3,7 @@ package firewalldb
 import (
 	"context"
 	"fmt"
+	"slices"
 	"testing"
 	"time"
 
@@ -509,4 +510,385 @@ func TestListGroupActions(t *testing.T) {
 	require.Len(t, al, 2)
 	assertEqualActions(t, action2, al[0])
 	assertEqualActions(t, action1, al[1])
+}
+
+// TestDeleteActions tests that DeleteActions deletes exactly the actions that
+// match the given filters, and that actions performed under an Autopilot
+// session are never deleted.
+func TestDeleteActions(t *testing.T) {
+	t.Parallel()
+
+	var (
+		time1 = time.Unix(1000, 0)
+		time2 = time.Unix(2000, 0)
+		time3 = time.Unix(3000, 0)
+	)
+
+	// testSetup holds the sessions that the test actions are linked to.
+	type testSetup struct {
+		db FirewallDBs
+
+		// apSess1 and apSess2 are Autopilot sessions in the same group.
+		apSess1 *session.Session
+		apSess2 *session.Session
+
+		// apSess3 is an Autopilot session in a group of its own.
+		apSess3 *session.Session
+
+		// macSess is a non-Autopilot session.
+		macSess *session.Session
+	}
+
+	// newSetup creates a fresh DB and populates it with the following
+	// actions, where each action is identified by its Intent:
+	//
+	//	intent  session  time   feature    actor      method   state
+	//	ap1     apSess1  time1  auto-fees  Autopilot  Policy   done
+	//	mac1    macSess  time1             user       Info     done
+	//	ap2     apSess2  time2  rebalance  Autopilot  Route    done
+	//	mac2    macSess  time2  manual     user       Invoice  init
+	//	ap3     apSess3  time3  auto-fees  Autopilot  Policy   error
+	//	none             time3                        Info     error
+	newSetup := func(t *testing.T) *testSetup {
+		ctx := context.Background()
+		clock := clock.NewTestClock(time1)
+		sessDB := session.NewTestDB(t, clock)
+
+		apSess1, err := sessDB.NewSession(
+			ctx, "ap 1", session.TypeAutopilot,
+			time.Unix(10000, 0), "something",
+		)
+		require.NoError(t, err)
+
+		// Session 1 must be revoked before another session can be
+		// linked to its group.
+		require.NoError(t, sessDB.ShiftState(
+			ctx, apSess1.ID, session.StateCreated,
+		))
+		require.NoError(t, sessDB.ShiftState(
+			ctx, apSess1.ID, session.StateRevoked,
+		))
+
+		apSess2, err := sessDB.NewSession(
+			ctx, "ap 2", session.TypeAutopilot,
+			time.Unix(10000, 0), "something",
+			session.WithLinkedGroupID(&apSess1.GroupID),
+		)
+		require.NoError(t, err)
+
+		apSess3, err := sessDB.NewSession(
+			ctx, "ap 3", session.TypeAutopilot,
+			time.Unix(10000, 0), "something",
+		)
+		require.NoError(t, err)
+
+		macSess, err := sessDB.NewSession(
+			ctx, "mac", session.TypeMacaroonAdmin,
+			time.Unix(10000, 0), "something",
+		)
+		require.NoError(t, err)
+
+		db := NewTestDBWithSessions(t, sessDB, clock)
+
+		addAction := func(sess *session.Session, at time.Time,
+			intent, feature, actor, method string,
+			state ActionState) {
+
+			req := &AddActionReq{
+				ActorName:   actor,
+				FeatureName: feature,
+				Intent:      intent,
+				RPCMethod:   method,
+			}
+			if sess != nil {
+				rootKeyID := litmac.NewSuperMacaroonRootKeyID(
+					sess.ID,
+				)
+				req.SessionID = fn.Some(sess.ID)
+				req.MacaroonRootKeyID = fn.Some(rootKeyID)
+			}
+
+			clock.SetTime(at)
+			locator, err := db.AddAction(ctx, req)
+			require.NoError(t, err)
+
+			if state == ActionStateInit {
+				return
+			}
+
+			var errReason string
+			if state == ActionStateError {
+				errReason = "failed"
+			}
+			err = db.SetActionState(ctx, locator, state, errReason)
+			require.NoError(t, err)
+		}
+
+		addAction(
+			apSess1, time1, "ap1", "auto-fees", "Autopilot",
+			"Policy", ActionStateDone,
+		)
+		addAction(
+			macSess, time1, "mac1", "", "user", "Info",
+			ActionStateDone,
+		)
+		addAction(
+			apSess2, time2, "ap2", "rebalance", "Autopilot",
+			"Route", ActionStateDone,
+		)
+		addAction(
+			macSess, time2, "mac2", "manual", "user", "Invoice",
+			ActionStateInit,
+		)
+		addAction(
+			apSess3, time3, "ap3", "auto-fees", "Autopilot",
+			"Policy", ActionStateError,
+		)
+		addAction(
+			nil, time3, "none", "", "", "Info", ActionStateError,
+		)
+
+		return &testSetup{
+			db:      db,
+			apSess1: apSess1,
+			apSess2: apSess2,
+			apSess3: apSess3,
+			macSess: macSess,
+		}
+	}
+
+	allIntents := []string{"ap1", "mac1", "ap2", "mac2", "ap3", "none"}
+
+	tests := []struct {
+		name    string
+		opts    func(s *testSetup) []ListActionOption
+		deleted []string
+	}{
+		{
+			name:    "no filters keeps autopilot actions",
+			deleted: []string{"mac1", "mac2", "none"},
+		},
+		{
+			name: "end time",
+			opts: func(_ *testSetup) []ListActionOption {
+				return []ListActionOption{
+					WithActionEndTime(time2),
+				}
+			},
+			deleted: []string{"mac1", "mac2"},
+		},
+		{
+			name: "start time",
+			opts: func(_ *testSetup) []ListActionOption {
+				return []ListActionOption{
+					WithActionStartTime(time2),
+				}
+			},
+			deleted: []string{"mac2", "none"},
+		},
+		{
+			name: "method",
+			opts: func(_ *testSetup) []ListActionOption {
+				return []ListActionOption{
+					WithActionMethodName("Info"),
+				}
+			},
+			deleted: []string{"mac1", "none"},
+		},
+		{
+			name: "state",
+			opts: func(_ *testSetup) []ListActionOption {
+				return []ListActionOption{
+					WithActionState(ActionStateError),
+				}
+			},
+			deleted: []string{"none"},
+		},
+		{
+			name: "actor",
+			opts: func(_ *testSetup) []ListActionOption {
+				return []ListActionOption{
+					WithActionActorName("user"),
+				}
+			},
+			deleted: []string{"mac1", "mac2"},
+		},
+		{
+			name: "autopilot actor keeps autopilot actions",
+			opts: func(_ *testSetup) []ListActionOption {
+				return []ListActionOption{
+					WithActionActorName("Autopilot"),
+				}
+			},
+			deleted: nil,
+		},
+		{
+			name: "feature",
+			opts: func(_ *testSetup) []ListActionOption {
+				return []ListActionOption{
+					WithActionFeatureName("manual"),
+				}
+			},
+			deleted: []string{"mac2"},
+		},
+		{
+			name: "autopilot feature keeps autopilot actions",
+			opts: func(_ *testSetup) []ListActionOption {
+				return []ListActionOption{
+					WithActionFeatureName("auto-fees"),
+				}
+			},
+			deleted: nil,
+		},
+		{
+			name: "non-autopilot session",
+			opts: func(s *testSetup) []ListActionOption {
+				return []ListActionOption{
+					WithActionSessionID(s.macSess.ID),
+				}
+			},
+			deleted: []string{"mac1", "mac2"},
+		},
+		{
+			name: "autopilot session",
+			opts: func(s *testSetup) []ListActionOption {
+				return []ListActionOption{
+					WithActionSessionID(s.apSess1.ID),
+				}
+			},
+			deleted: nil,
+		},
+		{
+			name: "autopilot group",
+			opts: func(s *testSetup) []ListActionOption {
+				return []ListActionOption{
+					WithActionGroupID(s.apSess1.GroupID),
+				}
+			},
+			deleted: nil,
+		},
+		{
+			name: "combined filters",
+			opts: func(_ *testSetup) []ListActionOption {
+				return []ListActionOption{
+					WithActionEndTime(time2),
+					WithActionMethodName("Info"),
+				}
+			},
+			deleted: []string{"mac1"},
+		},
+		{
+			name: "no matches",
+			opts: func(_ *testSetup) []ListActionOption {
+				return []ListActionOption{
+					WithActionMethodName("Unknown"),
+				}
+			},
+			deleted: nil,
+		},
+	}
+
+	for _, test := range tests {
+		t.Run(test.name, func(t *testing.T) {
+			t.Parallel()
+
+			ctx := context.Background()
+			s := newSetup(t)
+
+			var opts []ListActionOption
+			if test.opts != nil {
+				opts = test.opts(s)
+			}
+
+			numDeleted, err := s.db.DeleteActions(ctx, opts...)
+			require.NoError(t, err)
+			require.EqualValues(t, len(test.deleted), numDeleted)
+
+			var expected []string
+			for _, intent := range allIntents {
+				if !slices.Contains(test.deleted, intent) {
+					expected = append(expected, intent)
+				}
+			}
+
+			actions, _, _, err := s.db.ListActions(ctx, nil)
+			require.NoError(t, err)
+
+			remaining := make([]string, 0, len(actions))
+			for _, a := range actions {
+				remaining = append(remaining, a.Intent)
+			}
+			require.ElementsMatch(t, expected, remaining)
+		})
+	}
+}
+
+// TestDeleteActionsThenAdd tests that the action store keeps working as
+// expected after actions have been deleted from it.
+func TestDeleteActionsThenAdd(t *testing.T) {
+	t.Parallel()
+
+	ctx := context.Background()
+	clock := clock.NewTestClock(testTime1)
+	sessDB := session.NewTestDB(t, clock)
+	db := NewTestDBWithSessions(t, sessDB, clock)
+
+	sess, err := sessDB.NewSession(
+		ctx, "mac", session.TypeMacaroonAdmin, time.Unix(10000, 0),
+		"something",
+	)
+	require.NoError(t, err)
+
+	addAction := func(intent string) {
+		_, err := db.AddAction(ctx, &AddActionReq{
+			SessionID: fn.Some(sess.ID),
+			MacaroonRootKeyID: fn.Some(
+				litmac.NewSuperMacaroonRootKeyID(sess.ID),
+			),
+			Intent:    intent,
+			RPCMethod: "GetInfo",
+		})
+		require.NoError(t, err)
+	}
+
+	assertIntents := func(expected ...string) {
+		t.Helper()
+
+		actions, _, _, err := db.ListActions(
+			ctx, nil, WithActionSessionID(sess.ID),
+		)
+		require.NoError(t, err)
+
+		var intents []string
+		for _, a := range actions {
+			intents = append(intents, a.Intent)
+		}
+		require.Equal(t, expected, intents)
+	}
+
+	// Deleting from an empty store is a no-op.
+	numDeleted, err := db.DeleteActions(ctx)
+	require.NoError(t, err)
+	require.Zero(t, numDeleted)
+
+	addAction("1")
+	addAction("2")
+	assertIntents("1", "2")
+
+	numDeleted, err = db.DeleteActions(ctx)
+	require.NoError(t, err)
+	require.EqualValues(t, 2, numDeleted)
+	assertIntents()
+
+	// New actions can still be added and are listed as usual.
+	clock.SetTime(testTime2)
+	addAction("3")
+	addAction("4")
+	assertIntents("3", "4")
+
+	// Deleting again only removes the actions that are left.
+	numDeleted, err = db.DeleteActions(ctx)
+	require.NoError(t, err)
+	require.EqualValues(t, 2, numDeleted)
+	assertIntents()
 }

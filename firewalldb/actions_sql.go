@@ -36,6 +36,7 @@ type SQLActionQueries interface {
 	ListActions(ctx context.Context, arg sqlc.ListActionsParams) ([]sqlc.Action, error)
 	CountActions(ctx context.Context, arg sqlc.ActionQueryParams) (int64, error)
 	GetAction(ctx context.Context, id int64) (sqlc.Action, error)
+	DeleteActions(ctx context.Context, arg sqlc.DeleteActionsParams) (int64, error)
 }
 
 // sqlActionLocator helps us find an action in the SQL DB.
@@ -425,4 +426,108 @@ func unmarshalAction(ctx context.Context, db SQLActionQueries,
 		State:       ActionState(dbAction.ActionState),
 		ErrorReason: dbAction.ErrorReason.String,
 	}, nil
+}
+
+// DeleteActions deletes all the Actions that match the given options and
+// returns the number of deleted actions. Actions that were performed under an
+// Autopilot session are never deleted.
+//
+// NOTE: This is part of the ActionDB interface.
+func (s *SQLDB) DeleteActions(ctx context.Context,
+	options ...ListActionOption) (uint64, error) {
+
+	opts := newListActionOptions()
+	for _, o := range options {
+		o(opts)
+	}
+
+	var (
+		writeTxOpts db.QueriesTxOptions
+		numDeleted  int64
+	)
+	err := s.db.ExecTx(ctx, &writeTxOpts, func(db SQLQueries) error {
+		var sessionID sql.NullInt64
+		if opts.sessionID != session.EmptyID {
+			sID, err := db.GetSessionIDByAlias(
+				ctx, opts.sessionID[:],
+			)
+			if errors.Is(err, sql.ErrNoRows) {
+				return session.ErrSessionNotFound
+			} else if err != nil {
+				return fmt.Errorf("unable to get DB ID for "+
+					"legacy session ID %x: %w",
+					opts.sessionID, err)
+			}
+
+			sessionID = sqldb.SQLInt64(sID)
+		}
+
+		var groupID sql.NullInt64
+		if opts.groupID != session.EmptyID {
+			gID, err := db.GetSessionIDByAlias(ctx, opts.groupID[:])
+			if errors.Is(err, sql.ErrNoRows) {
+				return session.ErrUnknownGroup
+			} else if err != nil {
+				return fmt.Errorf("unable to get DB ID for "+
+					"legacy group ID %x: %w", opts.groupID,
+					err)
+			}
+
+			groupID = sqldb.SQLInt64(gID)
+		}
+
+		params := sqlc.DeleteActionsParams{
+			ActionQueryParams: sqlc.ActionQueryParams{
+				SessionID: sessionID,
+				GroupID:   groupID,
+				FeatureName: sql.NullString{
+					String: opts.featureName,
+					Valid:  opts.featureName != "",
+				},
+				ActorName: sql.NullString{
+					String: opts.actorName,
+					Valid:  opts.actorName != "",
+				},
+				RpcMethod: sql.NullString{
+					String: opts.methodName,
+					Valid:  opts.methodName != "",
+				},
+				State: sql.NullInt16{
+					Int16: int16(opts.state),
+					Valid: opts.state != ActionStateUnknown,
+				},
+				// The created_at timestamps are stored in
+				// UTC, so the bounds must be in UTC too for
+				// them to be compared correctly by all
+				// backends.
+				StartTime: sql.NullTime{
+					Time:  opts.startTime.UTC(),
+					Valid: !opts.startTime.IsZero(),
+				},
+				EndTime: sql.NullTime{
+					Time:  opts.endTime.UTC(),
+					Valid: !opts.endTime.IsZero(),
+				},
+			},
+			ExcludeSessionType: sql.NullInt16{
+				Int16: int16(session.TypeAutopilot),
+				Valid: true,
+			},
+		}
+
+		var err error
+		numDeleted, err = db.DeleteActions(ctx, params)
+		if err != nil {
+			return fmt.Errorf("unable to delete actions: %w", err)
+		}
+
+		return nil
+	}, func() {
+		numDeleted = 0
+	})
+	if err != nil {
+		return 0, err
+	}
+
+	return uint64(numDeleted), nil
 }

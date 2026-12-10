@@ -19,6 +19,16 @@ service Firewall {
     */
     rpc ListActions (ListActionsRequest) returns (ListActionsResponse);
 
+    /* litcli: `actions delete`
+    DeleteActions permanently deletes all the actions that match the given
+    filters and returns the number of deleted actions. The filters behave the
+    same way as the ListActions filters, and if no filters are set, then all
+    actions are deleted. Actions that were performed under an Autopilot
+    session are never deleted, since the rules of an Autopilot session, such
+    as the rate-limit rule, are enforced based on those actions.
+    */
+    rpc DeleteActions (DeleteActionsRequest) returns (DeleteActionsResponse);
+
     /* litcli: `privacy`
     PrivacyMapConversion can be used map real values to their pseudo
     counterpart and vice versa.
@@ -240,4 +250,61 @@ enum ActionState {
     Error means that the Action did not successfully complete.
     */
     STATE_ERROR = 3;
+}
+
+message DeleteActionsRequest {
+    /*
+    The feature name to filter the actions to delete by. If left empty,
+    actions of all features will be deleted.
+    */
+    string feature_name = 1;
+
+    /*
+    The actor name to filter the actions to delete by. If left empty, actions
+    of all actors will be deleted.
+    */
+    string actor_name = 2;
+
+    /*
+    The method name to filter the actions to delete by. If left empty, actions
+    for any method will be deleted.
+    */
+    string method_name = 3;
+
+    /*
+    The action state to filter the actions to delete by. If set to zero,
+    actions in any state will be deleted.
+    */
+    ActionState state = 4;
+
+    /*
+    The session ID to filter the actions to delete by. If left empty, actions
+    of any session will be deleted.
+    */
+    bytes session_id = 5;
+
+    /*
+    If specified, then only actions under the given group will be deleted.
+    This is ignored if session_id is set.
+    */
+    bytes group_id = 6;
+
+    /*
+    If specified, then only actions created at or after the given unix
+    timestamp will be deleted.
+    */
+    uint64 start_timestamp = 7 [jstype = JS_STRING];
+
+    /*
+    If specified, then only actions created at or before the given unix
+    timestamp will be deleted.
+    */
+    uint64 end_timestamp = 8 [jstype = JS_STRING];
+}
+
+message DeleteActionsResponse {
+    /*
+    The number of actions that were deleted.
+    */
+    uint64 num_deleted = 1 [jstype = JS_STRING];
 }
