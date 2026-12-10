@@ -284,6 +284,6 @@ replace github.com/lightninglabs/faraday => github.com/hieblmi/faraday v0.2.19-a
 // Retain the v0.21.4 forwarding-response recovery and replay fixes.
 replace github.com/lightningnetwork/lnd => github.com/lightningnetwork/lnd v0.21.0-beta.rc2.0.20260925031608-f2963ce1fd19
 
-replace github.com/lightninglabs/taproot-assets => github.com/hieblmi/taro v0.1.0-alpha.0.20261021113806-b47086671590
+replace github.com/lightninglabs/taproot-assets => github.com/hieblmi/taro v0.1.0-alpha.0.20261210115857-c0b74eb28b22
 
 replace github.com/lightningnetwork/lnd/sqldb => github.com/lightningnetwork/lnd/sqldb v1.0.13-0.20260925031608-f2963ce1fd19

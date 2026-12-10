@@ -973,8 +973,8 @@ github.com/hieblmi/loop/swapserverrpc v0.0.0-20261021114658-8742b15d99fb h1:JKBN
 github.com/hieblmi/loop/swapserverrpc v0.0.0-20261021114658-8742b15d99fb/go.mod h1:bsnTTedoH/8KUCNK+B1UY+RBvBpFaT8Y/rIBISnbolQ=
 github.com/hieblmi/pool v0.0.0-20261021113856-89bd3a9d334f h1:0kTIRggu8vG+fT5raAk/wdWvAnGf1W3R22yf+D15ECo=
 github.com/hieblmi/pool v0.0.0-20261021113856-89bd3a9d334f/go.mod h1:gjTWiWiSMkq1PCxvzlYOd+bdUZfl3g/dEP/BmIZbDGg=
-github.com/hieblmi/taro v0.1.0-alpha.0.20261021113806-b47086671590 h1:Bqcb9duFh4Ge3Nckckvv4ydjeYdH6uRJR+v7aFIPfj8=
-github.com/hieblmi/taro v0.1.0-alpha.0.20261021113806-b47086671590/go.mod h1:2rnd0303/ZgXuOUrAwupP7Aj/b2AQdelf27n7nvtW3w=
+github.com/hieblmi/taro v0.1.0-alpha.0.20261210115857-c0b74eb28b22 h1:bgkSlRxsI2Pa7ksQDYPcKmN0OXtqlzjWXW8JTc6pF08=
+github.com/hieblmi/taro v0.1.0-alpha.0.20261210115857-c0b74eb28b22/go.mod h1:taDZqb865pzdVF8Xvec1+Zvsk1y4DUkNda8ZofrVMMA=
 github.com/hpcloud/tail v1.0.0/go.mod h1:ab1qPbhIpdTxEkNHXyeSf5vhxWSCs/tWer42PpOxQnU=
 github.com/iancoleman/strcase v0.2.0/go.mod h1:iwCmte+B7n89clKwxIoIXy/HfoL7AsD47ZCWhYzw7ho=
 github.com/ianlancetaylor/demangle v0.0.0-20181102032728-5e5cf60278f6/go.mod h1:aSSvb/t6k1mPoxDqO4vJh6VOCGPwU4O0C2/Eqndh1Sc=
