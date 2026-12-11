@@ -40,6 +40,10 @@ var allTestCases = []*testCase{
 		test: testLNCConcurrentNonLNDCalls,
 	},
 	{
+		name: "terminal ui security headers",
+		test: testUISecurityHeaders,
+	},
+	{
 		name: "faraday forwarding ability",
 		test: testFaradayForwardingAbility,
 	},
