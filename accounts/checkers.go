@@ -9,6 +9,7 @@ import (
 	"github.com/btcsuite/btcd/chaincfg/v2"
 	mid "github.com/lightninglabs/lightning-terminal/rpcmiddleware"
 	"github.com/lightningnetwork/lnd/lnrpc"
+	"github.com/lightningnetwork/lnd/lnrpc/invoicesrpc"
 	"github.com/lightningnetwork/lnd/lnrpc/routerrpc"
 	"github.com/lightningnetwork/lnd/lntypes"
 	"github.com/lightningnetwork/lnd/lnwire"
@@ -147,6 +148,23 @@ func NewAccountChecker(service Service, chainParams *chaincfg.Params,
 				hash, err := lookupInvoiceHash(req)
 				if err != nil {
 					return err
+				}
+
+				return checkInvoiceOwner(ctx, hash)
+			},
+		),
+		"/invoicesrpc.Invoices/SubscribeSingleInvoice": mid.NewRequestChecker(
+			&invoicesrpc.SubscribeSingleInvoiceRequest{},
+			&lnrpc.Invoice{},
+			func(ctx context.Context,
+				req *invoicesrpc.SubscribeSingleInvoiceRequest) error {
+
+				// Only allow subscribing to invoices that
+				// belong to the account.
+				hash, err := lntypes.MakeHash(req.RHash)
+				if err != nil {
+					return fmt.Errorf("error parsing "+
+						"payment hash: %v", err)
 				}
 
 				return checkInvoiceOwner(ctx, hash)

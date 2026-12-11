@@ -10,6 +10,7 @@ import (
 	"github.com/btcsuite/btcd/chaincfg/v2"
 	"github.com/lightningnetwork/lnd/clock"
 	"github.com/lightningnetwork/lnd/lnrpc"
+	"github.com/lightningnetwork/lnd/lnrpc/invoicesrpc"
 	"github.com/lightningnetwork/lnd/lnrpc/routerrpc"
 	"github.com/lightningnetwork/lnd/lntypes"
 	"github.com/lightningnetwork/lnd/lnwire"
@@ -246,6 +247,32 @@ func TestAccountCheckers(t *testing.T) {
 			acct.Invoices[testHash] = struct{}{}
 		},
 		originalRequest: &lnrpc.PaymentHash{
+			RHash: testHash[:],
+		},
+		originalResponse: &lnrpc.Invoice{
+			RHash: testHash[:],
+		},
+	}, {
+		name:    "subscribe single invoice, not mapped to account",
+		fullURI: "/invoicesrpc.Invoices/SubscribeSingleInvoice",
+		originalRequest: &invoicesrpc.SubscribeSingleInvoiceRequest{
+			RHash: testHash[:],
+		},
+		requestErr: "invoice does not belong to this account",
+	}, {
+		name:    "subscribe single invoice, invalid hash",
+		fullURI: "/invoicesrpc.Invoices/SubscribeSingleInvoice",
+		originalRequest: &invoicesrpc.SubscribeSingleInvoiceRequest{
+			RHash: []byte{1, 2, 3},
+		},
+		requestErr: "error parsing payment hash",
+	}, {
+		name:    "subscribe single invoice, mapped to account",
+		fullURI: "/invoicesrpc.Invoices/SubscribeSingleInvoice",
+		setup: func(s *mockService, acct *OffChainBalanceAccount) {
+			acct.Invoices[testHash] = struct{}{}
+		},
+		originalRequest: &invoicesrpc.SubscribeSingleInvoiceRequest{
 			RHash: testHash[:],
 		},
 		originalResponse: &lnrpc.Invoice{
