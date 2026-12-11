@@ -971,6 +971,12 @@ func loadConfigFile(preCfg *Config, interceptor signal.Interceptor) (*Config,
 		return nil, err
 	}
 
+	// The firewall request logger's only background consumer is the
+	// autopilot rate limit rule. Unless the user explicitly configured
+	// the flag, we default it to autopilot.disable so that autopilot-less
+	// nodes don't keep writing action records that nothing reads.
+	applyRequestLoggerDefault(cfg, fileParser, flagParser)
+
 	err = readAutoMigrateKVDB(cfg)
 	if err != nil {
 		return nil, err
@@ -1214,6 +1220,32 @@ func setDefaultPoolMode(cfg *Config) {
 	default:
 		cfg.PoolMode = defaultPoolMode
 	}
+}
+
+// applyRequestLoggerDefault defaults firewall.request-logger.disable to
+// autopilot.disable when the user hasn't set it explicitly in either the
+// config file or on the command line. The request log's only background
+// consumer is the autopilot rate limit rule, so without autopilot the
+// logger would just write action records that nothing reads. Users who
+// still want the `litcli actions` audit trail can explicitly set
+// firewall.request-logger.disable=false.
+func applyRequestLoggerDefault(cfg *Config, parsers ...*flags.Parser) {
+	if cfg.Autopilot == nil || cfg.Firewall == nil ||
+		cfg.Firewall.RequestLogger == nil {
+
+		return
+	}
+
+	const longName = "firewall.request-logger.disable"
+
+	for _, parser := range parsers {
+		option := parser.FindOptionByLongName(longName)
+		if option != nil && option.IsSet() {
+			return
+		}
+	}
+
+	cfg.Firewall.RequestLogger.Disable = cfg.Autopilot.Disable
 }
 
 // readUIPassword reads the password for the UI either from the command line
