@@ -1845,6 +1845,7 @@ func (g *LightningTerminal) startMainWebServer() error {
 	staticFileServer := http.FileServer(&ClientRouteWrapper{
 		assets: http.FS(buildDir),
 	})
+	securityHeaders := newUISecurityHeaders(buildDir)
 
 	// Both gRPC (web) and static file requests will come into through the
 	// main UI HTTP server. We use this simple switching handler to send the
@@ -1880,6 +1881,10 @@ func (g *LightningTerminal) startMainWebServer() error {
 		// something we don't know in which case the static file server
 		// will answer with a 404.
 		log.Infof("Handling static file request: %s", req.URL.Path)
+
+		// Protect the UI against being framed by other sites and limit
+		// where it can load resources from.
+		securityHeaders.set(resp, req)
 
 		// Add 1-year cache header for static files. React uses content-
 		// based hashes in file names, so when any file is updated, the
