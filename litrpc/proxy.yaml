@@ -13,3 +13,6 @@ http:
     - selector: litrpc.Proxy.BakeSuperMacaroon
       post: "/v1/proxy/supermacaroon"
       body: "*"
+    - selector: litrpc.Proxy.Reconcile
+      post: "/v1/proxy/reconcile"
+      body: "*"

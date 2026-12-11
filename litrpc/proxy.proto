@@ -22,6 +22,15 @@ service Proxy {
     */
     rpc BakeSuperMacaroon (BakeSuperMacaroonRequest)
         returns (BakeSuperMacaroonResponse);
+
+    /* litcli: `reconcile`
+    Reconcile checks litd's state against the state of the connected lnd
+    node and reports the state that is out of sync, for example sessions and
+    accounts whose macaroon root key no longer exists in lnd. If apply is set,
+    the findings that can be repaired safely are repaired. This is only
+    supported for the SQL database backends.
+    */
+    rpc Reconcile (ReconcileRequest) returns (ReconcileResponse);
 }
 
 message BakeSuperMacaroonRequest {
@@ -61,4 +70,52 @@ message GetInfoResponse {
     // uncommited changes, this field will contain the most recent commit hash,
     // suffixed by "-dirty".
     string commit_hash = 2;
+}
+
+message ReconcileRequest {
+    // The subsystems to check. Valid subsystems are "accounts", "sessions",
+    // "macaroons" and "firewall". All subsystems are checked if none are set.
+    repeated string subsystems = 1;
+
+    // Whether the repairable findings should be repaired. If false, the state
+    // is only checked and nothing is changed.
+    bool apply = 2;
+}
+
+message ReconcileResponse {
+    // The state that was found to be out of sync.
+    repeated ReconcileFinding findings = 1;
+
+    // Whether the repairable findings were repaired.
+    bool applied = 2;
+}
+
+message ReconcileFinding {
+    // The subsystem the finding belongs to.
+    string subsystem = 1;
+
+    // The kind of the finding, for example "root_key_missing" or
+    // "stale_root_key".
+    string kind = 2;
+
+    // The ID of the affected object, for example a session's local public key,
+    // an account ID or a macaroon root key ID. Empty for findings that cover
+    // multiple objects.
+    string id = 3;
+
+    // A human-readable description of the finding.
+    string description = 4;
+
+    // The number of affected objects for findings that cover multiple
+    // objects.
+    uint64 count = 5;
+
+    // Whether the finding is repaired if apply is set.
+    bool repairable = 6;
+
+    // Whether the finding was repaired.
+    bool repaired = 7;
+
+    // The error that occurred when the finding was repaired, if any.
+    string repair_error = 8;
 }

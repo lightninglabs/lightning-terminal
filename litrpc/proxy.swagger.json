@@ -39,6 +39,39 @@
         ]
       }
     },
+    "/v1/proxy/reconcile": {
+      "post": {
+        "summary": "litcli: `reconcile`\nReconcile checks litd's state against the state of the connected lnd\nnode and reports the state that is out of sync, for example sessions and\naccounts whose macaroon root key no longer exists in lnd. If apply is set,\nthe findings that can be repaired safely are repaired. This is only\nsupported for the SQL database backends.",
+        "operationId": "Proxy_Reconcile",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/litrpcReconcileResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/litrpcReconcileRequest"
+            }
+          }
+        ],
+        "tags": [
+          "Proxy"
+        ]
+      }
+    },
     "/v1/proxy/stop": {
       "post": {
         "summary": "litcli: `stop`\nStopDaemon will send a shutdown request to the interrupt handler,\ntriggering a graceful shutdown of the daemon.",
@@ -140,6 +173,77 @@
         "commit_hash": {
           "type": "string",
           "description": "The Git commit hash the LiTd binary build was based on. If the build had\nuncommited changes, this field will contain the most recent commit hash,\nsuffixed by \"-dirty\"."
+        }
+      }
+    },
+    "litrpcReconcileFinding": {
+      "type": "object",
+      "properties": {
+        "subsystem": {
+          "type": "string",
+          "description": "The subsystem the finding belongs to."
+        },
+        "kind": {
+          "type": "string",
+          "description": "The kind of the finding, for example \"root_key_missing\" or\n\"stale_root_key\"."
+        },
+        "id": {
+          "type": "string",
+          "description": "The ID of the affected object, for example a session's local public key,\nan account ID or a macaroon root key ID. Empty for findings that cover\nmultiple objects."
+        },
+        "description": {
+          "type": "string",
+          "description": "A human-readable description of the finding."
+        },
+        "count": {
+          "type": "string",
+          "format": "uint64",
+          "description": "The number of affected objects for findings that cover multiple\nobjects."
+        },
+        "repairable": {
+          "type": "boolean",
+          "description": "Whether the finding is repaired if apply is set."
+        },
+        "repaired": {
+          "type": "boolean",
+          "description": "Whether the finding was repaired."
+        },
+        "repair_error": {
+          "type": "string",
+          "description": "The error that occurred when the finding was repaired, if any."
+        }
+      }
+    },
+    "litrpcReconcileRequest": {
+      "type": "object",
+      "properties": {
+        "subsystems": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The subsystems to check. Valid subsystems are \"accounts\", \"sessions\",\n\"macaroons\" and \"firewall\". All subsystems are checked if none are set."
+        },
+        "apply": {
+          "type": "boolean",
+          "description": "Whether the repairable findings should be repaired. If false, the state\nis only checked and nothing is changed."
+        }
+      }
+    },
+    "litrpcReconcileResponse": {
+      "type": "object",
+      "properties": {
+        "findings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/litrpcReconcileFinding"
+          },
+          "description": "The state that was found to be out of sync."
+        },
+        "applied": {
+          "type": "boolean",
+          "description": "Whether the repairable findings were repaired."
         }
       }
     },

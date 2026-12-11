@@ -31,11 +31,21 @@ type ProxyBakeSuperMacaroon = {
   readonly responseType: typeof proxy_pb.BakeSuperMacaroonResponse;
 };
 
+type ProxyReconcile = {
+  readonly methodName: string;
+  readonly service: typeof Proxy;
+  readonly requestStream: false;
+  readonly responseStream: false;
+  readonly requestType: typeof proxy_pb.ReconcileRequest;
+  readonly responseType: typeof proxy_pb.ReconcileResponse;
+};
+
 export class Proxy {
   static readonly serviceName: string;
   static readonly GetInfo: ProxyGetInfo;
   static readonly StopDaemon: ProxyStopDaemon;
   static readonly BakeSuperMacaroon: ProxyBakeSuperMacaroon;
+  static readonly Reconcile: ProxyReconcile;
 }
 
 export type ServiceError = { message: string, code: number; metadata: grpc.Metadata }
@@ -96,6 +106,15 @@ export class ProxyClient {
   bakeSuperMacaroon(
     requestMessage: proxy_pb.BakeSuperMacaroonRequest,
     callback: (error: ServiceError|null, responseMessage: proxy_pb.BakeSuperMacaroonResponse|null) => void
+  ): UnaryResponse;
+  reconcile(
+    requestMessage: proxy_pb.ReconcileRequest,
+    metadata: grpc.Metadata,
+    callback: (error: ServiceError|null, responseMessage: proxy_pb.ReconcileResponse|null) => void
+  ): UnaryResponse;
+  reconcile(
+    requestMessage: proxy_pb.ReconcileRequest,
+    callback: (error: ServiceError|null, responseMessage: proxy_pb.ReconcileResponse|null) => void
   ): UnaryResponse;
 }
 
