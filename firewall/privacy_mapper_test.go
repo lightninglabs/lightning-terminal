@@ -424,6 +424,25 @@ func TestPrivacyMapper(t *testing.T) {
 					},
 				},
 				DayFeeSum:   11,
+				WeekFeeSum:  121,
+				MonthFeeSum: 132,
+			},
+		},
+		{
+			name:    "FeeReport Response clear amounts",
+			uri:     "/lnrpc.Lightning/FeeReport",
+			msgType: rpcperms.TypeResponse,
+			privacyFlags: session.PrivacyFlags{
+				session.ClearAmounts, session.ClearChanIDs,
+			},
+			msg: &lnrpc.FeeReportResponse{
+				DayFeeSum:   11,
+				WeekFeeSum:  22,
+				MonthFeeSum: 33,
+			},
+			expectedReplacement: &lnrpc.FeeReportResponse{
+				ChannelFees: []*lnrpc.ChannelFeeReport{},
+				DayFeeSum:   11,
 				WeekFeeSum:  22,
 				MonthFeeSum: 33,
 			},
