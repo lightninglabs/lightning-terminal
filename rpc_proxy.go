@@ -15,6 +15,7 @@ import (
 	"github.com/lightninglabs/lightning-terminal/litrpc"
 	litmac "github.com/lightninglabs/lightning-terminal/macaroons"
 	"github.com/lightninglabs/lightning-terminal/perms"
+	"github.com/lightninglabs/lightning-terminal/reconcile"
 	litstatus "github.com/lightninglabs/lightning-terminal/status"
 	"github.com/lightninglabs/lightning-terminal/subservers"
 	"github.com/lightningnetwork/lnd/lncfg"
@@ -43,6 +44,11 @@ var (
 	// ErrWaitingToStart is returned if Lit's rpcProxy is not yet ready to
 	// handle calls.
 	ErrWaitingToStart = fmt.Errorf("waiting for the RPC server to start")
+
+	// ErrReconcileBbolt is returned if the Reconcile RPC is called while
+	// litd uses the deprecated bbolt database backend.
+	ErrReconcileBbolt = fmt.Errorf("reconcile is only supported for " +
+		"the sqlite and postgres database backends")
 
 	// ErrUnknownRequest is an error returned when the request URI is
 	// unknown if the permissions for the request are unknown.
@@ -175,6 +181,10 @@ type rpcProxy struct {
 
 	bakeSuperMac bakeSuperMac
 
+	// reconciler is set once all of litd's internal sub-servers have
+	// started, which is when litd's state can be reconciled with lnd.
+	reconciler atomic.Pointer[reconcile.Reconciler]
+
 	macValidator      macaroons.MacaroonValidator
 	superMacValidator litmac.SuperMacaroonValidator
 
@@ -265,6 +275,48 @@ func (p *rpcProxy) BakeSuperMacaroon(ctx context.Context,
 	return &litrpc.BakeSuperMacaroonResponse{
 		Macaroon: superMac,
 	}, nil
+}
+
+// Reconcile checks litd's state against the state of the connected lnd node
+// and returns the state that is out of sync. If requested, the findings that
+// can be repaired safely are repaired.
+//
+// NOTE: this is part of the litrpc.ProxyServiceServer interface.
+func (p *rpcProxy) Reconcile(ctx context.Context,
+	req *litrpc.ReconcileRequest) (*litrpc.ReconcileResponse, error) {
+
+	if p.cfg.DatabaseBackend == DatabaseBackendBbolt {
+		return nil, ErrReconcileBbolt
+	}
+
+	reconciler := p.reconciler.Load()
+	if reconciler == nil {
+		return nil, ErrWaitingToStart
+	}
+
+	findings, err := reconciler.Reconcile(ctx, req.Subsystems, req.Apply)
+	if err != nil {
+		return nil, err
+	}
+
+	resp := &litrpc.ReconcileResponse{
+		Findings: make([]*litrpc.ReconcileFinding, 0, len(findings)),
+		Applied:  req.Apply,
+	}
+	for _, f := range findings {
+		resp.Findings = append(resp.Findings, &litrpc.ReconcileFinding{
+			Subsystem:   f.Subsystem,
+			Kind:        f.Kind,
+			Id:          f.ID,
+			Description: f.Description,
+			Count:       f.Count,
+			Repairable:  f.Repairable,
+			Repaired:    f.Repaired,
+			RepairError: f.RepairErr,
+		})
+	}
+
+	return resp, nil
 }
 
 // isHandling checks if the specified request is something to be handled by lnd
