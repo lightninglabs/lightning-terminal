@@ -40,6 +40,10 @@ var allTestCases = []*testCase{
 		test: testLNCConcurrentNonLNDCalls,
 	},
 	{
+		name: "terminal subscribe state server active",
+		test: testSubscribeStateServerActive,
+	},
+	{
 		name: "faraday forwarding ability",
 		test: testFaradayForwardingAbility,
 	},
