@@ -2267,3 +2267,98 @@ func TestStreamServerInterceptor(t *testing.T) {
 		})
 	}
 }
+
+// TestHideInitiator tests that the channel initiator is hidden consistently
+// across the PendingChannels and ClosedChannels responses unless the
+// ClearChanInitiator privacy flag is set.
+func TestHideInitiator(t *testing.T) {
+	ctx := context.Background()
+
+	// alwaysLocal makes the hidden initiator always come out as local.
+	alwaysLocal := func(int64) (int64, error) { return 1, nil }
+
+	// nolint:ll
+	chanPoint := "abcdefabcdefabcdefabcdefabcdefabcdefabcdefabcdefabcdefabcdefabcd:0"
+
+	// nolint:ll
+	pending := &lnrpc.PendingChannelsResponse{
+		PendingOpenChannels: []*lnrpc.PendingChannelsResponse_PendingOpenChannel{{
+			Channel: &lnrpc.PendingChannelsResponse_PendingChannel{
+				RemoteNodePub: "01020304",
+				ChannelPoint:  chanPoint,
+				Capacity:      1_000_000,
+				Initiator:     lnrpc.Initiator_INITIATOR_REMOTE,
+			},
+		}},
+	}
+	closed := &lnrpc.ClosedChannelsResponse{
+		Channels: []*lnrpc.ChannelCloseSummary{{
+			RemotePubkey:   "01020304",
+			ChannelPoint:   chanPoint,
+			ClosingTxHash:  "aabbccdd",
+			Capacity:       1_000_000,
+			OpenInitiator:  lnrpc.Initiator_INITIATOR_REMOTE,
+			CloseInitiator: lnrpc.Initiator_INITIATOR_REMOTE,
+		}},
+	}
+
+	tests := []struct {
+		name     string
+		flags    session.PrivacyFlags
+		expected lnrpc.Initiator
+	}{
+		{
+			name:     "hidden",
+			flags:    session.PrivacyFlags{},
+			expected: lnrpc.Initiator_INITIATOR_LOCAL,
+		},
+		{
+			name: "clear",
+			flags: session.PrivacyFlags{
+				session.ClearChanInitiator,
+			},
+			expected: lnrpc.Initiator_INITIATOR_REMOTE,
+		},
+	}
+
+	for _, test := range tests {
+		t.Run(test.name, func(t *testing.T) {
+			db := newMockPrivacyMapDB()
+
+			resp, err := handlePendingChannelsResponse(
+				db, test.flags, alwaysLocal,
+			)(ctx, pending)
+			require.NoError(t, err)
+
+			pendingResp := resp.(*lnrpc.PendingChannelsResponse)
+			pendingChan := pendingResp.PendingOpenChannels[0]
+			require.Equal(
+				t, test.expected, pendingChan.Channel.Initiator,
+			)
+
+			resp, err = handleClosedChannelsResponse(
+				db, test.flags, alwaysLocal,
+			)(ctx, closed)
+			require.NoError(t, err)
+
+			closedResp := resp.(*lnrpc.ClosedChannelsResponse)
+			require.Equal(
+				t, test.expected,
+				closedResp.Channels[0].OpenInitiator,
+			)
+		})
+	}
+
+	// Unknown and both-side initiators carry no information about our
+	// side and are left untouched.
+	for _, initiator := range []lnrpc.Initiator{
+		lnrpc.Initiator_INITIATOR_UNKNOWN,
+		lnrpc.Initiator_INITIATOR_BOTH,
+	} {
+		hidden, err := maybeHideInitiator(
+			session.PrivacyFlags{}, alwaysLocal, initiator,
+		)
+		require.NoError(t, err)
+		require.Equal(t, initiator, hidden)
+	}
+}
