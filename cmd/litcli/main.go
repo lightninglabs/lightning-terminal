@@ -113,6 +113,7 @@ func main() {
 	app.Commands = append(app.Commands, privacyMapCommands)
 	app.Commands = append(app.Commands, autopilotCommands)
 	app.Commands = append(app.Commands, litCommands...)
+	app.Commands = append(app.Commands, reconcileCommand)
 	app.Commands = append(app.Commands, helperCommands)
 	app.Commands = append(app.Commands, statusCommands...)
 	app.Commands = append(app.Commands, lnCommands...)
