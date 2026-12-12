@@ -1634,8 +1634,9 @@ func handlePendingChannelsResponse(db firewalldb.PrivacyMapDB,
 					return err
 				}
 
+				// nolint:ll
 				if recoveredBalance > pendingChannel.Capacity {
-					limboBalance = pendingChannel.Capacity
+					recoveredBalance = pendingChannel.Capacity
 				}
 
 				// nolint:ll
