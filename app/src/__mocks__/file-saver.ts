@@ -1,3 +1,3 @@
-export const saveAs = jest.fn();
+export const saveAs = vi.fn();
 
 export default { saveAs };

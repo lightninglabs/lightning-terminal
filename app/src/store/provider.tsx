@@ -14,9 +14,9 @@ const StoreContext = React.createContext<Store | undefined>(undefined);
  * this parameter is not supplied, then the actions will be created using the store
  * provided
  */
-export const StoreProvider: React.FC<{
+export const StoreProvider: React.FC<React.PropsWithChildren<{
   store: Store;
-}> = ({ children, store }) => {
+}>> = ({ children, store }) => {
   return <StoreContext.Provider value={store}>{children}</StoreContext.Provider>;
 };
 

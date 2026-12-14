@@ -5,7 +5,7 @@ import { renderWithProviders } from 'util/tests';
 import Range from 'components/common/Range';
 
 describe('Range component', () => {
-  const handleChange = jest.fn();
+  const handleChange = vi.fn();
 
   const render = (options?: {
     value?: Big;

@@ -23,7 +23,7 @@ describe('BatchStats', () => {
   };
 
   it('should display the batch countdown', async () => {
-    jest.useFakeTimers();
+    vi.useFakeTimers({ shouldAdvanceTime: true });
     runInAction(() => {
       const nowSecs = Math.ceil(Date.now() / 1000);
       store.batchStore.nextBatchTimestamp = Big(nowSecs + 90);
@@ -33,21 +33,23 @@ describe('BatchStats', () => {
     expect(getByText('1m 30s')).toBeInTheDocument();
 
     act(() => {
-      jest.advanceTimersByTime(1000);
+      vi.advanceTimersByTime(1000);
     });
     await waitFor(() => {
       expect(getByText('1m 29s')).toBeInTheDocument();
     });
 
-    jest.useRealTimers();
+    vi.useRealTimers();
   });
 
   it('should display the next fee rate', () => {
     const { getByText } = render();
     expect(getByText('Next Fee')).toBeInTheDocument();
     expect(getByText(`${store.batchesView.nextFeeRate}`)).toBeInTheDocument();
-    runInAction(() => {
-      store.batchStore.nextFeeRate = 25;
+    act(() => {
+      runInAction(() => {
+        store.batchStore.nextFeeRate = 25;
+      });
     });
     expect(getByText('25')).toBeInTheDocument();
   });
@@ -56,8 +58,10 @@ describe('BatchStats', () => {
     const { getByText } = render();
     expect(getByText('Previous Rate')).toBeInTheDocument();
     expect(getByText(`${store.batchesView.currentRate}`)).toBeInTheDocument();
-    runInAction(() => {
-      store.batchStore.batches.clear();
+    act(() => {
+      runInAction(() => {
+        store.batchStore.batches.clear();
+      });
     });
     expect(getByText('0')).toBeInTheDocument();
   });

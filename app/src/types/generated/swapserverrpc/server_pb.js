@@ -970,14 +970,14 @@ proto.looprpc.ServerLoopOutRequest.prototype.toObject = function(opt_includeInst
  */
 proto.looprpc.ServerLoopOutRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    receiverKey: msg.getReceiverKey_asB64(),
-    swapHash: msg.getSwapHash_asB64(),
-    amt: jspb.Message.getFieldWithDefault(msg, 3, "0"),
-    swapPublicationDeadline: jspb.Message.getFieldWithDefault(msg, 4, "0"),
-    protocolVersion: jspb.Message.getFieldWithDefault(msg, 5, 0),
-    expiry: jspb.Message.getFieldWithDefault(msg, 6, 0),
-    userAgent: jspb.Message.getFieldWithDefault(msg, 7, ""),
-    acceptBlindedInvoices: jspb.Message.getBooleanFieldWithDefault(msg, 8, false)
+receiverKey: msg.getReceiverKey_asB64(),
+swapHash: msg.getSwapHash_asB64(),
+amt: jspb.Message.getFieldWithDefault(msg, 3, "0"),
+swapPublicationDeadline: jspb.Message.getFieldWithDefault(msg, 4, "0"),
+protocolVersion: jspb.Message.getFieldWithDefault(msg, 5, 0),
+expiry: jspb.Message.getFieldWithDefault(msg, 6, 0),
+userAgent: jspb.Message.getFieldWithDefault(msg, 7, ""),
+acceptBlindedInvoices: jspb.Message.getBooleanFieldWithDefault(msg, 8, false)
   };
 
   if (includeInstance) {
@@ -1358,12 +1358,12 @@ proto.looprpc.ServerLoopOutResponse.prototype.toObject = function(opt_includeIns
  */
 proto.looprpc.ServerLoopOutResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    swapInvoice: jspb.Message.getFieldWithDefault(msg, 1, ""),
-    prepayInvoice: jspb.Message.getFieldWithDefault(msg, 2, ""),
-    senderKey: msg.getSenderKey_asB64(),
-    expiry: jspb.Message.getFieldWithDefault(msg, 4, 0),
-    serverMessage: jspb.Message.getFieldWithDefault(msg, 5, ""),
-    paymentAddress: msg.getPaymentAddress_asB64()
+swapInvoice: jspb.Message.getFieldWithDefault(msg, 1, ""),
+prepayInvoice: jspb.Message.getFieldWithDefault(msg, 2, ""),
+senderKey: msg.getSenderKey_asB64(),
+expiry: jspb.Message.getFieldWithDefault(msg, 4, 0),
+serverMessage: jspb.Message.getFieldWithDefault(msg, 5, ""),
+paymentAddress: msg.getPaymentAddress_asB64()
   };
 
   if (includeInstance) {
@@ -1686,11 +1686,11 @@ proto.looprpc.ServerLoopOutQuoteRequest.prototype.toObject = function(opt_includ
  */
 proto.looprpc.ServerLoopOutQuoteRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    amt: jspb.Message.getFieldWithDefault(msg, 1, "0"),
-    swapPublicationDeadline: jspb.Message.getFieldWithDefault(msg, 2, "0"),
-    protocolVersion: jspb.Message.getFieldWithDefault(msg, 3, 0),
-    expiry: jspb.Message.getFieldWithDefault(msg, 4, 0),
-    userAgent: jspb.Message.getFieldWithDefault(msg, 5, "")
+amt: jspb.Message.getFieldWithDefault(msg, 1, "0"),
+swapPublicationDeadline: jspb.Message.getFieldWithDefault(msg, 2, "0"),
+protocolVersion: jspb.Message.getFieldWithDefault(msg, 3, 0),
+expiry: jspb.Message.getFieldWithDefault(msg, 4, 0),
+userAgent: jspb.Message.getFieldWithDefault(msg, 5, "")
   };
 
   if (includeInstance) {
@@ -1936,13 +1936,13 @@ proto.looprpc.ServerLoopOutQuote.prototype.toObject = function(opt_includeInstan
  */
 proto.looprpc.ServerLoopOutQuote.toObject = function(includeInstance, msg) {
   var f, obj = {
-    swapPaymentDest: jspb.Message.getFieldWithDefault(msg, 1, ""),
-    swapFee: jspb.Message.getFieldWithDefault(msg, 2, "0"),
-    swapFeeRate: jspb.Message.getFieldWithDefault(msg, 3, "0"),
-    prepayAmt: jspb.Message.getFieldWithDefault(msg, 4, "0"),
-    minSwapAmount: jspb.Message.getFieldWithDefault(msg, 5, "0"),
-    maxSwapAmount: jspb.Message.getFieldWithDefault(msg, 6, "0"),
-    cltvDelta: jspb.Message.getFieldWithDefault(msg, 7, 0)
+swapPaymentDest: jspb.Message.getFieldWithDefault(msg, 1, ""),
+swapFee: jspb.Message.getFieldWithDefault(msg, 2, "0"),
+swapFeeRate: jspb.Message.getFieldWithDefault(msg, 3, "0"),
+prepayAmt: jspb.Message.getFieldWithDefault(msg, 4, "0"),
+minSwapAmount: jspb.Message.getFieldWithDefault(msg, 5, "0"),
+maxSwapAmount: jspb.Message.getFieldWithDefault(msg, 6, "0"),
+cltvDelta: jspb.Message.getFieldWithDefault(msg, 7, 0)
   };
 
   if (includeInstance) {
@@ -2246,8 +2246,8 @@ proto.looprpc.ServerLoopOutTermsRequest.prototype.toObject = function(opt_includ
  */
 proto.looprpc.ServerLoopOutTermsRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    protocolVersion: jspb.Message.getFieldWithDefault(msg, 1, 0),
-    userAgent: jspb.Message.getFieldWithDefault(msg, 2, "")
+protocolVersion: jspb.Message.getFieldWithDefault(msg, 1, 0),
+userAgent: jspb.Message.getFieldWithDefault(msg, 2, "")
   };
 
   if (includeInstance) {
@@ -2406,10 +2406,10 @@ proto.looprpc.ServerLoopOutTerms.prototype.toObject = function(opt_includeInstan
  */
 proto.looprpc.ServerLoopOutTerms.toObject = function(includeInstance, msg) {
   var f, obj = {
-    minSwapAmount: jspb.Message.getFieldWithDefault(msg, 1, "0"),
-    maxSwapAmount: jspb.Message.getFieldWithDefault(msg, 2, "0"),
-    minCltvDelta: jspb.Message.getFieldWithDefault(msg, 3, 0),
-    maxCltvDelta: jspb.Message.getFieldWithDefault(msg, 4, 0)
+minSwapAmount: jspb.Message.getFieldWithDefault(msg, 1, "0"),
+maxSwapAmount: jspb.Message.getFieldWithDefault(msg, 2, "0"),
+minCltvDelta: jspb.Message.getFieldWithDefault(msg, 3, 0),
+maxCltvDelta: jspb.Message.getFieldWithDefault(msg, 4, 0)
   };
 
   if (includeInstance) {
@@ -2626,15 +2626,15 @@ proto.looprpc.ServerLoopInRequest.prototype.toObject = function(opt_includeInsta
  */
 proto.looprpc.ServerLoopInRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    senderKey: msg.getSenderKey_asB64(),
-    senderInternalPubkey: msg.getSenderInternalPubkey_asB64(),
-    swapHash: msg.getSwapHash_asB64(),
-    amt: jspb.Message.getFieldWithDefault(msg, 3, "0"),
-    swapInvoice: jspb.Message.getFieldWithDefault(msg, 4, ""),
-    lastHop: msg.getLastHop_asB64(),
-    protocolVersion: jspb.Message.getFieldWithDefault(msg, 6, 0),
-    probeInvoice: jspb.Message.getFieldWithDefault(msg, 7, ""),
-    userAgent: jspb.Message.getFieldWithDefault(msg, 8, "")
+senderKey: msg.getSenderKey_asB64(),
+senderInternalPubkey: msg.getSenderInternalPubkey_asB64(),
+swapHash: msg.getSwapHash_asB64(),
+amt: jspb.Message.getFieldWithDefault(msg, 3, "0"),
+swapInvoice: jspb.Message.getFieldWithDefault(msg, 4, ""),
+lastHop: msg.getLastHop_asB64(),
+protocolVersion: jspb.Message.getFieldWithDefault(msg, 6, 0),
+probeInvoice: jspb.Message.getFieldWithDefault(msg, 7, ""),
+userAgent: jspb.Message.getFieldWithDefault(msg, 8, "")
   };
 
   if (includeInstance) {
@@ -3092,10 +3092,10 @@ proto.looprpc.ServerLoopInResponse.prototype.toObject = function(opt_includeInst
  */
 proto.looprpc.ServerLoopInResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    receiverKey: msg.getReceiverKey_asB64(),
-    receiverInternalPubkey: msg.getReceiverInternalPubkey_asB64(),
-    expiry: jspb.Message.getFieldWithDefault(msg, 2, 0),
-    serverMessage: jspb.Message.getFieldWithDefault(msg, 3, "")
+receiverKey: msg.getReceiverKey_asB64(),
+receiverInternalPubkey: msg.getReceiverInternalPubkey_asB64(),
+expiry: jspb.Message.getFieldWithDefault(msg, 2, 0),
+serverMessage: jspb.Message.getFieldWithDefault(msg, 3, "")
   };
 
   if (includeInstance) {
@@ -3367,15 +3367,15 @@ proto.looprpc.ServerLoopInQuoteRequest.prototype.toObject = function(opt_include
  */
 proto.looprpc.ServerLoopInQuoteRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    amt: jspb.Message.getFieldWithDefault(msg, 1, "0"),
-    pubkey: msg.getPubkey_asB64(),
-    lastHop: msg.getLastHop_asB64(),
-    routeHintsList: jspb.Message.toObjectList(msg.getRouteHintsList(),
+amt: jspb.Message.getFieldWithDefault(msg, 1, "0"),
+pubkey: msg.getPubkey_asB64(),
+lastHop: msg.getLastHop_asB64(),
+routeHintsList: jspb.Message.toObjectList(msg.getRouteHintsList(),
     swapserverrpc_common_pb.RouteHint.toObject, includeInstance),
-    protocolVersion: jspb.Message.getFieldWithDefault(msg, 2, 0),
-    userAgent: jspb.Message.getFieldWithDefault(msg, 6, ""),
-    numStaticAddressDeposits: jspb.Message.getFieldWithDefault(msg, 7, 0),
-    fast: jspb.Message.getBooleanFieldWithDefault(msg, 8, false)
+protocolVersion: jspb.Message.getFieldWithDefault(msg, 2, 0),
+userAgent: jspb.Message.getFieldWithDefault(msg, 6, ""),
+numStaticAddressDeposits: jspb.Message.getFieldWithDefault(msg, 7, 0),
+fast: jspb.Message.getBooleanFieldWithDefault(msg, 8, false)
   };
 
   if (includeInstance) {
@@ -3778,11 +3778,11 @@ proto.looprpc.ServerLoopInQuoteResponse.prototype.toObject = function(opt_includ
  */
 proto.looprpc.ServerLoopInQuoteResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    swapFee: jspb.Message.getFieldWithDefault(msg, 1, "0"),
-    swapFeeRate: jspb.Message.getFieldWithDefault(msg, 2, "0"),
-    minSwapAmount: jspb.Message.getFieldWithDefault(msg, 4, "0"),
-    maxSwapAmount: jspb.Message.getFieldWithDefault(msg, 5, "0"),
-    cltvDelta: jspb.Message.getFieldWithDefault(msg, 6, 0)
+swapFee: jspb.Message.getFieldWithDefault(msg, 1, "0"),
+swapFeeRate: jspb.Message.getFieldWithDefault(msg, 2, "0"),
+minSwapAmount: jspb.Message.getFieldWithDefault(msg, 4, "0"),
+maxSwapAmount: jspb.Message.getFieldWithDefault(msg, 5, "0"),
+cltvDelta: jspb.Message.getFieldWithDefault(msg, 6, 0)
   };
 
   if (includeInstance) {
@@ -4028,8 +4028,8 @@ proto.looprpc.ServerLoopInTermsRequest.prototype.toObject = function(opt_include
  */
 proto.looprpc.ServerLoopInTermsRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    protocolVersion: jspb.Message.getFieldWithDefault(msg, 1, 0),
-    userAgent: jspb.Message.getFieldWithDefault(msg, 2, "")
+protocolVersion: jspb.Message.getFieldWithDefault(msg, 1, 0),
+userAgent: jspb.Message.getFieldWithDefault(msg, 2, "")
   };
 
   if (includeInstance) {
@@ -4188,8 +4188,8 @@ proto.looprpc.ServerLoopInTerms.prototype.toObject = function(opt_includeInstanc
  */
 proto.looprpc.ServerLoopInTerms.toObject = function(includeInstance, msg) {
   var f, obj = {
-    minSwapAmount: jspb.Message.getFieldWithDefault(msg, 1, "0"),
-    maxSwapAmount: jspb.Message.getFieldWithDefault(msg, 2, "0")
+minSwapAmount: jspb.Message.getFieldWithDefault(msg, 1, "0"),
+maxSwapAmount: jspb.Message.getFieldWithDefault(msg, 2, "0")
   };
 
   if (includeInstance) {
@@ -4348,8 +4348,8 @@ proto.looprpc.ServerLoopOutPushPreimageRequest.prototype.toObject = function(opt
  */
 proto.looprpc.ServerLoopOutPushPreimageRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    protocolVersion: jspb.Message.getFieldWithDefault(msg, 1, 0),
-    preimage: msg.getPreimage_asB64()
+protocolVersion: jspb.Message.getFieldWithDefault(msg, 1, 0),
+preimage: msg.getPreimage_asB64()
   };
 
   if (includeInstance) {
@@ -4633,8 +4633,8 @@ proto.looprpc.SubscribeUpdatesRequest.prototype.toObject = function(opt_includeI
  */
 proto.looprpc.SubscribeUpdatesRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    protocolVersion: jspb.Message.getFieldWithDefault(msg, 1, 0),
-    swapHash: msg.getSwapHash_asB64()
+protocolVersion: jspb.Message.getFieldWithDefault(msg, 1, 0),
+swapHash: msg.getSwapHash_asB64()
   };
 
   if (includeInstance) {
@@ -4817,8 +4817,8 @@ proto.looprpc.SubscribeLoopOutUpdatesResponse.prototype.toObject = function(opt_
  */
 proto.looprpc.SubscribeLoopOutUpdatesResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    timestampNs: jspb.Message.getFieldWithDefault(msg, 1, "0"),
-    state: jspb.Message.getFieldWithDefault(msg, 2, 0)
+timestampNs: jspb.Message.getFieldWithDefault(msg, 1, "0"),
+state: jspb.Message.getFieldWithDefault(msg, 2, 0)
   };
 
   if (includeInstance) {
@@ -4977,8 +4977,8 @@ proto.looprpc.SubscribeLoopInUpdatesResponse.prototype.toObject = function(opt_i
  */
 proto.looprpc.SubscribeLoopInUpdatesResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    timestampNs: jspb.Message.getFieldWithDefault(msg, 1, "0"),
-    state: jspb.Message.getFieldWithDefault(msg, 2, 0)
+timestampNs: jspb.Message.getFieldWithDefault(msg, 1, "0"),
+state: jspb.Message.getFieldWithDefault(msg, 2, 0)
   };
 
   if (includeInstance) {
@@ -5144,10 +5144,10 @@ proto.looprpc.RouteCancel.prototype.toObject = function(opt_includeInstance) {
  */
 proto.looprpc.RouteCancel.toObject = function(includeInstance, msg) {
   var f, obj = {
-    routeType: jspb.Message.getFieldWithDefault(msg, 1, 0),
-    attemptsList: jspb.Message.toObjectList(msg.getAttemptsList(),
+routeType: jspb.Message.getFieldWithDefault(msg, 1, 0),
+attemptsList: jspb.Message.toObjectList(msg.getAttemptsList(),
     proto.looprpc.HtlcAttempt.toObject, includeInstance),
-    failure: jspb.Message.getFieldWithDefault(msg, 3, 0)
+failure: jspb.Message.getFieldWithDefault(msg, 3, 0)
   };
 
   if (includeInstance) {
@@ -5357,7 +5357,7 @@ proto.looprpc.HtlcAttempt.prototype.toObject = function(opt_includeInstance) {
  */
 proto.looprpc.HtlcAttempt.toObject = function(includeInstance, msg) {
   var f, obj = {
-    remainingHops: jspb.Message.getFieldWithDefault(msg, 1, 0)
+remainingHops: jspb.Message.getFieldWithDefault(msg, 1, 0)
   };
 
   if (includeInstance) {
@@ -5512,10 +5512,10 @@ proto.looprpc.CancelLoopOutSwapRequest.prototype.toObject = function(opt_include
  */
 proto.looprpc.CancelLoopOutSwapRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    protocolVersion: jspb.Message.getFieldWithDefault(msg, 1, 0),
-    swapHash: msg.getSwapHash_asB64(),
-    paymentAddress: msg.getPaymentAddress_asB64(),
-    routeCancel: (f = msg.getRouteCancel()) && proto.looprpc.RouteCancel.toObject(includeInstance, f)
+protocolVersion: jspb.Message.getFieldWithDefault(msg, 1, 0),
+swapHash: msg.getSwapHash_asB64(),
+paymentAddress: msg.getPaymentAddress_asB64(),
+routeCancel: (f = msg.getRouteCancel()) && proto.looprpc.RouteCancel.toObject(includeInstance, f)
   };
 
   if (includeInstance) {
@@ -5909,11 +5909,11 @@ proto.looprpc.ServerProbeRequest.prototype.toObject = function(opt_includeInstan
  */
 proto.looprpc.ServerProbeRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    protocolVersion: jspb.Message.getFieldWithDefault(msg, 1, 0),
-    amt: jspb.Message.getFieldWithDefault(msg, 2, "0"),
-    target: msg.getTarget_asB64(),
-    lastHop: msg.getLastHop_asB64(),
-    routeHintsList: jspb.Message.toObjectList(msg.getRouteHintsList(),
+protocolVersion: jspb.Message.getFieldWithDefault(msg, 1, 0),
+amt: jspb.Message.getFieldWithDefault(msg, 2, "0"),
+target: msg.getTarget_asB64(),
+lastHop: msg.getLastHop_asB64(),
+routeHintsList: jspb.Message.toObjectList(msg.getRouteHintsList(),
     swapserverrpc_common_pb.RouteHint.toObject, includeInstance)
   };
 
@@ -6331,9 +6331,9 @@ proto.looprpc.RecommendRoutingPluginReq.prototype.toObject = function(opt_includ
  */
 proto.looprpc.RecommendRoutingPluginReq.toObject = function(includeInstance, msg) {
   var f, obj = {
-    protocolVersion: jspb.Message.getFieldWithDefault(msg, 1, 0),
-    swapHash: msg.getSwapHash_asB64(),
-    paymentAddress: msg.getPaymentAddress_asB64()
+protocolVersion: jspb.Message.getFieldWithDefault(msg, 1, 0),
+swapHash: msg.getSwapHash_asB64(),
+paymentAddress: msg.getPaymentAddress_asB64()
   };
 
   if (includeInstance) {
@@ -6569,7 +6569,7 @@ proto.looprpc.RecommendRoutingPluginRes.prototype.toObject = function(opt_includ
  */
 proto.looprpc.RecommendRoutingPluginRes.toObject = function(includeInstance, msg) {
   var f, obj = {
-    plugin: jspb.Message.getFieldWithDefault(msg, 1, 0)
+plugin: jspb.Message.getFieldWithDefault(msg, 1, 0)
   };
 
   if (includeInstance) {
@@ -6699,13 +6699,13 @@ proto.looprpc.ReportRoutingResultReq.prototype.toObject = function(opt_includeIn
  */
 proto.looprpc.ReportRoutingResultReq.toObject = function(includeInstance, msg) {
   var f, obj = {
-    protocolVersion: jspb.Message.getFieldWithDefault(msg, 1, 0),
-    swapHash: msg.getSwapHash_asB64(),
-    paymentAddress: msg.getPaymentAddress_asB64(),
-    plugin: jspb.Message.getFieldWithDefault(msg, 4, 0),
-    success: jspb.Message.getBooleanFieldWithDefault(msg, 5, false),
-    attempts: jspb.Message.getFieldWithDefault(msg, 6, 0),
-    totalTime: jspb.Message.getFieldWithDefault(msg, 7, "0")
+protocolVersion: jspb.Message.getFieldWithDefault(msg, 1, 0),
+swapHash: msg.getSwapHash_asB64(),
+paymentAddress: msg.getPaymentAddress_asB64(),
+plugin: jspb.Message.getFieldWithDefault(msg, 4, 0),
+success: jspb.Message.getBooleanFieldWithDefault(msg, 5, false),
+attempts: jspb.Message.getFieldWithDefault(msg, 6, 0),
+totalTime: jspb.Message.getFieldWithDefault(msg, 7, "0")
   };
 
   if (includeInstance) {
@@ -7165,12 +7165,12 @@ proto.looprpc.MuSig2SignSweepReq.prototype.toObject = function(opt_includeInstan
  */
 proto.looprpc.MuSig2SignSweepReq.toObject = function(includeInstance, msg) {
   var f, obj = {
-    protocolVersion: jspb.Message.getFieldWithDefault(msg, 1, 0),
-    swapHash: msg.getSwapHash_asB64(),
-    paymentAddress: msg.getPaymentAddress_asB64(),
-    nonce: msg.getNonce_asB64(),
-    sweepTxPsbt: msg.getSweepTxPsbt_asB64(),
-    prevoutInfoList: jspb.Message.toObjectList(msg.getPrevoutInfoList(),
+protocolVersion: jspb.Message.getFieldWithDefault(msg, 1, 0),
+swapHash: msg.getSwapHash_asB64(),
+paymentAddress: msg.getPaymentAddress_asB64(),
+nonce: msg.getNonce_asB64(),
+sweepTxPsbt: msg.getSweepTxPsbt_asB64(),
+prevoutInfoList: jspb.Message.toObjectList(msg.getPrevoutInfoList(),
     proto.looprpc.PrevoutInfo.toObject, includeInstance)
   };
 
@@ -7564,10 +7564,10 @@ proto.looprpc.PrevoutInfo.prototype.toObject = function(opt_includeInstance) {
  */
 proto.looprpc.PrevoutInfo.toObject = function(includeInstance, msg) {
   var f, obj = {
-    value: jspb.Message.getFieldWithDefault(msg, 1, "0"),
-    pkScript: msg.getPkScript_asB64(),
-    txidBytes: msg.getTxidBytes_asB64(),
-    outputIndex: jspb.Message.getFieldWithDefault(msg, 4, 0)
+value: jspb.Message.getFieldWithDefault(msg, 1, "0"),
+pkScript: msg.getPkScript_asB64(),
+txidBytes: msg.getTxidBytes_asB64(),
+outputIndex: jspb.Message.getFieldWithDefault(msg, 4, 0)
   };
 
   if (includeInstance) {
@@ -7832,8 +7832,8 @@ proto.looprpc.MuSig2SignSweepRes.prototype.toObject = function(opt_includeInstan
  */
 proto.looprpc.MuSig2SignSweepRes.toObject = function(includeInstance, msg) {
   var f, obj = {
-    nonce: msg.getNonce_asB64(),
-    partialSignature: msg.getPartialSignature_asB64()
+nonce: msg.getNonce_asB64(),
+partialSignature: msg.getPartialSignature_asB64()
   };
 
   if (includeInstance) {
@@ -8040,9 +8040,9 @@ proto.looprpc.ServerPushKeyReq.prototype.toObject = function(opt_includeInstance
  */
 proto.looprpc.ServerPushKeyReq.toObject = function(includeInstance, msg) {
   var f, obj = {
-    protocolVersion: jspb.Message.getFieldWithDefault(msg, 1, 0),
-    swapHash: msg.getSwapHash_asB64(),
-    internalPrivkey: msg.getInternalPrivkey_asB64()
+protocolVersion: jspb.Message.getFieldWithDefault(msg, 1, 0),
+swapHash: msg.getSwapHash_asB64(),
+internalPrivkey: msg.getInternalPrivkey_asB64()
   };
 
   if (includeInstance) {
@@ -8581,7 +8581,7 @@ proto.looprpc.SubscribeNotificationsRequest.prototype.toObject = function(opt_in
  */
 proto.looprpc.SubscribeNotificationsRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    version: jspb.Message.getFieldWithDefault(msg, 1, 0)
+version: jspb.Message.getFieldWithDefault(msg, 1, 0)
   };
 
   if (includeInstance) {
@@ -8749,12 +8749,12 @@ proto.looprpc.SubscribeNotificationsResponse.prototype.toObject = function(opt_i
  */
 proto.looprpc.SubscribeNotificationsResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    reservationNotification: (f = msg.getReservationNotification()) && swapserverrpc_reservation_pb.ServerReservationNotification.toObject(includeInstance, f),
-    staticLoopInSweep: (f = msg.getStaticLoopInSweep()) && proto.looprpc.ServerStaticLoopInSweepNotification.toObject(includeInstance, f),
-    unfinishedSwap: (f = msg.getUnfinishedSwap()) && proto.looprpc.ServerUnfinishedSwapNotification.toObject(includeInstance, f),
-    staticLoopInRiskAccepted: (f = msg.getStaticLoopInRiskAccepted()) && proto.looprpc.ServerStaticLoopInRiskAcceptedNotification.toObject(includeInstance, f),
-    staticLoopInRiskRejected: (f = msg.getStaticLoopInRiskRejected()) && proto.looprpc.ServerStaticLoopInRiskRejectedNotification.toObject(includeInstance, f),
-    htlcConfirmed: (f = msg.getHtlcConfirmed()) && proto.looprpc.ServerHtlcConfirmedNotification.toObject(includeInstance, f)
+reservationNotification: (f = msg.getReservationNotification()) && swapserverrpc_reservation_pb.ServerReservationNotification.toObject(includeInstance, f),
+staticLoopInSweep: (f = msg.getStaticLoopInSweep()) && proto.looprpc.ServerStaticLoopInSweepNotification.toObject(includeInstance, f),
+unfinishedSwap: (f = msg.getUnfinishedSwap()) && proto.looprpc.ServerUnfinishedSwapNotification.toObject(includeInstance, f),
+staticLoopInRiskAccepted: (f = msg.getStaticLoopInRiskAccepted()) && proto.looprpc.ServerStaticLoopInRiskAcceptedNotification.toObject(includeInstance, f),
+staticLoopInRiskRejected: (f = msg.getStaticLoopInRiskRejected()) && proto.looprpc.ServerStaticLoopInRiskRejectedNotification.toObject(includeInstance, f),
+htlcConfirmed: (f = msg.getHtlcConfirmed()) && proto.looprpc.ServerHtlcConfirmedNotification.toObject(includeInstance, f)
   };
 
   if (includeInstance) {
@@ -9162,10 +9162,10 @@ proto.looprpc.ServerStaticLoopInSweepNotification.prototype.toObject = function(
  */
 proto.looprpc.ServerStaticLoopInSweepNotification.toObject = function(includeInstance, msg) {
   var f, obj = {
-    sweepTxPsbt: msg.getSweepTxPsbt_asB64(),
-    swapHash: msg.getSwapHash_asB64(),
-    depositToNoncesMap: (f = msg.getDepositToNoncesMap()) ? f.toObject(includeInstance, undefined) : [],
-    prevoutInfoList: jspb.Message.toObjectList(msg.getPrevoutInfoList(),
+sweepTxPsbt: msg.getSweepTxPsbt_asB64(),
+swapHash: msg.getSwapHash_asB64(),
+depositToNoncesMap: (f = msg.getDepositToNoncesMap()) ? f.toObject(includeInstance, undefined) : [],
+prevoutInfoList: jspb.Message.toObjectList(msg.getPrevoutInfoList(),
     proto.looprpc.PrevoutInfo.toObject, includeInstance)
   };
 
@@ -9457,7 +9457,7 @@ proto.looprpc.ServerStaticLoopInRiskAcceptedNotification.prototype.toObject = fu
  */
 proto.looprpc.ServerStaticLoopInRiskAcceptedNotification.toObject = function(includeInstance, msg) {
   var f, obj = {
-    swapHash: msg.getSwapHash_asB64()
+swapHash: msg.getSwapHash_asB64()
   };
 
   if (includeInstance) {
@@ -9611,7 +9611,7 @@ proto.looprpc.ServerStaticLoopInRiskRejectedNotification.prototype.toObject = fu
  */
 proto.looprpc.ServerStaticLoopInRiskRejectedNotification.toObject = function(includeInstance, msg) {
   var f, obj = {
-    swapHash: msg.getSwapHash_asB64()
+swapHash: msg.getSwapHash_asB64()
   };
 
   if (includeInstance) {
@@ -9765,8 +9765,8 @@ proto.looprpc.ServerUnfinishedSwapNotification.prototype.toObject = function(opt
  */
 proto.looprpc.ServerUnfinishedSwapNotification.toObject = function(includeInstance, msg) {
   var f, obj = {
-    swapHash: msg.getSwapHash_asB64(),
-    isLoopIn: jspb.Message.getBooleanFieldWithDefault(msg, 2, false)
+swapHash: msg.getSwapHash_asB64(),
+isLoopIn: jspb.Message.getBooleanFieldWithDefault(msg, 2, false)
   };
 
   if (includeInstance) {
@@ -9949,10 +9949,10 @@ proto.looprpc.ServerHtlcConfirmedNotification.prototype.toObject = function(opt_
  */
 proto.looprpc.ServerHtlcConfirmedNotification.toObject = function(includeInstance, msg) {
   var f, obj = {
-    swapHash: msg.getSwapHash_asB64(),
-    htlcOutpoint: jspb.Message.getFieldWithDefault(msg, 2, ""),
-    htlcAddress: jspb.Message.getFieldWithDefault(msg, 3, ""),
-    satPerVbyte: jspb.Message.getFieldWithDefault(msg, 4, 0)
+swapHash: msg.getSwapHash_asB64(),
+htlcOutpoint: jspb.Message.getFieldWithDefault(msg, 2, ""),
+htlcAddress: jspb.Message.getFieldWithDefault(msg, 3, ""),
+satPerVbyte: jspb.Message.getFieldWithDefault(msg, 4, 0)
   };
 
   if (includeInstance) {

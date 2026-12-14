@@ -2,7 +2,7 @@ import React, { Suspense } from 'react';
 import { runInAction } from 'mobx';
 import { SwapStatus } from 'types/generated/loop_pb';
 import { grpc } from '@improbable-eng/grpc-web';
-import { fireEvent, waitFor } from '@testing-library/react';
+import { act, fireEvent, waitFor } from '@testing-library/react';
 import Big from 'big.js';
 import { saveAs } from 'file-saver';
 import { formatSats } from 'util/formatters';
@@ -10,9 +10,10 @@ import { renderWithProviders } from 'util/tests';
 import { loopListSwaps } from 'util/tests/sampleData';
 import { createStore, Store } from 'store';
 import { prefixTranslation } from 'util/translate';
+import { Mocked } from 'vitest';
 import LoopPage from 'components/loop/LoopPage';
 
-const grpcMock = grpc as jest.Mocked<typeof grpc>;
+const grpcMock = grpc as Mocked<typeof grpc>;
 
 describe('LoopPage component', () => {
   let store: Store;
@@ -41,8 +42,10 @@ describe('LoopPage component', () => {
     const { getByText, queryByText } = render();
 
     const setNetwork = (network: string) => {
-      runInAction(() => {
-        store.nodeStore.network = network as any;
+      act(() => {
+        runInAction(() => {
+          store.nodeStore.network = network as any;
+        });
       });
     };
     setNetwork('regtest');

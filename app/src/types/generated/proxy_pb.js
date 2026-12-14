@@ -188,8 +188,8 @@ proto.litrpc.BakeSuperMacaroonRequest.prototype.toObject = function(opt_includeI
  */
 proto.litrpc.BakeSuperMacaroonRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    rootKeyIdSuffix: jspb.Message.getFieldWithDefault(msg, 1, 0),
-    readOnly: jspb.Message.getBooleanFieldWithDefault(msg, 2, false)
+rootKeyIdSuffix: jspb.Message.getFieldWithDefault(msg, 1, 0),
+readOnly: jspb.Message.getBooleanFieldWithDefault(msg, 2, false)
   };
 
   if (includeInstance) {
@@ -348,7 +348,7 @@ proto.litrpc.BakeSuperMacaroonResponse.prototype.toObject = function(opt_include
  */
 proto.litrpc.BakeSuperMacaroonResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    macaroon: jspb.Message.getFieldWithDefault(msg, 1, "")
+macaroon: jspb.Message.getFieldWithDefault(msg, 1, "")
   };
 
   if (includeInstance) {
@@ -781,8 +781,8 @@ proto.litrpc.GetInfoResponse.prototype.toObject = function(opt_includeInstance) 
  */
 proto.litrpc.GetInfoResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    version: jspb.Message.getFieldWithDefault(msg, 1, ""),
-    commitHash: jspb.Message.getFieldWithDefault(msg, 2, "")
+version: jspb.Message.getFieldWithDefault(msg, 1, ""),
+commitHash: jspb.Message.getFieldWithDefault(msg, 2, "")
   };
 
   if (includeInstance) {

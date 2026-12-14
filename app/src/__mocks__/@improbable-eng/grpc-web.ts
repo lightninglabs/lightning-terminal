@@ -9,9 +9,9 @@ export const grpc = {
     OK: 0,
     Canceled: 1,
   },
-  WebsocketTransport: jest.fn(),
+  WebsocketTransport: vi.fn(),
   // mock unary function to simulate GRPC requests
-  unary: jest
+  unary: vi
     .fn()
     .mockImplementation(
       <TReq extends ProtobufMessage, TRes extends ProtobufMessage>(
@@ -33,13 +33,13 @@ export const grpc = {
       },
     ),
   // mock client function to simulate server-side streaming
-  client: jest.fn().mockImplementation(() => {
+  client: vi.fn().mockImplementation(() => {
     return {
-      onHeaders: jest.fn(func => func()),
-      onMessage: jest.fn(func => func({ toObject: jest.fn() })),
-      onEnd: jest.fn(func => func()),
-      start: jest.fn(),
-      send: jest.fn(),
+      onHeaders: vi.fn(func => func()),
+      onMessage: vi.fn(func => func({ toObject: vi.fn() })),
+      onEnd: vi.fn(func => func()),
+      start: vi.fn(),
+      send: vi.fn(),
     };
   }),
 };

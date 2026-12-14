@@ -36,7 +36,7 @@ interface Props {
   onBackClick?: () => void;
 }
 
-const OverlayFormWrap: React.FC<Props> = ({
+const OverlayFormWrap: React.FC<React.PropsWithChildren<Props>> = ({
   title,
   description,
   onBackClick,

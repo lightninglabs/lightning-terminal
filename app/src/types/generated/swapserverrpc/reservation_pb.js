@@ -145,7 +145,7 @@ proto.looprpc.ReservationNotificationRequest.prototype.toObject = function(opt_i
  */
 proto.looprpc.ReservationNotificationRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    protocolVersion: jspb.Message.getFieldWithDefault(msg, 1, 0)
+protocolVersion: jspb.Message.getFieldWithDefault(msg, 1, 0)
   };
 
   if (includeInstance) {
@@ -275,11 +275,11 @@ proto.looprpc.ServerReservationNotification.prototype.toObject = function(opt_in
  */
 proto.looprpc.ServerReservationNotification.toObject = function(includeInstance, msg) {
   var f, obj = {
-    reservationId: msg.getReservationId_asB64(),
-    value: jspb.Message.getFieldWithDefault(msg, 2, "0"),
-    serverKey: msg.getServerKey_asB64(),
-    expiry: jspb.Message.getFieldWithDefault(msg, 4, 0),
-    protocolVersion: jspb.Message.getFieldWithDefault(msg, 5, 0)
+reservationId: msg.getReservationId_asB64(),
+value: jspb.Message.getFieldWithDefault(msg, 2, "0"),
+serverKey: msg.getServerKey_asB64(),
+expiry: jspb.Message.getFieldWithDefault(msg, 4, 0),
+protocolVersion: jspb.Message.getFieldWithDefault(msg, 5, 0)
   };
 
   if (includeInstance) {
@@ -573,8 +573,8 @@ proto.looprpc.ServerOpenReservationRequest.prototype.toObject = function(opt_inc
  */
 proto.looprpc.ServerOpenReservationRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    reservationId: msg.getReservationId_asB64(),
-    clientKey: msg.getClientKey_asB64()
+reservationId: msg.getReservationId_asB64(),
+clientKey: msg.getClientKey_asB64()
   };
 
   if (includeInstance) {
