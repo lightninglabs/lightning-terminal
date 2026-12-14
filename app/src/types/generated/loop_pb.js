@@ -14,7 +14,7 @@ var proto = { looprpc: {} };
 /* eslint-disable */
 // @ts-nocheck
 
-var jspb = require('google-protobuf');
+import jspb from 'google-protobuf';
 var goog = jspb;
 var global =
     (typeof globalThis !== 'undefined' && globalThis) ||
@@ -24,9 +24,9 @@ var global =
     (function () { return this; }).call(null) ||
     Function('return this')();
 
-var swapserverrpc_common_pb = require('./swapserverrpc/common_pb.js');
+import * as swapserverrpc_common_pb from './swapserverrpc/common_pb.js';
 goog.object.extend(proto, swapserverrpc_common_pb);
-var lnd_pb = require('./lnd_pb.js');
+import * as lnd_pb from './lnd_pb.js';
 goog.object.extend(proto, lnd_pb);
 goog.exportSymbol('proto.looprpc.AbandonSwapRequest', null, global);
 goog.exportSymbol('proto.looprpc.AbandonSwapResponse', null, global);
@@ -21892,4 +21892,96 @@ proto.looprpc.StaticAddressLoopInSwapState = {
   FAILED_STATIC_ADDRESS_SWAP: 11
 };
 
-goog.object.extend(exports, proto.looprpc);
+export const {
+  AbandonSwapRequest,
+  AbandonSwapResponse,
+  AddressType,
+  AssetLoopOutInfo,
+  AssetLoopOutRequest,
+  AssetRfqInfo,
+  AutoReason,
+  ClientReservation,
+  CooperativeSweep,
+  Deposit,
+  DepositState,
+  Disqualified,
+  EasyAssetAutoloopParams,
+  FailureReason,
+  FetchL402TokenRequest,
+  FetchL402TokenResponse,
+  FixedPoint,
+  GetInfoRequest,
+  GetInfoResponse,
+  GetLiquidityParamsRequest,
+  InQuoteResponse,
+  InTermsResponse,
+  InstantOut,
+  InstantOutQuoteRequest,
+  InstantOutQuoteResponse,
+  InstantOutRequest,
+  InstantOutResponse,
+  L402Token,
+  LiquidityParameters,
+  LiquidityRule,
+  LiquidityRuleType,
+  ListInstantOutsRequest,
+  ListInstantOutsResponse,
+  ListReservationsRequest,
+  ListReservationsResponse,
+  ListStaticAddressDepositsRequest,
+  ListStaticAddressDepositsResponse,
+  ListStaticAddressSwapsRequest,
+  ListStaticAddressSwapsResponse,
+  ListStaticAddressWithdrawalRequest,
+  ListStaticAddressWithdrawalResponse,
+  ListSwapsFilter,
+  ListSwapsRequest,
+  ListSwapsResponse,
+  ListUnspentDepositsRequest,
+  ListUnspentDepositsResponse,
+  LoopInRequest,
+  LoopInSource,
+  LoopOutRequest,
+  LoopStats,
+  MonitorRequest,
+  NewStaticAddressRequest,
+  NewStaticAddressResponse,
+  OnchainCostStatus,
+  OutQuoteResponse,
+  OutTermsResponse,
+  ProbeRequest,
+  ProbeResponse,
+  PublishFailed,
+  PublishNotRequested,
+  PublishSucceeded,
+  QuoteRequest,
+  SetLiquidityParamsRequest,
+  SetLiquidityParamsResponse,
+  StatelessRecovery,
+  StaticAddressLoopInRequest,
+  StaticAddressLoopInResponse,
+  StaticAddressLoopInSwap,
+  StaticAddressLoopInSwapState,
+  StaticAddressSummaryRequest,
+  StaticAddressSummaryResponse,
+  StaticAddressWithdrawal,
+  StaticOpenChannelRequest,
+  StaticOpenChannelResponse,
+  StopDaemonRequest,
+  StopDaemonResponse,
+  SuggestSwapsRequest,
+  SuggestSwapsResponse,
+  SwapInfoRequest,
+  SwapResponse,
+  SwapState,
+  SwapStatus,
+  SwapType,
+  SweepHtlcRequest,
+  SweepHtlcResponse,
+  TermsRequest,
+  TokensRequest,
+  TokensResponse,
+  Utxo,
+  WithdrawDepositsRequest,
+  WithdrawDepositsResponse,
+} = proto.looprpc;

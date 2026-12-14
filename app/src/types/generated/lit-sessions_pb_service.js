@@ -1,8 +1,8 @@
 // package: litrpc
 // file: lit-sessions.proto
 
-var lit_sessions_pb = require("./lit-sessions_pb");
-var grpc = require("@improbable-eng/grpc-web").grpc;
+import * as lit_sessions_pb from "./lit-sessions_pb";
+import { grpc } from "@improbable-eng/grpc-web";
 
 var Sessions = (function () {
   function Sessions() {}
@@ -37,7 +37,7 @@ Sessions.RevokeSession = {
   responseType: lit_sessions_pb.RevokeSessionResponse
 };
 
-exports.Sessions = Sessions;
+export { Sessions };
 
 function SessionsClient(serviceHost, options) {
   this.serviceHost = serviceHost;
@@ -137,5 +137,5 @@ SessionsClient.prototype.revokeSession = function revokeSession(requestMessage, 
   };
 };
 
-exports.SessionsClient = SessionsClient;
+export { SessionsClient };
 

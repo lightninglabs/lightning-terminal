@@ -1,5 +1,5 @@
 import React from 'react';
-import { Preview } from '@storybook/react';
+import type { Preview } from '@storybook/react-vite';
 import '../src/App.scss';
 import '../src/i18n';
 import StoryWrapper from '../src/__stories__/StoryWrapper';
@@ -12,6 +12,7 @@ import StoryWrapper from '../src/__stories__/StoryWrapper';
  */
 
 const preview: Preview = {
+  tags: ['autodocs'],
   decorators: [
     (StoryFn, ctx) => (
       <StoryWrapper

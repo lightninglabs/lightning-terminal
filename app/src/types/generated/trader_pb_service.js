@@ -1,9 +1,9 @@
 // package: poolrpc
 // file: trader.proto
 
-var trader_pb = require("./trader_pb");
-var auctioneerrpc_auctioneer_pb = require("./auctioneerrpc/auctioneer_pb");
-var grpc = require("@improbable-eng/grpc-web").grpc;
+import * as trader_pb from "./trader_pb";
+import * as auctioneerrpc_auctioneer_pb from "./auctioneerrpc/auctioneer_pb";
+import { grpc } from "@improbable-eng/grpc-web";
 
 var Trader = (function () {
   function Trader() {}
@@ -281,7 +281,7 @@ Trader.CancelSidecar = {
   responseType: trader_pb.CancelSidecarResponse
 };
 
-exports.Trader = Trader;
+export { Trader };
 
 function TraderClient(serviceHost, options) {
   this.serviceHost = serviceHost;
@@ -1218,5 +1218,5 @@ TraderClient.prototype.cancelSidecar = function cancelSidecar(requestMessage, me
   };
 };
 
-exports.TraderClient = TraderClient;
+export { TraderClient };
 

@@ -1,8 +1,8 @@
 // package: poolrpc
 // file: auctioneerrpc/auctioneer.proto
 
-var auctioneerrpc_auctioneer_pb = require("../auctioneerrpc/auctioneer_pb");
-var grpc = require("@improbable-eng/grpc-web").grpc;
+import * as auctioneerrpc_auctioneer_pb from "../auctioneerrpc/auctioneer_pb";
+import { grpc } from "@improbable-eng/grpc-web";
 
 var ChannelAuctioneer = (function () {
   function ChannelAuctioneer() {}
@@ -136,7 +136,7 @@ ChannelAuctioneer.MarketInfo = {
   responseType: auctioneerrpc_auctioneer_pb.MarketInfoResponse
 };
 
-exports.ChannelAuctioneer = ChannelAuctioneer;
+export { ChannelAuctioneer };
 
 function ChannelAuctioneerClient(serviceHost, options) {
   this.serviceHost = serviceHost;
@@ -605,5 +605,5 @@ ChannelAuctioneerClient.prototype.marketInfo = function marketInfo(requestMessag
   };
 };
 
-exports.ChannelAuctioneerClient = ChannelAuctioneerClient;
+export { ChannelAuctioneerClient };
 

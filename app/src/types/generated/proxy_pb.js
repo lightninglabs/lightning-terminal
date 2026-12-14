@@ -14,7 +14,7 @@ var proto = { litrpc: {} };
 /* eslint-disable */
 // @ts-nocheck
 
-var jspb = require('google-protobuf');
+import jspb from 'google-protobuf';
 var goog = jspb;
 var global =
     (typeof globalThis !== 'undefined' && globalThis) ||
@@ -909,4 +909,11 @@ proto.litrpc.GetInfoResponse.prototype.setCommitHash = function(value) {
 };
 
 
-goog.object.extend(exports, proto.litrpc);
+export const {
+  BakeSuperMacaroonRequest,
+  BakeSuperMacaroonResponse,
+  GetInfoRequest,
+  GetInfoResponse,
+  StopDaemonRequest,
+  StopDaemonResponse,
+} = proto.litrpc;

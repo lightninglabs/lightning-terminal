@@ -1,8 +1,8 @@
 // package: lnrpc
 // file: lnd.proto
 
-var lnd_pb = require("./lnd_pb");
-var grpc = require("@improbable-eng/grpc-web").grpc;
+import * as lnd_pb from "./lnd_pb";
+import { grpc } from "@improbable-eng/grpc-web";
 
 var Lightning = (function () {
   function Lightning() {}
@@ -613,7 +613,7 @@ Lightning.LookupHtlcResolution = {
   responseType: lnd_pb.LookupHtlcResolutionResponse
 };
 
-exports.Lightning = Lightning;
+export { Lightning };
 
 function LightningClient(serviceHost, options) {
   this.serviceHost = serviceHost;
@@ -2805,5 +2805,5 @@ LightningClient.prototype.lookupHtlcResolution = function lookupHtlcResolution(r
   };
 };
 
-exports.LightningClient = LightningClient;
+export { LightningClient };
 

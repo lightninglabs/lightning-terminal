@@ -236,7 +236,7 @@ export const createStore = (grpcClient?: GrpcClient, appStorage?: AppStorage) =>
   if (!IS_TEST) store.init();
 
   // in dev env, make the store accessible via the browser DevTools console
-  if (IS_DEV) (global as any).store = store;
+  if (IS_DEV) (globalThis as any).store = store;
 
   return store;
 };

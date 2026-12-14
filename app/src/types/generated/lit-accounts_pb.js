@@ -14,7 +14,7 @@ var proto = { litrpc: {} };
 /* eslint-disable */
 // @ts-nocheck
 
-var jspb = require('google-protobuf');
+import jspb from 'google-protobuf';
 var goog = jspb;
 var global =
     (typeof globalThis !== 'undefined' && globalThis) ||
@@ -24,7 +24,7 @@ var global =
     (function () { return this; }).call(null) ||
     Function('return this')();
 
-var lnd_pb = require('./lnd_pb.js');
+import * as lnd_pb from './lnd_pb.js';
 goog.object.extend(proto, lnd_pb);
 goog.exportSymbol('proto.litrpc.Account', null, global);
 goog.exportSymbol('proto.litrpc.AccountIdentifier', null, global);
@@ -3888,4 +3888,23 @@ proto.litrpc.AccountPaymentsResponse.prototype.setTotalNumPayments = function(va
 };
 
 
-goog.object.extend(exports, proto.litrpc);
+export const {
+  Account,
+  AccountIdentifier,
+  AccountInfoRequest,
+  AccountInvoice,
+  AccountPayment,
+  AccountPaymentsRequest,
+  AccountPaymentsResponse,
+  CreateAccountRequest,
+  CreateAccountResponse,
+  CreditAccountRequest,
+  CreditAccountResponse,
+  DebitAccountRequest,
+  DebitAccountResponse,
+  ListAccountsRequest,
+  ListAccountsResponse,
+  RemoveAccountRequest,
+  RemoveAccountResponse,
+  UpdateAccountRequest,
+} = proto.litrpc;

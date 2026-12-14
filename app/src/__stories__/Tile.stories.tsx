@@ -1,5 +1,4 @@
 import React from 'react';
-import { action } from '@storybook/addon-actions';
 import Tile from 'components/common/Tile';
 
 export default {
@@ -17,7 +16,7 @@ export const WithChildren = () => (
 );
 
 export const WithArrowIcon = () => (
-  <Tile title="Tile With Arrow" onMaximizeClick={() => action('ArrowIcon')}>
+  <Tile title="Tile With Arrow" onMaximizeClick={() => undefined}>
     Sample Text
   </Tile>
 );
