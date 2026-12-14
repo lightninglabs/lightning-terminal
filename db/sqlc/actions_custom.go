@@ -208,3 +208,50 @@ func fillPlaceHolders(query string) string {
 
 	return sb.String()
 }
+
+// DeleteActionsParams defines the parameters for deleting actions. The
+// embedded ActionQueryParams select the actions to delete, using the same
+// filters as ListActions.
+type DeleteActionsParams struct {
+	ActionQueryParams
+
+	// ExcludeSessionType, if set, keeps every action that is linked to a
+	// session of the given type, even if it matches ActionQueryParams.
+	ExcludeSessionType sql.NullInt16
+}
+
+// DeleteActions deletes all the actions that match the provided
+// DeleteActionsParams and returns the number of deleted actions.
+func (q *Queries) DeleteActions(ctx context.Context,
+	arg DeleteActionsParams) (int64, error) {
+
+	query, args := buildDeleteActionsQuery(arg)
+	res, err := q.db.ExecContext(ctx, fillPlaceHolders(query), args...)
+	if err != nil {
+		return 0, err
+	}
+
+	return res.RowsAffected()
+}
+
+// buildDeleteActionsQuery constructs a SQL query that deletes the actions that
+// match the provided parameters. The actions to delete are selected with the
+// same query that buildActionsQuery builds for ListActions, so that both
+// RPCs apply the filters in exactly the same way.
+func buildDeleteActionsQuery(params DeleteActionsParams) (string, []any) {
+	selectQuery, args := buildActionsQuery(params.ActionQueryParams, false)
+
+	query := "DELETE FROM actions WHERE id IN (SELECT sel.id FROM (" +
+		selectQuery + ") AS sel)"
+
+	if params.ExcludeSessionType.Valid {
+		query += ` AND NOT EXISTS (
+			SELECT 1
+			FROM sessions s
+			WHERE s.id = actions.session_id AND s.type = ?
+		)`
+		args = append(args, params.ExcludeSessionType.Int16)
+	}
+
+	return query, args
+}

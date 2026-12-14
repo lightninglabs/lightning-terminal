@@ -230,6 +230,10 @@ func testFirewallRules(ctx context.Context, net *NetworkHarness,
 		testRateLimitAndPrivacyMapper(net, t)
 	})
 
+	t.t.Run("delete actions", func(_ *testing.T) {
+		testDeleteActions(net, t)
+	})
+
 	t.t.Run("session linking", func(_ *testing.T) {
 		testSessionLinking(net, t)
 	})

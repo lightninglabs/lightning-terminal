@@ -56,6 +56,10 @@ var (
 			Entity: "actions",
 			Action: "read",
 		}},
+		"/litrpc.Firewall/DeleteActions": {{
+			Entity: "actions",
+			Action: "write",
+		}},
 		"/litrpc.Autopilot/ListAutopilotFeatures": {{
 			Entity: "autopilot",
 			Action: "read",

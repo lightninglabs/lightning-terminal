@@ -571,6 +571,167 @@ func (x *Action) GetMacaroonIdentifier() []byte {
 	return nil
 }
 
+type DeleteActionsRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The feature name to filter the actions to delete by. If left empty,
+	// actions of all features will be deleted.
+	FeatureName string `protobuf:"bytes,1,opt,name=feature_name,json=featureName,proto3" json:"feature_name,omitempty"`
+	// The actor name to filter the actions to delete by. If left empty, actions
+	// of all actors will be deleted.
+	ActorName string `protobuf:"bytes,2,opt,name=actor_name,json=actorName,proto3" json:"actor_name,omitempty"`
+	// The method name to filter the actions to delete by. If left empty, actions
+	// for any method will be deleted.
+	MethodName string `protobuf:"bytes,3,opt,name=method_name,json=methodName,proto3" json:"method_name,omitempty"`
+	// The action state to filter the actions to delete by. If set to zero,
+	// actions in any state will be deleted.
+	State ActionState `protobuf:"varint,4,opt,name=state,proto3,enum=litrpc.ActionState" json:"state,omitempty"`
+	// The session ID to filter the actions to delete by. If left empty, actions
+	// of any session will be deleted.
+	SessionId []byte `protobuf:"bytes,5,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
+	// If specified, then only actions under the given group will be deleted.
+	// This is ignored if session_id is set.
+	GroupId []byte `protobuf:"bytes,6,opt,name=group_id,json=groupId,proto3" json:"group_id,omitempty"`
+	// If specified, then only actions created at or after the given unix
+	// timestamp will be deleted.
+	StartTimestamp uint64 `protobuf:"varint,7,opt,name=start_timestamp,json=startTimestamp,proto3" json:"start_timestamp,omitempty"`
+	// If specified, then only actions created at or before the given unix
+	// timestamp will be deleted.
+	EndTimestamp  uint64 `protobuf:"varint,8,opt,name=end_timestamp,json=endTimestamp,proto3" json:"end_timestamp,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeleteActionsRequest) Reset() {
+	*x = DeleteActionsRequest{}
+	mi := &file_firewall_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeleteActionsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeleteActionsRequest) ProtoMessage() {}
+
+func (x *DeleteActionsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_firewall_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeleteActionsRequest.ProtoReflect.Descriptor instead.
+func (*DeleteActionsRequest) Descriptor() ([]byte, []int) {
+	return file_firewall_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *DeleteActionsRequest) GetFeatureName() string {
+	if x != nil {
+		return x.FeatureName
+	}
+	return ""
+}
+
+func (x *DeleteActionsRequest) GetActorName() string {
+	if x != nil {
+		return x.ActorName
+	}
+	return ""
+}
+
+func (x *DeleteActionsRequest) GetMethodName() string {
+	if x != nil {
+		return x.MethodName
+	}
+	return ""
+}
+
+func (x *DeleteActionsRequest) GetState() ActionState {
+	if x != nil {
+		return x.State
+	}
+	return ActionState_STATE_UNKNOWN
+}
+
+func (x *DeleteActionsRequest) GetSessionId() []byte {
+	if x != nil {
+		return x.SessionId
+	}
+	return nil
+}
+
+func (x *DeleteActionsRequest) GetGroupId() []byte {
+	if x != nil {
+		return x.GroupId
+	}
+	return nil
+}
+
+func (x *DeleteActionsRequest) GetStartTimestamp() uint64 {
+	if x != nil {
+		return x.StartTimestamp
+	}
+	return 0
+}
+
+func (x *DeleteActionsRequest) GetEndTimestamp() uint64 {
+	if x != nil {
+		return x.EndTimestamp
+	}
+	return 0
+}
+
+type DeleteActionsResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The number of actions that were deleted.
+	NumDeleted    uint64 `protobuf:"varint,1,opt,name=num_deleted,json=numDeleted,proto3" json:"num_deleted,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeleteActionsResponse) Reset() {
+	*x = DeleteActionsResponse{}
+	mi := &file_firewall_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeleteActionsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeleteActionsResponse) ProtoMessage() {}
+
+func (x *DeleteActionsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_firewall_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeleteActionsResponse.ProtoReflect.Descriptor instead.
+func (*DeleteActionsResponse) Descriptor() ([]byte, []int) {
+	return file_firewall_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *DeleteActionsResponse) GetNumDeleted() uint64 {
+	if x != nil {
+		return x.NumDeleted
+	}
+	return 0
+}
+
 var File_firewall_proto protoreflect.FileDescriptor
 
 const file_firewall_proto_rawDesc = "" +
@@ -623,15 +784,31 @@ const file_firewall_proto_rawDesc = "" +
 	" \x01(\tR\verrorReason\x12\x1d\n" +
 	"\n" +
 	"session_id\x18\v \x01(\fR\tsessionId\x12/\n" +
-	"\x13macaroon_identifier\x18\f \x01(\fR\x12macaroonIdentifier*T\n" +
+	"\x13macaroon_identifier\x18\f \x01(\fR\x12macaroonIdentifier\"\xb4\x02\n" +
+	"\x14DeleteActionsRequest\x12!\n" +
+	"\ffeature_name\x18\x01 \x01(\tR\vfeatureName\x12\x1d\n" +
+	"\n" +
+	"actor_name\x18\x02 \x01(\tR\tactorName\x12\x1f\n" +
+	"\vmethod_name\x18\x03 \x01(\tR\n" +
+	"methodName\x12)\n" +
+	"\x05state\x18\x04 \x01(\x0e2\x13.litrpc.ActionStateR\x05state\x12\x1d\n" +
+	"\n" +
+	"session_id\x18\x05 \x01(\fR\tsessionId\x12\x19\n" +
+	"\bgroup_id\x18\x06 \x01(\fR\agroupId\x12+\n" +
+	"\x0fstart_timestamp\x18\a \x01(\x04B\x020\x01R\x0estartTimestamp\x12'\n" +
+	"\rend_timestamp\x18\b \x01(\x04B\x020\x01R\fendTimestamp\"<\n" +
+	"\x15DeleteActionsResponse\x12#\n" +
+	"\vnum_deleted\x18\x01 \x01(\x04B\x020\x01R\n" +
+	"numDeleted*T\n" +
 	"\vActionState\x12\x11\n" +
 	"\rSTATE_UNKNOWN\x10\x00\x12\x11\n" +
 	"\rSTATE_PENDING\x10\x01\x12\x0e\n" +
 	"\n" +
 	"STATE_DONE\x10\x02\x12\x0f\n" +
-	"\vSTATE_ERROR\x10\x032\xb5\x01\n" +
+	"\vSTATE_ERROR\x10\x032\x83\x02\n" +
 	"\bFirewall\x12F\n" +
-	"\vListActions\x12\x1a.litrpc.ListActionsRequest\x1a\x1b.litrpc.ListActionsResponse\x12a\n" +
+	"\vListActions\x12\x1a.litrpc.ListActionsRequest\x1a\x1b.litrpc.ListActionsResponse\x12L\n" +
+	"\rDeleteActions\x12\x1c.litrpc.DeleteActionsRequest\x1a\x1d.litrpc.DeleteActionsResponse\x12a\n" +
 	"\x14PrivacyMapConversion\x12#.litrpc.PrivacyMapConversionRequest\x1a$.litrpc.PrivacyMapConversionResponseB4Z2github.com/lightninglabs/lightning-terminal/litrpcb\x06proto3"
 
 var (
@@ -647,7 +824,7 @@ func file_firewall_proto_rawDescGZIP() []byte {
 }
 
 var file_firewall_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_firewall_proto_msgTypes = make([]protoimpl.MessageInfo, 5)
+var file_firewall_proto_msgTypes = make([]protoimpl.MessageInfo, 7)
 var file_firewall_proto_goTypes = []any{
 	(ActionState)(0),                     // 0: litrpc.ActionState
 	(*PrivacyMapConversionRequest)(nil),  // 1: litrpc.PrivacyMapConversionRequest
@@ -655,20 +832,25 @@ var file_firewall_proto_goTypes = []any{
 	(*ListActionsRequest)(nil),           // 3: litrpc.ListActionsRequest
 	(*ListActionsResponse)(nil),          // 4: litrpc.ListActionsResponse
 	(*Action)(nil),                       // 5: litrpc.Action
+	(*DeleteActionsRequest)(nil),         // 6: litrpc.DeleteActionsRequest
+	(*DeleteActionsResponse)(nil),        // 7: litrpc.DeleteActionsResponse
 }
 var file_firewall_proto_depIdxs = []int32{
 	0, // 0: litrpc.ListActionsRequest.state:type_name -> litrpc.ActionState
 	5, // 1: litrpc.ListActionsResponse.actions:type_name -> litrpc.Action
 	0, // 2: litrpc.Action.state:type_name -> litrpc.ActionState
-	3, // 3: litrpc.Firewall.ListActions:input_type -> litrpc.ListActionsRequest
-	1, // 4: litrpc.Firewall.PrivacyMapConversion:input_type -> litrpc.PrivacyMapConversionRequest
-	4, // 5: litrpc.Firewall.ListActions:output_type -> litrpc.ListActionsResponse
-	2, // 6: litrpc.Firewall.PrivacyMapConversion:output_type -> litrpc.PrivacyMapConversionResponse
-	5, // [5:7] is the sub-list for method output_type
-	3, // [3:5] is the sub-list for method input_type
-	3, // [3:3] is the sub-list for extension type_name
-	3, // [3:3] is the sub-list for extension extendee
-	0, // [0:3] is the sub-list for field type_name
+	0, // 3: litrpc.DeleteActionsRequest.state:type_name -> litrpc.ActionState
+	3, // 4: litrpc.Firewall.ListActions:input_type -> litrpc.ListActionsRequest
+	6, // 5: litrpc.Firewall.DeleteActions:input_type -> litrpc.DeleteActionsRequest
+	1, // 6: litrpc.Firewall.PrivacyMapConversion:input_type -> litrpc.PrivacyMapConversionRequest
+	4, // 7: litrpc.Firewall.ListActions:output_type -> litrpc.ListActionsResponse
+	7, // 8: litrpc.Firewall.DeleteActions:output_type -> litrpc.DeleteActionsResponse
+	2, // 9: litrpc.Firewall.PrivacyMapConversion:output_type -> litrpc.PrivacyMapConversionResponse
+	7, // [7:10] is the sub-list for method output_type
+	4, // [4:7] is the sub-list for method input_type
+	4, // [4:4] is the sub-list for extension type_name
+	4, // [4:4] is the sub-list for extension extendee
+	0, // [0:4] is the sub-list for field type_name
 }
 
 func init() { file_firewall_proto_init() }
@@ -682,7 +864,7 @@ func file_firewall_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_firewall_proto_rawDesc), len(file_firewall_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   5,
+			NumMessages:   7,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
