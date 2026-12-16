@@ -438,6 +438,9 @@ export class GetTransactionsRequest extends jspb.Message {
   getMaxTransactions(): number;
   setMaxTransactions(value: number): void;
 
+  getReverse(): boolean;
+  setReverse(value: boolean): void;
+
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): GetTransactionsRequest.AsObject;
   static toObject(includeInstance: boolean, msg: GetTransactionsRequest): GetTransactionsRequest.AsObject;
@@ -455,6 +458,7 @@ export namespace GetTransactionsRequest {
     account: string,
     indexOffset: number,
     maxTransactions: number,
+    reverse: boolean,
   }
 }
 
@@ -1936,6 +1940,11 @@ export class Peer extends jspb.Message {
   getLastPingPayload_asB64(): string;
   setLastPingPayload(value: Uint8Array | string): void;
 
+  hasOnionMessageStats(): boolean;
+  clearOnionMessageStats(): void;
+  getOnionMessageStats(): OnionMessageStats | undefined;
+  setOnionMessageStats(value?: OnionMessageStats): void;
+
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): Peer.AsObject;
   static toObject(includeInstance: boolean, msg: Peer): Peer.AsObject;
@@ -1962,6 +1971,7 @@ export namespace Peer {
     flapCount: number,
     lastFlapNs: string,
     lastPingPayload: Uint8Array | string,
+    onionMessageStats?: OnionMessageStats.AsObject,
   }
 
   export interface SyncTypeMap {
@@ -1972,6 +1982,46 @@ export namespace Peer {
   }
 
   export const SyncType: SyncTypeMap;
+}
+
+export class OnionMessageStats extends jspb.Message {
+  getBytesRecv(): string;
+  setBytesRecv(value: string): void;
+
+  getBytesSent(): string;
+  setBytesSent(value: string): void;
+
+  getDroppedPeer(): string;
+  setDroppedPeer(value: string): void;
+
+  getDroppedFreebie(): string;
+  setDroppedFreebie(value: string): void;
+
+  getDroppedGlobal(): string;
+  setDroppedGlobal(value: string): void;
+
+  getDroppedNoChannel(): string;
+  setDroppedNoChannel(value: string): void;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): OnionMessageStats.AsObject;
+  static toObject(includeInstance: boolean, msg: OnionMessageStats): OnionMessageStats.AsObject;
+  static extensions: {[key: number]: jspb.ExtensionFieldInfo<jspb.Message>};
+  static extensionsBinary: {[key: number]: jspb.ExtensionFieldBinaryInfo<jspb.Message>};
+  static serializeBinaryToWriter(message: OnionMessageStats, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): OnionMessageStats;
+  static deserializeBinaryFromReader(message: OnionMessageStats, reader: jspb.BinaryReader): OnionMessageStats;
+}
+
+export namespace OnionMessageStats {
+  export type AsObject = {
+    bytesRecv: string,
+    bytesSent: string,
+    droppedPeer: string,
+    droppedFreebie: string,
+    droppedGlobal: string,
+    droppedNoChannel: string,
+  }
 }
 
 export class TimestampedError extends jspb.Message {
@@ -4359,6 +4409,9 @@ export class Route extends jspb.Message {
   getCustomChannelData_asB64(): string;
   setCustomChannelData(value: Uint8Array | string): void;
 
+  getSourcePubKey(): string;
+  setSourcePubKey(value: string): void;
+
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): Route.AsObject;
   static toObject(includeInstance: boolean, msg: Route): Route.AsObject;
@@ -4379,6 +4432,7 @@ export namespace Route {
     totalAmtMsat: string,
     firstHopAmountMsat: string,
     customChannelData: Uint8Array | string,
+    sourcePubKey: string,
   }
 }
 
@@ -5426,6 +5480,14 @@ export class Invoice extends jspb.Message {
   getBlindedPathConfig(): BlindedPathConfig | undefined;
   setBlindedPathConfig(value?: BlindedPathConfig): void;
 
+  getPreimageReleased(): boolean;
+  setPreimageReleased(value: boolean): void;
+
+  hasBolt12Detail(): boolean;
+  clearBolt12Detail(): void;
+  getBolt12Detail(): OfferInvoiceDetail | undefined;
+  setBolt12Detail(value?: OfferInvoiceDetail): void;
+
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): Invoice.AsObject;
   static toObject(includeInstance: boolean, msg: Invoice): Invoice.AsObject;
@@ -5467,6 +5529,8 @@ export namespace Invoice {
     ampInvoiceStateMap: Array<[string, AMPInvoiceState.AsObject]>,
     isBlinded: boolean,
     blindedPathConfig?: BlindedPathConfig.AsObject,
+    preimageReleased: boolean,
+    bolt12Detail?: OfferInvoiceDetail.AsObject,
   }
 
   export interface InvoiceStateMap {
@@ -5474,9 +5538,46 @@ export namespace Invoice {
     SETTLED: 1;
     CANCELED: 2;
     ACCEPTED: 3;
+    PENDING_SETTLE: 4;
   }
 
   export const InvoiceState: InvoiceStateMap;
+}
+
+export class OfferInvoiceDetail extends jspb.Message {
+  getOfferHash(): Uint8Array | string;
+  getOfferHash_asU8(): Uint8Array;
+  getOfferHash_asB64(): string;
+  setOfferHash(value: Uint8Array | string): void;
+
+  getInvreqPayerId(): Uint8Array | string;
+  getInvreqPayerId_asU8(): Uint8Array;
+  getInvreqPayerId_asB64(): string;
+  setInvreqPayerId(value: Uint8Array | string): void;
+
+  getQuantity(): string;
+  setQuantity(value: string): void;
+
+  getPayerNote(): string;
+  setPayerNote(value: string): void;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): OfferInvoiceDetail.AsObject;
+  static toObject(includeInstance: boolean, msg: OfferInvoiceDetail): OfferInvoiceDetail.AsObject;
+  static extensions: {[key: number]: jspb.ExtensionFieldInfo<jspb.Message>};
+  static extensionsBinary: {[key: number]: jspb.ExtensionFieldBinaryInfo<jspb.Message>};
+  static serializeBinaryToWriter(message: OfferInvoiceDetail, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): OfferInvoiceDetail;
+  static deserializeBinaryFromReader(message: OfferInvoiceDetail, reader: jspb.BinaryReader): OfferInvoiceDetail;
+}
+
+export namespace OfferInvoiceDetail {
+  export type AsObject = {
+    offerHash: Uint8Array | string,
+    invreqPayerId: Uint8Array | string,
+    quantity: string,
+    payerNote: string,
+  }
 }
 
 export class BlindedPathConfig extends jspb.Message {
@@ -6496,6 +6597,34 @@ export namespace InboundFee {
   }
 }
 
+export class PartialPolicyUpdate extends jspb.Message {
+  getBaseFeeMsat(): boolean;
+  setBaseFeeMsat(value: boolean): void;
+
+  getFeeRate(): boolean;
+  setFeeRate(value: boolean): void;
+
+  getTimeLockDelta(): boolean;
+  setTimeLockDelta(value: boolean): void;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): PartialPolicyUpdate.AsObject;
+  static toObject(includeInstance: boolean, msg: PartialPolicyUpdate): PartialPolicyUpdate.AsObject;
+  static extensions: {[key: number]: jspb.ExtensionFieldInfo<jspb.Message>};
+  static extensionsBinary: {[key: number]: jspb.ExtensionFieldBinaryInfo<jspb.Message>};
+  static serializeBinaryToWriter(message: PartialPolicyUpdate, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): PartialPolicyUpdate;
+  static deserializeBinaryFromReader(message: PartialPolicyUpdate, reader: jspb.BinaryReader): PartialPolicyUpdate;
+}
+
+export namespace PartialPolicyUpdate {
+  export type AsObject = {
+    baseFeeMsat: boolean,
+    feeRate: boolean,
+    timeLockDelta: boolean,
+  }
+}
+
 export class PolicyUpdateRequest extends jspb.Message {
   hasGlobal(): boolean;
   clearGlobal(): void;
@@ -6536,6 +6665,11 @@ export class PolicyUpdateRequest extends jspb.Message {
   getCreateMissingEdge(): boolean;
   setCreateMissingEdge(value: boolean): void;
 
+  hasPartialUpdate(): boolean;
+  clearPartialUpdate(): void;
+  getPartialUpdate(): PartialPolicyUpdate | undefined;
+  setPartialUpdate(value?: PartialPolicyUpdate): void;
+
   getScopeCase(): PolicyUpdateRequest.ScopeCase;
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): PolicyUpdateRequest.AsObject;
@@ -6560,6 +6694,7 @@ export namespace PolicyUpdateRequest {
     minHtlcMsatSpecified: boolean,
     inboundFee?: InboundFee.AsObject,
     createMissingEdge: boolean,
+    partialUpdate?: PartialPolicyUpdate.AsObject,
   }
 
   export enum ScopeCase {
@@ -7836,6 +7971,8 @@ export interface InvoiceHTLCStateMap {
   ACCEPTED: 0;
   SETTLED: 1;
   CANCELED: 2;
+  PENDING_SETTLE: 3;
+  FAILED: 4;
 }
 
 export const InvoiceHTLCState: InvoiceHTLCStateMap;

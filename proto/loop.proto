@@ -132,7 +132,9 @@ service SwapClient {
     /* loop: `suggestswaps`
     SuggestSwaps returns a list of recommended swaps based on the current
     state of your node's channels and it's liquidity manager parameters.
-    Note that only loop out suggestions are currently supported.
+    Note that only loop out suggestions are currently supported. When easy
+    autoloop is enabled, the response holds the loop out that easy autoloop
+    would make next, or the reason that it would not make one.
     [EXPERIMENTAL]: endpoint is subject to change.
     */
     rpc SuggestSwaps (SuggestSwapsRequest) returns (SuggestSwapsResponse);
@@ -162,11 +164,20 @@ service SwapClient {
     rpc ListInstantOuts (ListInstantOutsRequest)
         returns (ListInstantOutsResponse);
 
-    /* loop: `static newstaticaddress`
-    NewStaticAddress requests a new static address for loop-ins from the server.
+    /* loop: `static new`
+    NewStaticAddress derives a fresh static receive address on every request.
+    This RPC never funds the address.
+    The CLI's static new and static deposit commands use this RPC. Only static
+    deposit prints lncli instructions for funding the returned address.
     */
     rpc NewStaticAddress (NewStaticAddressRequest)
         returns (NewStaticAddressResponse);
+
+    /* loop: `static updatelabel`
+    UpdateStaticAddressLabel updates the local label for a static address.
+    */
+    rpc UpdateStaticAddressLabel (UpdateStaticAddressLabelRequest)
+        returns (UpdateStaticAddressLabelResponse);
 
     /* loop: `static listunspentdeposits`
     ListUnspentDeposits returns a list of utxos deposited at a static address.
@@ -219,6 +230,14 @@ service SwapClient {
     */
     rpc StaticOpenChannel (StaticOpenChannelRequest)
         returns (StaticOpenChannelResponse);
+
+    /* loop: `static listaddresses`
+    ListStaticAddresses lists saved static addresses, including addresses that
+    have never received a deposit. Each page reads a fresh database snapshot
+    and orders addresses by ID.
+    */
+    rpc ListStaticAddresses (ListStaticAddressesRequest)
+        returns (ListStaticAddressesResponse);
 }
 
 message StaticOpenChannelRequest {
@@ -1581,6 +1600,33 @@ enum AutoReason {
     channel data and is excluded from the standard autoloop planner.
     */
     AUTO_REASON_CUSTOM_CHANNEL_DATA = 15;
+
+    /*
+    Below minimum indicates that the amount that easy autoloop needs to swap
+    to reach its target is below the minimum swap size. For a channel that
+    easy autoloop skips, it indicates that the channel's local balance is
+    below the minimum swap size.
+    */
+    AUTO_REASON_BELOW_MINIMUM = 16;
+
+    /*
+    No eligible channel indicates that easy autoloop has no channel to swap
+    from: every channel is inactive, excluded, used by another swap, backing
+    off after a failed swap, or holds less than the minimum swap size.
+    */
+    AUTO_REASON_NO_ELIGIBLE_CHANNEL = 17;
+
+    /*
+    Channel inactive indicates that easy autoloop skips a channel because it
+    is inactive.
+    */
+    AUTO_REASON_CHANNEL_INACTIVE = 18;
+
+    /*
+    Peer excluded indicates that easy autoloop skips a channel because its
+    peer is excluded from easy autoloop.
+    */
+    AUTO_REASON_PEER_EXCLUDED = 19;
 }
 
 message Disqualified {
@@ -1618,9 +1664,18 @@ message SuggestSwapsResponse {
 
     /*
     Disqualified contains the set of channels that swaps are not recommended
-    for.
+    for. When easy autoloop is enabled, it holds the channels that easy
+    autoloop skipped before the one that it would swap from, or each channel
+    that it checked when it would not swap from any, with the reason that each
+    was skipped. Channels with custom channel data are not checked.
     */
     repeated Disqualified disqualified = 2;
+
+    /*
+    The reason that easy autoloop does not suggest a swap. This is only set
+    when easy autoloop is enabled and no swap is suggested.
+    */
+    AutoReason easy_autoloop_reason = 5;
 }
 
 message AbandonSwapRequest {
@@ -1802,18 +1857,56 @@ message NewStaticAddressRequest {
     The client's public key for the 2-of-2 MuSig2 taproot static address.
     */
     bytes client_key = 1;
+
+    // Reserved for the funding field from the unreleased combined RPC.
+    reserved 2;
+    reserved "send_coins_request";
+
+    /*
+    An optional label for this static address. Empty string means no label.
+    */
+    string label = 3;
 }
 
 message NewStaticAddressResponse {
-    /*
-    The taproot static address.
-    */
+    // The newly derived taproot static address.
     string address = 1;
 
-    /*
-    The CSV expiry of the static address.
-    */
+    // The CSV expiry of the static address in blocks.
     uint32 expiry = 2;
+
+    // Reserved for the funding field from the unreleased combined RPC.
+    reserved 3;
+    reserved "send_coins_response";
+
+    /*
+    The label for this static address. Empty string means no label.
+    */
+    string label = 4;
+}
+
+message UpdateStaticAddressLabelRequest {
+    /*
+    The static address whose label should be updated.
+    */
+    string static_address = 1;
+
+    /*
+    The updated label for the static address. Empty string means no label.
+    */
+    string label = 2;
+}
+
+message UpdateStaticAddressLabelResponse {
+    /*
+    The static address whose label was updated.
+    */
+    string static_address = 1;
+
+    /*
+    The updated label for the static address. Empty string means no label.
+    */
+    string label = 2;
 }
 
 message ListUnspentDepositsRequest {
@@ -1856,6 +1949,12 @@ message Utxo {
     The number of confirmations for the Utxo.
     */
     int64 confirmations = 4 [jstype = JS_STRING];
+
+    /*
+    The local label of the static address that owns this Utxo. Empty string
+    means no label.
+    */
+    string address_label = 5;
 }
 
 message WithdrawDepositsRequest {
@@ -1911,6 +2010,13 @@ message ListStaticAddressDepositsRequest {
     Filters the list of all stored deposits by the outpoint.
     */
     repeated string outpoints = 2;
+
+    /*
+    Skips looking up the funding transaction label of each deposit in lnd.
+    Callers that only need outpoints or values can set this to avoid one
+    wallet lookup per funding transaction. When set, funding_tx_label is empty.
+    */
+    bool skip_funding_tx_labels = 3;
 }
 
 message ListStaticAddressDepositsResponse {
@@ -1945,12 +2051,15 @@ message StaticAddressSummaryRequest {
 
 message StaticAddressSummaryResponse {
     /*
-    The static address of the client.
+    Deprecated: The legacy/root static address anchoring derived addresses.
+    New deposits should use fresh addresses returned by NewStaticAddress; this
+    address must not be treated as the current receive address.
     */
-    string static_address = 1;
+    string static_address = 1 [deprecated = true];
 
     /*
-    The CSV expiry of the static address.
+    The shared CSV delay in blocks inherited by all static addresses derived
+    from the legacy/root address.
     */
     uint64 relative_expiry_blocks = 2 [jstype = JS_STRING];
 
@@ -2138,6 +2247,26 @@ message Deposit {
     partial.
     */
     OnchainCostStatus cost_onchain_status = 9;
+
+    /*
+    The static address that the deposit was sent to.
+    */
+    string static_address = 10;
+
+    /*
+    The local label of the static address that the deposit was sent to. Empty
+    string means no label.
+    */
+    string address_label = 11;
+
+    /*
+    The lnd wallet label of the transaction that funded the deposit, as lnd
+    reports it. lnd labels transactions sent through its API without a label
+    as "external". Empty string means the transaction has no label in this
+    lnd wallet, for example when another wallet funded the deposit, or that
+    the label could not be looked up in lnd.
+    */
+    string funding_tx_label = 12;
 }
 
 message StaticAddressWithdrawal {
@@ -2646,4 +2775,66 @@ message CooperativeSweep {
     // Stateful mode obtains this value from the stored swap invoice. Stateless
     // mode requires it here.
     bytes payment_address = 1;
+}
+
+message ListStaticAddressesRequest {
+    // Match any of these exact, case-sensitive address labels. Omit labels to
+    // list every address. An empty string matches unlabeled addresses.
+    repeated string labels = 1;
+
+    // Include visible deposits and look up their funding transaction labels.
+    bool include_deposits = 2;
+
+    // Limit nested deposits to this state. Requires include_deposits. An
+    // address is left out when none of its deposits match, so a page can hold
+    // fewer addresses than page_size, or none, while next_after_id is set.
+    DepositState state_filter = 3;
+
+    // Resume after the address ID returned in the previous page's
+    // next_after_id. The maximum address ID is 2147483647.
+    uint32 after_id = 4;
+
+    // Maximum addresses per page, from 1 to 1000. Zero selects 100.
+    uint32 page_size = 5;
+}
+
+// The role of a static address in the client's wallet.
+enum StaticAddressType {
+    STATIC_ADDRESS_TYPE_UNKNOWN = 0;
+    STATIC_ADDRESS_TYPE_LEGACY = 1;
+    STATIC_ADDRESS_TYPE_RECEIVE = 2;
+    STATIC_ADDRESS_TYPE_CHANGE = 3;
+}
+
+message StaticAddressInfo {
+    // The on-chain Taproot address.
+    string static_address = 1;
+
+    // The current local label, or an empty string for an unlabeled address.
+    string address_label = 2;
+
+    StaticAddressType type = 3;
+
+    // The client's wallet key locator.
+    uint32 key_family = 4;
+    uint32 key_index = 5;
+
+    // Relative CSV timeout for deposits, in blocks.
+    uint32 expiry = 6;
+
+    // Chain height recorded when the address was created.
+    int32 initiation_height = 7;
+
+    // Static address protocol version.
+    uint32 protocol_version = 8;
+
+    // Visible deposits for this address when include_deposits was requested.
+    repeated Deposit deposits = 9;
+}
+
+message ListStaticAddressesResponse {
+    repeated StaticAddressInfo addresses = 1;
+
+    // Pass this value as after_id for the next page. Zero ends the listing.
+    uint32 next_after_id = 2;
 }

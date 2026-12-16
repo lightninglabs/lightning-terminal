@@ -235,6 +235,15 @@ SwapClient.NewStaticAddress = {
   responseType: loop_pb.NewStaticAddressResponse
 };
 
+SwapClient.UpdateStaticAddressLabel = {
+  methodName: "UpdateStaticAddressLabel",
+  service: SwapClient,
+  requestStream: false,
+  responseStream: false,
+  requestType: loop_pb.UpdateStaticAddressLabelRequest,
+  responseType: loop_pb.UpdateStaticAddressLabelResponse
+};
+
 SwapClient.ListUnspentDeposits = {
   methodName: "ListUnspentDeposits",
   service: SwapClient,
@@ -305,6 +314,15 @@ SwapClient.StaticOpenChannel = {
   responseStream: false,
   requestType: loop_pb.StaticOpenChannelRequest,
   responseType: loop_pb.StaticOpenChannelResponse
+};
+
+SwapClient.ListStaticAddresses = {
+  methodName: "ListStaticAddresses",
+  service: SwapClient,
+  requestStream: false,
+  responseStream: false,
+  requestType: loop_pb.ListStaticAddressesRequest,
+  responseType: loop_pb.ListStaticAddressesResponse
 };
 
 export { SwapClient };
@@ -1097,6 +1115,37 @@ SwapClientClient.prototype.newStaticAddress = function newStaticAddress(requestM
   };
 };
 
+SwapClientClient.prototype.updateStaticAddressLabel = function updateStaticAddressLabel(requestMessage, metadata, callback) {
+  if (arguments.length === 2) {
+    callback = arguments[1];
+  }
+  var client = grpc.unary(SwapClient.UpdateStaticAddressLabel, {
+    request: requestMessage,
+    host: this.serviceHost,
+    metadata: metadata,
+    transport: this.options.transport,
+    debug: this.options.debug,
+    onEnd: function (response) {
+      if (callback) {
+        if (response.status !== grpc.Code.OK) {
+          var err = new Error(response.statusMessage);
+          err.code = response.status;
+          err.metadata = response.trailers;
+          callback(err, null);
+        } else {
+          callback(null, response.message);
+        }
+      }
+    }
+  });
+  return {
+    cancel: function () {
+      callback = null;
+      client.close();
+    }
+  };
+};
+
 SwapClientClient.prototype.listUnspentDeposits = function listUnspentDeposits(requestMessage, metadata, callback) {
   if (arguments.length === 2) {
     callback = arguments[1];
@@ -1319,6 +1368,37 @@ SwapClientClient.prototype.staticOpenChannel = function staticOpenChannel(reques
     callback = arguments[1];
   }
   var client = grpc.unary(SwapClient.StaticOpenChannel, {
+    request: requestMessage,
+    host: this.serviceHost,
+    metadata: metadata,
+    transport: this.options.transport,
+    debug: this.options.debug,
+    onEnd: function (response) {
+      if (callback) {
+        if (response.status !== grpc.Code.OK) {
+          var err = new Error(response.statusMessage);
+          err.code = response.status;
+          err.metadata = response.trailers;
+          callback(err, null);
+        } else {
+          callback(null, response.message);
+        }
+      }
+    }
+  });
+  return {
+    cancel: function () {
+      callback = null;
+      client.close();
+    }
+  };
+};
+
+SwapClientClient.prototype.listStaticAddresses = function listStaticAddresses(requestMessage, metadata, callback) {
+  if (arguments.length === 2) {
+    callback = arguments[1];
+  }
+  var client = grpc.unary(SwapClient.ListStaticAddresses, {
     request: requestMessage,
     host: this.serviceHost,
     metadata: metadata,
