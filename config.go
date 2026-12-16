@@ -993,6 +993,7 @@ func loadConfigFile(preCfg *Config, interceptor signal.Interceptor) (*Config,
 	setDefaultLoopMode(cfg)
 	setDefaultPoolMode(cfg)
 
+	var interceptorOverride bool
 	switch cfg.LndMode {
 	// In case we are running lnd in-process, let's make sure its
 	// configuration is fully valid. This also sets up the main logger that
@@ -1010,6 +1011,31 @@ func loadConfigFile(preCfg *Config, interceptor signal.Interceptor) (*Config,
 		cfg.Lnd.ProtocolOptions.CustomMessage = append(
 			cfg.Lnd.ProtocolOptions.CustomMessage, lnwire.MsgError,
 		)
+
+		// tapd's RFQ subsystem enforces the agreed upon quote for asset
+		// HTLCs through lnd's HTLC interceptor. Whenever no interceptor
+		// is attached, lnd forwards HTLCs without any of those checks.
+		// This can happen during startup, reconnects, or a permanent
+		// interception stream failure. We therefore require an
+		// interceptor to be present whenever tapd runs in-process,
+		// which makes lnd fail forwards back instead of forwarding them
+		// unchecked.
+		if cfg.TaprootAssetsMode == ModeIntegrated {
+			for _, parser := range []*flags.Parser{
+				fileParser, flagParser,
+			} {
+				option := parser.FindOptionByLongName(
+					"lnd.requireinterceptor",
+				)
+				if option != nil && option.IsSet() &&
+					!cfg.Lnd.RequireInterceptor {
+
+					interceptorOverride = true
+				}
+			}
+
+			cfg.Lnd.RequireInterceptor = true
+		}
 
 		var err error
 		cfg.Lnd, err = lnd.ValidateConfig(
@@ -1056,6 +1082,20 @@ func loadConfigFile(preCfg *Config, interceptor signal.Interceptor) (*Config,
 	}
 	if err := makeDirectories(filepath.Dir(cfg.TLSKeyPath)); err != nil {
 		return nil, err
+	}
+
+	if cfg.LndMode == ModeIntegrated &&
+		cfg.TaprootAssetsMode == ModeIntegrated {
+
+		log.Infof("Integrated tapd requires " +
+			"lnd.requireinterceptor=true. Forwarded HTLCs, " +
+			"including bitcoin forwards, fail while no " +
+			"interceptor is attached")
+		if interceptorOverride {
+			log.Warnf("Overriding explicit " +
+				"lnd.requireinterceptor=false because tapd " +
+				"runs in integrated mode")
+		}
 	}
 
 	// Warn about missing config file only after all other configuration is

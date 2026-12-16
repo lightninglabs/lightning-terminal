@@ -125,6 +125,14 @@ func (f *faradaySubServer) WhiteListedURLs() map[string]struct{} {
 	return nil
 }
 
+// StartBeforeLNDChainSync returns false, as lnd's chain sync doesn't depend on
+// faraday.
+//
+// NOTE: this is part of the SubServer interface.
+func (f *faradaySubServer) StartBeforeLNDChainSync() bool {
+	return false
+}
+
 // Impl returns the actual implementation of the sub-server. This might not be
 // set if the sub-server is running in remote mode.
 func (f *faradaySubServer) Impl() fn.Option[any] {

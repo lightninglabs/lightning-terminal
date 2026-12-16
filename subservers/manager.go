@@ -103,35 +103,95 @@ func (s *Manager) GetServer(name string) (SubServer, bool) {
 	return ss.SubServer, true
 }
 
-// StartIntegratedServers starts all the manager's sub-servers that should be
-// started in integrated mode.
-func (s *Manager) StartIntegratedServers(lndClient lnrpc.LightningClient,
-	lndGrpc *lndclient.GrpcLndServices, withMacaroonService bool) {
+// HasServersToStartBeforeChainSync returns true if any of the manager's
+// sub-servers runs in integrated mode and has to be started before lnd is
+// synced to chain, see SubServer.StartBeforeLNDChainSync.
+func (s *Manager) HasServersToStartBeforeChainSync() bool {
+	s.mu.RLock()
+	defer s.mu.RUnlock()
+
+	for _, ss := range s.servers {
+		if !ss.Remote() && ss.StartBeforeLNDChainSync() {
+			return true
+		}
+	}
+
+	return false
+}
+
+// StartIntegratedServersBeforeChainSync starts the manager's sub-servers that
+// run in integrated mode and have to be started before lnd is synced to chain,
+// see SubServer.StartBeforeLNDChainSync. The given lnd clients are therefore
+// not expected to be synced to chain. Startup errors are recorded in the
+// status manager.
+func (s *Manager) StartIntegratedServersBeforeChainSync(
+	lndClient lnrpc.LightningClient, lndGrpc *lndclient.GrpcLndServices,
+	withMacaroonService bool) {
+
+	s.startIntegratedServers(lndClient, lndGrpc, withMacaroonService, true)
+}
+
+// StartIntegratedServersAfterChainSync starts the manager's remaining
+// sub-servers that run in integrated mode, which only need to be started once
+// lnd is synced to chain. Startup errors are recorded in the status manager.
+func (s *Manager) StartIntegratedServersAfterChainSync(
+	lndClient lnrpc.LightningClient, lndGrpc *lndclient.GrpcLndServices,
+	withMacaroonService bool) {
+
+	s.startIntegratedServers(
+		lndClient, lndGrpc, withMacaroonService, false,
+	)
+}
+
+// startIntegratedServers starts the manager's sub-servers that run in
+// integrated mode and have to be started either before or after lnd is synced
+// to chain.
+func (s *Manager) startIntegratedServers(lndClient lnrpc.LightningClient,
+	lndGrpc *lndclient.GrpcLndServices, withMacaroonService,
+	beforeChainSync bool) {
 
 	s.mu.Lock()
 	defer s.mu.Unlock()
 
 	for _, ss := range s.servers {
-		if ss.Remote() {
+		if ss.StartBeforeLNDChainSync() != beforeChainSync {
 			continue
 		}
 
-		err := ss.startIntegrated(
-			lndClient, lndGrpc, withMacaroonService,
-			func() {
-				s.statusServer.SetRunning(ss.Name())
-			},
-			func(err error) {
-				s.statusServer.SetErrored(
-					ss.Name(), err.Error(),
-				)
-			},
+		// Failures are recorded in the status manager. A failed server
+		// must not prevent its siblings from starting.
+		_ = s.startIntegratedServer(
+			ss, lndClient, lndGrpc, withMacaroonService,
 		)
-		if err != nil {
-			s.statusServer.SetErrored(ss.Name(), err.Error())
-			continue
-		}
 	}
+}
+
+// startIntegratedServer starts a single sub-server in integrated mode and
+// records the outcome with the status server. Remote sub-servers are skipped.
+//
+// NOTE: The caller must hold the manager's mutex.
+func (s *Manager) startIntegratedServer(ss *subServerWrapper,
+	lndClient lnrpc.LightningClient, lndGrpc *lndclient.GrpcLndServices,
+	withMacaroonService bool) error {
+
+	if ss.Remote() {
+		return nil
+	}
+
+	err := ss.startIntegrated(
+		lndClient, lndGrpc, withMacaroonService,
+		func() {
+			s.statusServer.SetRunning(ss.Name())
+		},
+		func(err error) {
+			s.statusServer.SetErrored(ss.Name(), err.Error())
+		},
+	)
+	if err != nil {
+		s.statusServer.SetErrored(ss.Name(), err.Error())
+	}
+
+	return err
 }
 
 // ConnectRemoteSubServers creates connections to all the manager's sub-servers

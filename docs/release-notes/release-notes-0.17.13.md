@@ -16,6 +16,15 @@
 
 ### Bug Fixes
 
+* [Avoid the integrated tapd startup stall](https://github.com/lightninglabs/lightning-terminal/pull/1371):
+  Start tapd before waiting for LND chain sync, since LND's block processing
+  can call tapd's aux sweeper during startup. Loop, Pool and Faraday still
+  start after chain sync. Require the HTLC interceptor when tapd runs in
+  process so forwards cannot bypass its policy checks when no interceptor is
+  attached. Bitcoin forwards also fail during these gaps, including indefinitely
+  if the interceptor does not reconnect. An explicit `lnd.requireinterceptor=false`
+  is overridden and logged as a warning.
+
 ### Functional Changes/Additions
 
 ### Technical and Architectural Updates
@@ -43,4 +52,5 @@
 
 # Contributors (Alphabetical Order)
 
+* George Tsagkarelis
 * Jamal James

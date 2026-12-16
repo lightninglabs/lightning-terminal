@@ -206,6 +206,18 @@ type LightningTerminal struct {
 	lndConn   *grpc.ClientConn
 	lndClient *lndclient.GrpcLndServices
 
+	// unsyncedLndClient is the full lnd client for the integrated
+	// sub-servers that have to be started before lnd is synced to chain,
+	// see startIntegratedServersBeforeChainSync. Unlike lndClient, it is
+	// created without waiting for lnd to be synced to chain, so it must
+	// only be handed to those sub-servers. It is nil if there are none.
+	unsyncedLndClient *lndclient.GrpcLndServices
+
+	// newLndServices creates a full lnd client. It defaults to
+	// lndclient.NewLndServices if nil and is only overwritten in tests.
+	newLndServices func(*lndclient.LndServicesConfig) (
+		*lndclient.GrpcLndServices, error)
+
 	// basicClient may be accessed by other sub-systems but this access
 	// should be provided via the basicLNDClient method.
 	basicClient    lnrpc.LightningClient
@@ -829,6 +841,23 @@ func (g *LightningTerminal) start(ctx context.Context) error {
 			"server: %v", err)
 	}
 
+	// Some integrated sub-servers have to be started before lnd is synced
+	// to chain, as lnd's chain sync depends on them. We therefore start
+	// them before setting up the full LND client below, which waits for
+	// the chain sync.
+	if g.subServerMgr.HasServersToStartBeforeChainSync() {
+		err = g.startIntegratedServersBeforeChainSync(ctx, lndQuit)
+		if err != nil {
+			g.statusMgr.SetErrored(
+				subservers.LND,
+				"could not set up an unsynced LND client: %v",
+				err,
+			)
+
+			return fmt.Errorf("could not start LND")
+		}
+	}
+
 	// Set up a full LND client. With this, we now have all LND clients
 	// needed for LiT to be fully started.
 	err = g.setupFullLNDClient(ctx, lndQuit)
@@ -845,10 +874,11 @@ func (g *LightningTerminal) start(ctx context.Context) error {
 	// lnd clients.
 	g.statusMgr.SetRunning(subservers.LND)
 
-	// Both connection types are ready now, let's start our sub-servers if
-	// they should be started locally as an integrated service.
+	// Both connection types are ready now, let's start our remaining
+	// sub-servers if they should be started locally as an integrated
+	// service.
 	createDefaultMacaroons := !g.cfg.statelessInitMode
-	g.subServerMgr.StartIntegratedServers(
+	g.subServerMgr.StartIntegratedServersAfterChainSync(
 		g.basicClient, g.lndClient, createDefaultMacaroons,
 	)
 
@@ -1000,20 +1030,6 @@ func (g *LightningTerminal) setupBasicLNDClient(ctx context.Context,
 func (g *LightningTerminal) setupFullLNDClient(ctx context.Context,
 	lndQuit chan struct{}) error {
 
-	var (
-		err      error
-		insecure bool
-	)
-
-	host, network, tlsPath, macPath, macData := g.cfg.lndConnectParams()
-
-	if g.cfg.LndMode == ModeIntegrated {
-		// Ssince we will not require tls when communicating with lnd
-		// via a bufconn in integrated mode, we set the insecure flag
-		// to true.
-		insecure = true
-	}
-
 	// When setting up a full LND client, we we need to wait for two things:
 	// The chain notifier to be ready and the lnd wallet being fully synced
 	// to its chain backend. The chain notifier will always be ready first
@@ -1021,46 +1037,14 @@ func (g *LightningTerminal) setupFullLNDClient(ctx context.Context,
 	// should be fully ready to start all our subservers. This will just
 	// block until lnd signals readiness.
 	log.Infof("Connecting full lnd client")
-	for {
-		g.lndClient, err = lndclient.NewLndServices(
-			&lndclient.LndServicesConfig{
-				LndAddress:         host,
-				Network:            network,
-				TLSPath:            tlsPath,
-				Insecure:           insecure,
-				CustomMacaroonPath: macPath,
-				CustomMacaroonHex: hex.EncodeToString(
-					macData,
-				),
-				CallerCtx:             ctx,
-				CheckVersion:          minimalCompatibleVersion,
-				RPCTimeout:            g.cfg.LndRPCTimeout,
-				ChainSyncPollInterval: g.cfg.LndConnectInterval,
 
-				BlockUntilChainSynced:   true,
-				BlockUntilUnlocked:      true,
-				BlockUntilChainNotifier: true,
-			},
-		)
-		if err == nil {
-			log.Infof("Full lnd client connected")
-
-			break
-		}
-
-		g.statusMgr.SetErrored(
-			subservers.LIT,
-			"Error when creating LND Services client: %v",
-			err,
-		)
-
-		err = g.checkRunning(ctx, lndQuit)
-		if err != nil {
-			return err
-		}
-
-		log.Infof("Retrying to create LND Services client")
+	var err error
+	g.lndClient, err = g.newFullLNDClient(ctx, lndQuit, true)
+	if err != nil {
+		return err
 	}
+
+	log.Infof("Full lnd client connected")
 
 	// Pass LND's build tags to the permission manager so that it can
 	// filter the available permissions accordingly.
@@ -1085,6 +1069,99 @@ func (g *LightningTerminal) setupFullLNDClient(ctx context.Context,
 
 		g.rpcProxy.superMacaroon = superMacaroon
 	}
+
+	return nil
+}
+
+// newFullLNDClient creates a full lnd client, retrying until that succeeds or
+// litd is shutting down. The client always waits for lnd to be unlocked and for
+// its chain notifier to be ready. If blockUntilChainSynced is set, it also
+// waits for lnd to be fully synced to its chain backend.
+func (g *LightningTerminal) newFullLNDClient(ctx context.Context,
+	lndQuit chan struct{}, blockUntilChainSynced bool) (
+	*lndclient.GrpcLndServices, error) {
+
+	host, network, tlsPath, macPath, macData := g.cfg.lndConnectParams()
+
+	// Since we will not require tls when communicating with lnd via a
+	// bufconn in integrated mode, we set the insecure flag to true.
+	insecure := g.cfg.LndMode == ModeIntegrated
+
+	newLndServices := g.newLndServices
+	if newLndServices == nil {
+		newLndServices = lndclient.NewLndServices
+	}
+
+	for {
+		client, err := newLndServices(&lndclient.LndServicesConfig{
+			LndAddress:            host,
+			Network:               network,
+			TLSPath:               tlsPath,
+			Insecure:              insecure,
+			CustomMacaroonPath:    macPath,
+			CustomMacaroonHex:     hex.EncodeToString(macData),
+			CallerCtx:             ctx,
+			CheckVersion:          minimalCompatibleVersion,
+			RPCTimeout:            g.cfg.LndRPCTimeout,
+			ChainSyncPollInterval: g.cfg.LndConnectInterval,
+
+			BlockUntilChainSynced:   blockUntilChainSynced,
+			BlockUntilUnlocked:      true,
+			BlockUntilChainNotifier: true,
+		})
+		if err == nil {
+			return client, nil
+		}
+
+		g.statusMgr.SetErrored(
+			subservers.LIT,
+			"Error when creating LND Services client: %v",
+			err,
+		)
+
+		err = g.checkRunning(ctx, lndQuit)
+		if err != nil {
+			return nil, err
+		}
+
+		log.Infof("Retrying to create LND Services client")
+	}
+}
+
+// startIntegratedServersBeforeChainSync sets up an lnd client that doesn't wait
+// for lnd to be synced to chain, and uses it to start the integrated
+// sub-servers that lnd's chain sync depends on. It must be called before the
+// full lnd client is set up, as that waits for the chain sync.
+//
+// This is needed for tapd if lnd runs in-process too: tapd then provides lnd's
+// aux components, and lnd's block processing can be blocked on them. If a
+// channel is being resolved on chain, the sweeper calls into tapd's aux
+// sweeper, which blocks until tapd is started. lnd only reports itself as
+// synced to chain once its blockbeat caught up, so waiting for the chain sync
+// before starting tapd stalls the startup until lnd gives up on the blocked
+// consumer (60 seconds per block), and for as long as blocks keep arriving
+// faster than that, the sync never completes.
+func (g *LightningTerminal) startIntegratedServersBeforeChainSync(
+	ctx context.Context, lndQuit chan struct{}) error {
+
+	log.Infof("Connecting lnd client for the sub-servers that start " +
+		"before lnd is synced to chain")
+
+	var err error
+	g.unsyncedLndClient, err = g.newFullLNDClient(ctx, lndQuit, false)
+	if err != nil {
+		return err
+	}
+
+	log.Infof("Unsynced lnd client connected")
+
+	// Startup errors are recorded in the status manager. A failed
+	// sub-server must not prevent the remaining ones from starting, so we
+	// carry on, even though lnd's chain sync may then be slow, as lnd has
+	// to give up on any call into the failed sub-server for every block.
+	g.subServerMgr.StartIntegratedServersBeforeChainSync(
+		g.basicClient, g.unsyncedLndClient, !g.cfg.statelessInitMode,
+	)
 
 	return nil
 }
@@ -1665,6 +1742,10 @@ func (g *LightningTerminal) shutdownSubServers() error {
 
 	if g.lndClient != nil {
 		g.lndClient.Close()
+	}
+
+	if g.unsyncedLndClient != nil {
+		g.unsyncedLndClient.Close()
 	}
 
 	if g.restCancel != nil {
