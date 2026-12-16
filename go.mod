@@ -1,6 +1,6 @@
 module github.com/lightninglabs/lightning-terminal
 
-go 1.27.3
+go 1.27.5
 
 godebug multipathtcp=0
 
