@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/btcsuite/btcd/btcutil"
+	"github.com/btcsuite/btcd/btcutil/v2"
 	"github.com/lightninglabs/lightning-terminal/litrpc"
 	"github.com/lightninglabs/taproot-assets/rfqmath"
 	"github.com/lightninglabs/taproot-assets/rpcutils"
@@ -20,6 +20,7 @@ import (
 	"github.com/lightningnetwork/lnd/lnrpc/invoicesrpc"
 	"github.com/lightningnetwork/lnd/lnrpc/routerrpc"
 	"github.com/lightningnetwork/lnd/lntest"
+	"github.com/lightningnetwork/lnd/lntest/wait"
 	"github.com/lightningnetwork/lnd/lntypes"
 	"github.com/stretchr/testify/require"
 	"google.golang.org/grpc"
@@ -58,11 +59,14 @@ func runAccountSystemTest(t *harnessTest, node *HarnessNode, hostPort,
 	require.NoError(t.t, err)
 	defer shutdownAndAssert(net, t, charlie)
 
+	// lnd only opens anchor channels, so chanReserve is what the initiator
+	// pays for the commitment: its fee (1,124 wu at the 2,500 sat/kw anchor
+	// fee rate cap) and both 330 sat anchor outputs.
 	const (
 		initialBalance = btcutil.SatoshiPerBitcoin
 		fundingAmt     = 5_000_000
 		pushAmt        = 2_000_000
-		chanReserve    = 9050
+		chanReserve    = 3470
 		chainFees      = 8237
 	)
 
@@ -599,6 +603,27 @@ func testAccountRestrictions(ctxa context.Context, t *harnessTest,
 	)
 	assertNumInvoices(ctxa, t.t, lightningClient, 1)
 	assertNumPayments(ctxa, t.t, lightningClient, 0)
+
+	// lnd only reports the invoice as settled, which is what credits the
+	// account, once the HTLC is final. The payer can see the payment
+	// succeed before that, so we wait for the account to be credited.
+	err = wait.NoError(func() error {
+		resp, err := lightningClient.ChannelBalance(
+			ctxa, &lnrpc.ChannelBalanceRequest{},
+		)
+		if err != nil {
+			return err
+		}
+
+		want := initialAccountBalance + inboundPaymentAmt
+		if resp.LocalBalance.Sat != want {
+			return fmt.Errorf("expected account balance %d, got %d",
+				want, resp.LocalBalance.Sat)
+		}
+
+		return nil
+	}, defaultTimeout)
+	require.NoError(t.t, err)
 	assertChannelBalance(
 		ctxa, t.t, lightningClient,
 		initialAccountBalance+inboundPaymentAmt, 0,

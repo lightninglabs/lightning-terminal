@@ -4,7 +4,7 @@ import (
 	"context"
 	"strings"
 
-	"github.com/btcsuite/btcd/chaincfg"
+	"github.com/btcsuite/btcd/chaincfg/v2"
 	restProxy "github.com/grpc-ecosystem/grpc-gateway/v2/runtime"
 	"github.com/lightninglabs/lndclient"
 	tap "github.com/lightninglabs/taproot-assets"
@@ -103,9 +103,12 @@ func (t *taprootAssetsSubServer) Start(_ lnrpc.LightningClient,
 	// lnd is also running in integrated mode.
 	enableChannelFeatures := !t.lndRemote
 
+	// Like tapd's own integrated start, LiT hands no shutdown context to
+	// this entry point, so the startup work it bounds runs to completion.
+	// The sub-server is stopped through Stop instead.
 	err = tapcfg.ConfigureSubServer(
-		t.Server, t.cfg, log, &lndGrpc.LndServices,
-		enableChannelFeatures, t.errChan,
+		context.Background(), t.Server, t.cfg, log,
+		&lndGrpc.LndServices, enableChannelFeatures, t.errChan,
 	)
 	if err != nil {
 		return err
