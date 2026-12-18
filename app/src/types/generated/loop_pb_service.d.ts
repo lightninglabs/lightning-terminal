@@ -229,6 +229,15 @@ type SwapClientNewStaticAddress = {
   readonly responseType: typeof loop_pb.NewStaticAddressResponse;
 };
 
+type SwapClientUpdateStaticAddressLabel = {
+  readonly methodName: string;
+  readonly service: typeof SwapClient;
+  readonly requestStream: false;
+  readonly responseStream: false;
+  readonly requestType: typeof loop_pb.UpdateStaticAddressLabelRequest;
+  readonly responseType: typeof loop_pb.UpdateStaticAddressLabelResponse;
+};
+
 type SwapClientListUnspentDeposits = {
   readonly methodName: string;
   readonly service: typeof SwapClient;
@@ -301,6 +310,15 @@ type SwapClientStaticOpenChannel = {
   readonly responseType: typeof loop_pb.StaticOpenChannelResponse;
 };
 
+type SwapClientListStaticAddresses = {
+  readonly methodName: string;
+  readonly service: typeof SwapClient;
+  readonly requestStream: false;
+  readonly responseStream: false;
+  readonly requestType: typeof loop_pb.ListStaticAddressesRequest;
+  readonly responseType: typeof loop_pb.ListStaticAddressesResponse;
+};
+
 export class SwapClient {
   static readonly serviceName: string;
   static readonly LoopOut: SwapClientLoopOut;
@@ -328,6 +346,7 @@ export class SwapClient {
   static readonly InstantOutQuote: SwapClientInstantOutQuote;
   static readonly ListInstantOuts: SwapClientListInstantOuts;
   static readonly NewStaticAddress: SwapClientNewStaticAddress;
+  static readonly UpdateStaticAddressLabel: SwapClientUpdateStaticAddressLabel;
   static readonly ListUnspentDeposits: SwapClientListUnspentDeposits;
   static readonly WithdrawDeposits: SwapClientWithdrawDeposits;
   static readonly ListStaticAddressDeposits: SwapClientListStaticAddressDeposits;
@@ -336,6 +355,7 @@ export class SwapClient {
   static readonly GetStaticAddressSummary: SwapClientGetStaticAddressSummary;
   static readonly StaticAddressLoopIn: SwapClientStaticAddressLoopIn;
   static readonly StaticOpenChannel: SwapClientStaticOpenChannel;
+  static readonly ListStaticAddresses: SwapClientListStaticAddresses;
 }
 
 export type ServiceError = { message: string, code: number; metadata: grpc.Metadata }
@@ -587,6 +607,15 @@ export class SwapClientClient {
     requestMessage: loop_pb.NewStaticAddressRequest,
     callback: (error: ServiceError|null, responseMessage: loop_pb.NewStaticAddressResponse|null) => void
   ): UnaryResponse;
+  updateStaticAddressLabel(
+    requestMessage: loop_pb.UpdateStaticAddressLabelRequest,
+    metadata: grpc.Metadata,
+    callback: (error: ServiceError|null, responseMessage: loop_pb.UpdateStaticAddressLabelResponse|null) => void
+  ): UnaryResponse;
+  updateStaticAddressLabel(
+    requestMessage: loop_pb.UpdateStaticAddressLabelRequest,
+    callback: (error: ServiceError|null, responseMessage: loop_pb.UpdateStaticAddressLabelResponse|null) => void
+  ): UnaryResponse;
   listUnspentDeposits(
     requestMessage: loop_pb.ListUnspentDepositsRequest,
     metadata: grpc.Metadata,
@@ -658,6 +687,15 @@ export class SwapClientClient {
   staticOpenChannel(
     requestMessage: loop_pb.StaticOpenChannelRequest,
     callback: (error: ServiceError|null, responseMessage: loop_pb.StaticOpenChannelResponse|null) => void
+  ): UnaryResponse;
+  listStaticAddresses(
+    requestMessage: loop_pb.ListStaticAddressesRequest,
+    metadata: grpc.Metadata,
+    callback: (error: ServiceError|null, responseMessage: loop_pb.ListStaticAddressesResponse|null) => void
+  ): UnaryResponse;
+  listStaticAddresses(
+    requestMessage: loop_pb.ListStaticAddressesRequest,
+    callback: (error: ServiceError|null, responseMessage: loop_pb.ListStaticAddressesResponse|null) => void
   ): UnaryResponse;
 }
 

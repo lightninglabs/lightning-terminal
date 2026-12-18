@@ -1531,6 +1531,9 @@ export class SuggestSwapsResponse extends jspb.Message {
   setDisqualifiedList(value: Array<Disqualified>): void;
   addDisqualified(value?: Disqualified, index?: number): Disqualified;
 
+  getEasyAutoloopReason(): AutoReasonMap[keyof AutoReasonMap];
+  setEasyAutoloopReason(value: AutoReasonMap[keyof AutoReasonMap]): void;
+
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): SuggestSwapsResponse.AsObject;
   static toObject(includeInstance: boolean, msg: SuggestSwapsResponse): SuggestSwapsResponse.AsObject;
@@ -1547,6 +1550,7 @@ export namespace SuggestSwapsResponse {
     loopInList: Array<LoopInRequest.AsObject>,
     staticLoopInList: Array<StaticAddressLoopInRequest.AsObject>,
     disqualifiedList: Array<Disqualified.AsObject>,
+    easyAutoloopReason: AutoReasonMap[keyof AutoReasonMap],
   }
 }
 
@@ -1890,6 +1894,9 @@ export class NewStaticAddressRequest extends jspb.Message {
   getClientKey_asB64(): string;
   setClientKey(value: Uint8Array | string): void;
 
+  getLabel(): string;
+  setLabel(value: string): void;
+
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): NewStaticAddressRequest.AsObject;
   static toObject(includeInstance: boolean, msg: NewStaticAddressRequest): NewStaticAddressRequest.AsObject;
@@ -1903,6 +1910,7 @@ export class NewStaticAddressRequest extends jspb.Message {
 export namespace NewStaticAddressRequest {
   export type AsObject = {
     clientKey: Uint8Array | string,
+    label: string,
   }
 }
 
@@ -1912,6 +1920,9 @@ export class NewStaticAddressResponse extends jspb.Message {
 
   getExpiry(): number;
   setExpiry(value: number): void;
+
+  getLabel(): string;
+  setLabel(value: string): void;
 
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): NewStaticAddressResponse.AsObject;
@@ -1927,6 +1938,55 @@ export namespace NewStaticAddressResponse {
   export type AsObject = {
     address: string,
     expiry: number,
+    label: string,
+  }
+}
+
+export class UpdateStaticAddressLabelRequest extends jspb.Message {
+  getStaticAddress(): string;
+  setStaticAddress(value: string): void;
+
+  getLabel(): string;
+  setLabel(value: string): void;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): UpdateStaticAddressLabelRequest.AsObject;
+  static toObject(includeInstance: boolean, msg: UpdateStaticAddressLabelRequest): UpdateStaticAddressLabelRequest.AsObject;
+  static extensions: {[key: number]: jspb.ExtensionFieldInfo<jspb.Message>};
+  static extensionsBinary: {[key: number]: jspb.ExtensionFieldBinaryInfo<jspb.Message>};
+  static serializeBinaryToWriter(message: UpdateStaticAddressLabelRequest, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): UpdateStaticAddressLabelRequest;
+  static deserializeBinaryFromReader(message: UpdateStaticAddressLabelRequest, reader: jspb.BinaryReader): UpdateStaticAddressLabelRequest;
+}
+
+export namespace UpdateStaticAddressLabelRequest {
+  export type AsObject = {
+    staticAddress: string,
+    label: string,
+  }
+}
+
+export class UpdateStaticAddressLabelResponse extends jspb.Message {
+  getStaticAddress(): string;
+  setStaticAddress(value: string): void;
+
+  getLabel(): string;
+  setLabel(value: string): void;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): UpdateStaticAddressLabelResponse.AsObject;
+  static toObject(includeInstance: boolean, msg: UpdateStaticAddressLabelResponse): UpdateStaticAddressLabelResponse.AsObject;
+  static extensions: {[key: number]: jspb.ExtensionFieldInfo<jspb.Message>};
+  static extensionsBinary: {[key: number]: jspb.ExtensionFieldBinaryInfo<jspb.Message>};
+  static serializeBinaryToWriter(message: UpdateStaticAddressLabelResponse, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): UpdateStaticAddressLabelResponse;
+  static deserializeBinaryFromReader(message: UpdateStaticAddressLabelResponse, reader: jspb.BinaryReader): UpdateStaticAddressLabelResponse;
+}
+
+export namespace UpdateStaticAddressLabelResponse {
+  export type AsObject = {
+    staticAddress: string,
+    label: string,
   }
 }
 
@@ -1989,6 +2049,9 @@ export class Utxo extends jspb.Message {
   getConfirmations(): string;
   setConfirmations(value: string): void;
 
+  getAddressLabel(): string;
+  setAddressLabel(value: string): void;
+
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): Utxo.AsObject;
   static toObject(includeInstance: boolean, msg: Utxo): Utxo.AsObject;
@@ -2005,6 +2068,7 @@ export namespace Utxo {
     amountSat: string,
     outpoint: string,
     confirmations: string,
+    addressLabel: string,
   }
 }
 
@@ -2079,6 +2143,9 @@ export class ListStaticAddressDepositsRequest extends jspb.Message {
   setOutpointsList(value: Array<string>): void;
   addOutpoints(value: string, index?: number): string;
 
+  getSkipFundingTxLabels(): boolean;
+  setSkipFundingTxLabels(value: boolean): void;
+
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): ListStaticAddressDepositsRequest.AsObject;
   static toObject(includeInstance: boolean, msg: ListStaticAddressDepositsRequest): ListStaticAddressDepositsRequest.AsObject;
@@ -2093,6 +2160,7 @@ export namespace ListStaticAddressDepositsRequest {
   export type AsObject = {
     stateFilter: DepositStateMap[keyof DepositStateMap],
     outpointsList: Array<string>,
+    skipFundingTxLabels: boolean,
   }
 }
 
@@ -2298,6 +2366,15 @@ export class Deposit extends jspb.Message {
   getCostOnchainStatus(): OnchainCostStatusMap[keyof OnchainCostStatusMap];
   setCostOnchainStatus(value: OnchainCostStatusMap[keyof OnchainCostStatusMap]): void;
 
+  getStaticAddress(): string;
+  setStaticAddress(value: string): void;
+
+  getAddressLabel(): string;
+  setAddressLabel(value: string): void;
+
+  getFundingTxLabel(): string;
+  setFundingTxLabel(value: string): void;
+
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): Deposit.AsObject;
   static toObject(includeInstance: boolean, msg: Deposit): Deposit.AsObject;
@@ -2319,6 +2396,9 @@ export namespace Deposit {
     swapHash: Uint8Array | string,
     costOnchain: string,
     costOnchainStatus: OnchainCostStatusMap[keyof OnchainCostStatusMap],
+    staticAddress: string,
+    addressLabel: string,
+    fundingTxLabel: string,
   }
 }
 
@@ -2778,6 +2858,124 @@ export namespace CooperativeSweep {
   }
 }
 
+export class ListStaticAddressesRequest extends jspb.Message {
+  clearLabelsList(): void;
+  getLabelsList(): Array<string>;
+  setLabelsList(value: Array<string>): void;
+  addLabels(value: string, index?: number): string;
+
+  getIncludeDeposits(): boolean;
+  setIncludeDeposits(value: boolean): void;
+
+  getStateFilter(): DepositStateMap[keyof DepositStateMap];
+  setStateFilter(value: DepositStateMap[keyof DepositStateMap]): void;
+
+  getAfterId(): number;
+  setAfterId(value: number): void;
+
+  getPageSize(): number;
+  setPageSize(value: number): void;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): ListStaticAddressesRequest.AsObject;
+  static toObject(includeInstance: boolean, msg: ListStaticAddressesRequest): ListStaticAddressesRequest.AsObject;
+  static extensions: {[key: number]: jspb.ExtensionFieldInfo<jspb.Message>};
+  static extensionsBinary: {[key: number]: jspb.ExtensionFieldBinaryInfo<jspb.Message>};
+  static serializeBinaryToWriter(message: ListStaticAddressesRequest, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): ListStaticAddressesRequest;
+  static deserializeBinaryFromReader(message: ListStaticAddressesRequest, reader: jspb.BinaryReader): ListStaticAddressesRequest;
+}
+
+export namespace ListStaticAddressesRequest {
+  export type AsObject = {
+    labelsList: Array<string>,
+    includeDeposits: boolean,
+    stateFilter: DepositStateMap[keyof DepositStateMap],
+    afterId: number,
+    pageSize: number,
+  }
+}
+
+export class StaticAddressInfo extends jspb.Message {
+  getStaticAddress(): string;
+  setStaticAddress(value: string): void;
+
+  getAddressLabel(): string;
+  setAddressLabel(value: string): void;
+
+  getType(): StaticAddressTypeMap[keyof StaticAddressTypeMap];
+  setType(value: StaticAddressTypeMap[keyof StaticAddressTypeMap]): void;
+
+  getKeyFamily(): number;
+  setKeyFamily(value: number): void;
+
+  getKeyIndex(): number;
+  setKeyIndex(value: number): void;
+
+  getExpiry(): number;
+  setExpiry(value: number): void;
+
+  getInitiationHeight(): number;
+  setInitiationHeight(value: number): void;
+
+  getProtocolVersion(): number;
+  setProtocolVersion(value: number): void;
+
+  clearDepositsList(): void;
+  getDepositsList(): Array<Deposit>;
+  setDepositsList(value: Array<Deposit>): void;
+  addDeposits(value?: Deposit, index?: number): Deposit;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): StaticAddressInfo.AsObject;
+  static toObject(includeInstance: boolean, msg: StaticAddressInfo): StaticAddressInfo.AsObject;
+  static extensions: {[key: number]: jspb.ExtensionFieldInfo<jspb.Message>};
+  static extensionsBinary: {[key: number]: jspb.ExtensionFieldBinaryInfo<jspb.Message>};
+  static serializeBinaryToWriter(message: StaticAddressInfo, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): StaticAddressInfo;
+  static deserializeBinaryFromReader(message: StaticAddressInfo, reader: jspb.BinaryReader): StaticAddressInfo;
+}
+
+export namespace StaticAddressInfo {
+  export type AsObject = {
+    staticAddress: string,
+    addressLabel: string,
+    type: StaticAddressTypeMap[keyof StaticAddressTypeMap],
+    keyFamily: number,
+    keyIndex: number,
+    expiry: number,
+    initiationHeight: number,
+    protocolVersion: number,
+    depositsList: Array<Deposit.AsObject>,
+  }
+}
+
+export class ListStaticAddressesResponse extends jspb.Message {
+  clearAddressesList(): void;
+  getAddressesList(): Array<StaticAddressInfo>;
+  setAddressesList(value: Array<StaticAddressInfo>): void;
+  addAddresses(value?: StaticAddressInfo, index?: number): StaticAddressInfo;
+
+  getNextAfterId(): number;
+  setNextAfterId(value: number): void;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): ListStaticAddressesResponse.AsObject;
+  static toObject(includeInstance: boolean, msg: ListStaticAddressesResponse): ListStaticAddressesResponse.AsObject;
+  static extensions: {[key: number]: jspb.ExtensionFieldInfo<jspb.Message>};
+  static extensionsBinary: {[key: number]: jspb.ExtensionFieldBinaryInfo<jspb.Message>};
+  static serializeBinaryToWriter(message: ListStaticAddressesResponse, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): ListStaticAddressesResponse;
+  static deserializeBinaryFromReader(message: ListStaticAddressesResponse, reader: jspb.BinaryReader): ListStaticAddressesResponse;
+}
+
+export namespace ListStaticAddressesResponse {
+  export type AsObject = {
+    addressesList: Array<StaticAddressInfo.AsObject>,
+    nextAfterId: number,
+  }
+}
+
 export interface AddressTypeMap {
   ADDRESS_TYPE_UNKNOWN: 0;
   TAPROOT_PUBKEY: 1;
@@ -2850,6 +3048,10 @@ export interface AutoReasonMap {
   AUTO_REASON_FEE_INSUFFICIENT: 13;
   AUTO_REASON_STATIC_LOOP_IN_NO_CANDIDATE: 14;
   AUTO_REASON_CUSTOM_CHANNEL_DATA: 15;
+  AUTO_REASON_BELOW_MINIMUM: 16;
+  AUTO_REASON_NO_ELIGIBLE_CHANNEL: 17;
+  AUTO_REASON_CHANNEL_INACTIVE: 18;
+  AUTO_REASON_PEER_EXCLUDED: 19;
 }
 
 export const AutoReason: AutoReasonMap;
@@ -2897,4 +3099,13 @@ export interface StaticAddressLoopInSwapStateMap {
 }
 
 export const StaticAddressLoopInSwapState: StaticAddressLoopInSwapStateMap;
+
+export interface StaticAddressTypeMap {
+  STATIC_ADDRESS_TYPE_UNKNOWN: 0;
+  STATIC_ADDRESS_TYPE_LEGACY: 1;
+  STATIC_ADDRESS_TYPE_RECEIVE: 2;
+  STATIC_ADDRESS_TYPE_CHANGE: 3;
+}
+
+export const StaticAddressType: StaticAddressTypeMap;
 
