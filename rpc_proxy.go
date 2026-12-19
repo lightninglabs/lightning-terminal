@@ -553,7 +553,23 @@ func (p *rpcProxy) StreamServerInterceptor(srv interface{},
 		return err
 	}
 
+	// Make sure that lnd's SERVER_ACTIVE state is only reported to the
+	// client once litd is ready to proxy calls to lnd.
+	ss = newStateStream(info.FullMethod, ss, p.isLndReady)
+
 	return handler(srv, ss)
+}
+
+// isLndReady returns true once litd is ready to proxy calls to lnd.
+func (p *rpcProxy) isLndReady() bool {
+	// We pass an empty URI so that the override that allows the State
+	// and WalletUnlocker calls before lnd is fully started is not used.
+	ready, _, err := p.statusMgr.IsSystemReady(subservers.LND, "")
+	if err != nil {
+		return false
+	}
+
+	return ready
 }
 
 // convertBasicAuth tries to convert the HTTP authorization header into a
