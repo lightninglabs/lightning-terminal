@@ -915,6 +915,16 @@ func migrateActionsToSQL(ctx context.Context, kvStore *bbolt.DB,
 			err)
 	}
 
+	// Count the actions up front, so that we can log the progress of the
+	// migration. This only iterates over the keys of the actions index,
+	// which is cheap compared to migrating the actions.
+	totalCount, err := countActions(kvStore)
+	if err != nil {
+		return fmt.Errorf("counting actions failed: %w", err)
+	}
+
+	log.Infof("Found %d actions to migrate from KV to SQL", totalCount)
+
 	// migCount tracks the number of actions than have been migrated.
 	migCount := 0
 
@@ -1012,8 +1022,9 @@ func migrateActionsToSQL(ctx context.Context, kvStore *bbolt.DB,
 
 			migCount++
 			if migCount%migrationProgressLogInterval == 0 {
-				log.Infof("Migrated %d actions from KV to SQL",
-					migCount)
+				log.Infof("Migrated %d/%d actions from KV to "+
+					"SQL (%.1f%%)", migCount, totalCount,
+					progressPercent(migCount, totalCount))
 			}
 
 			return nil
@@ -1026,6 +1037,46 @@ func migrateActionsToSQL(ctx context.Context, kvStore *bbolt.DB,
 	log.Infof("Finished migration of %d actions from KV to SQL.", migCount)
 
 	return nil
+}
+
+// countActions returns the number of actions in the KV actions store. Only the
+// keys of the actions index are iterated over, the actions themselves are not
+// read.
+func countActions(kvStore *bbolt.DB) (int, error) {
+	var count int
+	err := kvStore.View(func(tx *bbolt.Tx) error {
+		count = 0
+
+		actionsBucket := tx.Bucket(actionsBucketKey)
+		if actionsBucket == nil {
+			return fmt.Errorf("actions bucket not found")
+		}
+
+		actionsIndexBucket := actionsBucket.Bucket(actionsIndex)
+		if actionsIndexBucket == nil {
+			return fmt.Errorf("actions->actions-index bucket not " +
+				"found")
+		}
+
+		cursor := actionsIndexBucket.Cursor()
+		for k, _ := cursor.First(); k != nil; k, _ = cursor.Next() {
+			count++
+		}
+
+		return nil
+	})
+
+	return count, err
+}
+
+// progressPercent returns the given count as a percentage of the total. If the
+// total is zero, 100 is returned.
+func progressPercent(count, total int) float64 {
+	if total == 0 {
+		return 100
+	}
+
+	return float64(count) / float64(total) * 100
 }
 
 // migrateActionToSQL migrates a single action to the SQL database, and
