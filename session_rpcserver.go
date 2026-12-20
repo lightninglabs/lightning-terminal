@@ -6,7 +6,6 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"math"
 	"strings"
 	"sync"
 	"time"
@@ -33,6 +32,27 @@ import (
 	"gopkg.in/macaroon-bakery.v2/bakery/checkers"
 	"gopkg.in/macaroon.v2"
 )
+
+// maxSessionExpiryUnix is the latest expiry timestamp (seconds) that session
+// storage can persist using sqldb.MaxValidSQLTime.
+var maxSessionExpiryUnix = uint64(sqldb.MaxValidSQLTime.Unix())
+
+// parseSessionExpiryTimestamp validates a requested session expiry timestamp
+// and returns the corresponding time.
+func parseSessionExpiryTimestamp(seconds uint64) (time.Time, error) {
+	if seconds > maxSessionExpiryUnix {
+		return time.Time{}, fmt.Errorf("expiry timestamp %d is beyond "+
+			"the maximum supported time %d", seconds,
+			maxSessionExpiryUnix)
+	}
+
+	expiry := time.Unix(int64(seconds), 0)
+	if time.Now().After(expiry) {
+		return time.Time{}, fmt.Errorf("expiry must be in the future")
+	}
+
+	return expiry, nil
+}
 
 // readOnlyAction defines the keyword that a permission action should be set to
 // when the entity is set to "uri" in order to activate the special case that
@@ -282,19 +302,11 @@ func (s *sessionRpcServer) stop() error {
 func (s *sessionRpcServer) AddSession(ctx context.Context,
 	req *litrpc.AddSessionRequest) (*litrpc.AddSessionResponse, error) {
 
-	if req.ExpiryTimestampSeconds > uint64(math.MaxInt64) {
-		return nil, fmt.Errorf("expiry timestamp %d is not supported",
-			req.ExpiryTimestampSeconds)
-	}
-
-	expiry := time.Unix(int64(req.ExpiryTimestampSeconds), 0)
-	if expiry.After(sqldb.MaxValidSQLTime) {
-		return nil, fmt.Errorf("expiry timestamp %d is beyond the "+
-			"maximum supported time %v",
-			req.ExpiryTimestampSeconds, sqldb.MaxValidSQLTime)
-	}
-	if time.Now().After(expiry) {
-		return nil, fmt.Errorf("expiry must be in the future")
+	expiry, err := parseSessionExpiryTimestamp(
+		req.ExpiryTimestampSeconds,
+	)
+	if err != nil {
+		return nil, err
 	}
 
 	typ, err := unmarshalRPCType(req.SessionType)
@@ -910,19 +922,11 @@ func (s *sessionRpcServer) AddAutopilotSession(ctx context.Context,
 		return nil, fmt.Errorf("must include at least one feature")
 	}
 
-	if req.ExpiryTimestampSeconds > uint64(math.MaxInt64) {
-		return nil, fmt.Errorf("expiry timestamp %d is not supported",
-			req.ExpiryTimestampSeconds)
-	}
-
-	expiry := time.Unix(int64(req.ExpiryTimestampSeconds), 0)
-	if expiry.After(sqldb.MaxValidSQLTime) {
-		return nil, fmt.Errorf("expiry timestamp %d is beyond the "+
-			"maximum supported time %v",
-			req.ExpiryTimestampSeconds, sqldb.MaxValidSQLTime)
-	}
-	if time.Now().After(expiry) {
-		return nil, fmt.Errorf("expiry must be in the future")
+	expiry, err := parseSessionExpiryTimestamp(
+		req.ExpiryTimestampSeconds,
+	)
+	if err != nil {
+		return nil, err
 	}
 
 	// If the privacy mapper is being used for this session, then we need
