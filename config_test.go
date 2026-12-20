@@ -4,6 +4,7 @@ import (
 	"database/sql"
 	"os"
 	"path/filepath"
+	"runtime"
 	"testing"
 	"time"
 
@@ -234,4 +235,52 @@ func TestBuildTLSConfigForHttp2RenewsExpiredAutogenCert(t *testing.T) {
 			require.True(t, after.NotAfter.After(time.Now()))
 		})
 	}
+}
+
+// TestBuildTLSConfigForHttp2RenewalReadOnlyKey verifies that a failed
+// regeneration because tls.key is read-only does not destroy the existing pair
+// or prevent later startups.
+func TestBuildTLSConfigForHttp2RenewalReadOnlyKey(t *testing.T) {
+	if runtime.GOOS == "windows" {
+		t.Skip("read-only key permissions differ on Windows")
+	}
+
+	t.Parallel()
+
+	litDir := t.TempDir()
+	cfg := &Config{
+		TLSCertPath: filepath.Join(litDir, DefaultTLSCertFilename),
+		TLSKeyPath:  filepath.Join(litDir, DefaultTLSKeyFilename),
+	}
+
+	certBytes, keyBytes, err := cert.GenCertPair(
+		defaultSelfSignedCertOrganization, nil, nil, false,
+		-time.Hour,
+	)
+	require.NoError(t, err)
+	require.NoError(t, cert.WriteCertPair(
+		cfg.TLSCertPath, cfg.TLSKeyPath, certBytes, keyBytes,
+	))
+
+	_, before, err := cert.LoadCert(cfg.TLSCertPath, cfg.TLSKeyPath)
+	require.NoError(t, err)
+
+	require.NoError(t, os.Chmod(cfg.TLSKeyPath, 0o400))
+
+	_, err = buildTLSConfigForHttp2(cfg)
+	require.NoError(t, err)
+
+	_, afterFirst, err := cert.LoadCert(cfg.TLSCertPath, cfg.TLSKeyPath)
+	require.NoError(t, err)
+	require.Equal(t, before.SerialNumber, afterFirst.SerialNumber)
+
+	require.NoError(t, os.Chmod(cfg.TLSKeyPath, 0o600))
+
+	_, err = buildTLSConfigForHttp2(cfg)
+	require.NoError(t, err)
+
+	_, afterSecond, err := cert.LoadCert(cfg.TLSCertPath, cfg.TLSKeyPath)
+	require.NoError(t, err)
+	require.NotEqual(t, before.SerialNumber, afterSecond.SerialNumber)
+	require.True(t, afterSecond.NotAfter.After(time.Now()))
 }
