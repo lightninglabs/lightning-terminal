@@ -17,7 +17,14 @@ type Baker func(ctx context.Context, rootKeyID uint64,
 
 // RootKeyIDFromMacaroon extracts the root key ID of the passed macaroon.
 func RootKeyIDFromMacaroon(mac *macaroon.Macaroon) (uint64, error) {
+	if mac == nil {
+		return 0, fmt.Errorf("macaroon is nil")
+	}
+
 	rawID := mac.Id()
+	if len(rawID) == 0 {
+		return 0, fmt.Errorf("mac id is empty")
+	}
 	if rawID[0] != byte(bakery.LatestVersion) {
 		return 0, fmt.Errorf("mac id is not on the latest version")
 	}
