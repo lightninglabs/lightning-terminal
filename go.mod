@@ -37,8 +37,8 @@ require (
 	github.com/lightninglabs/pool v0.7.4-beta
 	github.com/lightninglabs/pool/auctioneerrpc v1.1.3
 	github.com/lightninglabs/pool/poolrpc v1.0.1
-	github.com/lightninglabs/taproot-assets v0.9.0
-	github.com/lightninglabs/taproot-assets/taprpc v1.4.0
+	github.com/lightninglabs/taproot-assets v0.9.2
+	github.com/lightninglabs/taproot-assets/taprpc v1.4.1
 	github.com/lightningnetwork/lnd v0.22.0-beta
 	github.com/lightningnetwork/lnd/cert v1.3.0
 	github.com/lightningnetwork/lnd/clock v1.2.0

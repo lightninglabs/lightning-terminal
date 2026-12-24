@@ -7,7 +7,7 @@ require (
 	github.com/lightninglabs/faraday/frdrpc v1.0.3
 	github.com/lightninglabs/loop/looprpc v1.0.20
 	github.com/lightninglabs/pool/poolrpc v1.0.1
-	github.com/lightninglabs/taproot-assets/taprpc v1.4.0
+	github.com/lightninglabs/taproot-assets/taprpc v1.4.1
 	github.com/lightningnetwork/lnd v0.22.0-beta
 	google.golang.org/grpc v1.83.2
 	google.golang.org/protobuf v1.36.11

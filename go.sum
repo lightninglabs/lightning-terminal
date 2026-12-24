@@ -1099,10 +1099,10 @@ github.com/lightninglabs/pool/poolrpc v1.0.1 h1:XbNx28TYwEj/PVsnnF9TnveVCMCYfS1v
 github.com/lightninglabs/pool/poolrpc v1.0.1/go.mod h1:836icifg/SBnZbiae0v3jeRRzCrT6LWo32SqCS/JiGk=
 github.com/lightninglabs/protobuf-go-hex-display v1.36.11-hex-display h1:fjePiMfYbg3KodAiSXwkpGZpYdPeNd9VnggJWiY6AaY=
 github.com/lightninglabs/protobuf-go-hex-display v1.36.11-hex-display/go.mod h1:HTf+CrKn2C3g5S8VImy6tdcUvCska2kB7j23XfzDpco=
-github.com/lightninglabs/taproot-assets v0.9.0 h1:EOrvaZvbhb34mtpOGxT9Uf2P0UPj/0+C1sQF7bNLhxc=
-github.com/lightninglabs/taproot-assets v0.9.0/go.mod h1:cAV/g1lK8AduPhXWCS5nBE+2nCbReBAtTNstClNASoI=
-github.com/lightninglabs/taproot-assets/taprpc v1.4.0 h1:4wdKSLjDA7GXFi26gAnqQFkAceSVB12QUz1TJutGURg=
-github.com/lightninglabs/taproot-assets/taprpc v1.4.0/go.mod h1:WrjI0MBP2++o5Pv7XXZo2dR5fUAq9qFjfzZCxSAzJVk=
+github.com/lightninglabs/taproot-assets v0.9.2 h1:Khmb6drGK5f0IyBH51xvjm8bmY3tvpjfJjBfLat+iFI=
+github.com/lightninglabs/taproot-assets v0.9.2/go.mod h1:1Kz39LjETrsuwBJHjNbcRdqgpnEZsvPK42c3vsvVwpI=
+github.com/lightninglabs/taproot-assets/taprpc v1.4.1 h1:yavaKCG4HEjHc21O4mSSEYgkQ8Cjahf+WmNAqNe6OrQ=
+github.com/lightninglabs/taproot-assets/taprpc v1.4.1/go.mod h1:WrjI0MBP2++o5Pv7XXZo2dR5fUAq9qFjfzZCxSAzJVk=
 github.com/lightningnetwork/lightning-onion v1.4.1 h1:ZMN73r9EBhNgBPiU2guyjjYIMacfrx9t2GAx2l7Sdjc=
 github.com/lightningnetwork/lightning-onion v1.4.1/go.mod h1:YDPkvVTVQ6FBBE6Yj93tDd7zA3iTSrryi9xq46i7bKE=
 github.com/lightningnetwork/lnd v0.22.0-beta h1:QnPM0JOEqK5mWNGcwXVymFoaayX6od1+9/CdK3cA40w=
