@@ -119,3 +119,103 @@ export namespace GetInfoResponse {
   }
 }
 
+export class ReconcileRequest extends jspb.Message {
+  clearSubsystemsList(): void;
+  getSubsystemsList(): Array<string>;
+  setSubsystemsList(value: Array<string>): void;
+  addSubsystems(value: string, index?: number): string;
+
+  getApply(): boolean;
+  setApply(value: boolean): void;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): ReconcileRequest.AsObject;
+  static toObject(includeInstance: boolean, msg: ReconcileRequest): ReconcileRequest.AsObject;
+  static extensions: {[key: number]: jspb.ExtensionFieldInfo<jspb.Message>};
+  static extensionsBinary: {[key: number]: jspb.ExtensionFieldBinaryInfo<jspb.Message>};
+  static serializeBinaryToWriter(message: ReconcileRequest, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): ReconcileRequest;
+  static deserializeBinaryFromReader(message: ReconcileRequest, reader: jspb.BinaryReader): ReconcileRequest;
+}
+
+export namespace ReconcileRequest {
+  export type AsObject = {
+    subsystemsList: Array<string>,
+    apply: boolean,
+  }
+}
+
+export class ReconcileResponse extends jspb.Message {
+  clearFindingsList(): void;
+  getFindingsList(): Array<ReconcileFinding>;
+  setFindingsList(value: Array<ReconcileFinding>): void;
+  addFindings(value?: ReconcileFinding, index?: number): ReconcileFinding;
+
+  getApplied(): boolean;
+  setApplied(value: boolean): void;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): ReconcileResponse.AsObject;
+  static toObject(includeInstance: boolean, msg: ReconcileResponse): ReconcileResponse.AsObject;
+  static extensions: {[key: number]: jspb.ExtensionFieldInfo<jspb.Message>};
+  static extensionsBinary: {[key: number]: jspb.ExtensionFieldBinaryInfo<jspb.Message>};
+  static serializeBinaryToWriter(message: ReconcileResponse, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): ReconcileResponse;
+  static deserializeBinaryFromReader(message: ReconcileResponse, reader: jspb.BinaryReader): ReconcileResponse;
+}
+
+export namespace ReconcileResponse {
+  export type AsObject = {
+    findingsList: Array<ReconcileFinding.AsObject>,
+    applied: boolean,
+  }
+}
+
+export class ReconcileFinding extends jspb.Message {
+  getSubsystem(): string;
+  setSubsystem(value: string): void;
+
+  getKind(): string;
+  setKind(value: string): void;
+
+  getId(): string;
+  setId(value: string): void;
+
+  getDescription(): string;
+  setDescription(value: string): void;
+
+  getCount(): string;
+  setCount(value: string): void;
+
+  getRepairable(): boolean;
+  setRepairable(value: boolean): void;
+
+  getRepaired(): boolean;
+  setRepaired(value: boolean): void;
+
+  getRepairError(): string;
+  setRepairError(value: string): void;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): ReconcileFinding.AsObject;
+  static toObject(includeInstance: boolean, msg: ReconcileFinding): ReconcileFinding.AsObject;
+  static extensions: {[key: number]: jspb.ExtensionFieldInfo<jspb.Message>};
+  static extensionsBinary: {[key: number]: jspb.ExtensionFieldBinaryInfo<jspb.Message>};
+  static serializeBinaryToWriter(message: ReconcileFinding, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): ReconcileFinding;
+  static deserializeBinaryFromReader(message: ReconcileFinding, reader: jspb.BinaryReader): ReconcileFinding;
+}
+
+export namespace ReconcileFinding {
+  export type AsObject = {
+    subsystem: string,
+    kind: string,
+    id: string,
+    description: string,
+    count: string,
+    repairable: boolean,
+    repaired: boolean,
+    repairError: string,
+  }
+}
+

@@ -88,6 +88,19 @@ var (
 			Entity: "supermacaroon",
 			Action: "write",
 		}},
+		"/litrpc.Proxy/Reconcile": {{
+			Entity: "sessions",
+			Action: "write",
+		}, {
+			Entity: "account",
+			Action: "write",
+		}, {
+			Entity: "actions",
+			Action: "write",
+		}, {
+			Entity: "macaroon",
+			Action: "write",
+		}},
 	}
 
 	// whiteListedLNDMethods is a map of all lnd RPC methods that don't

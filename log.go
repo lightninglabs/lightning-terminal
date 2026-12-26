@@ -11,6 +11,7 @@ import (
 	"github.com/lightninglabs/lightning-terminal/db/migsets"
 	"github.com/lightninglabs/lightning-terminal/firewall"
 	"github.com/lightninglabs/lightning-terminal/firewalldb"
+	"github.com/lightninglabs/lightning-terminal/reconcile"
 	mid "github.com/lightninglabs/lightning-terminal/rpcmiddleware"
 	"github.com/lightninglabs/lightning-terminal/rules"
 	"github.com/lightninglabs/lightning-terminal/session"
@@ -95,6 +96,9 @@ func SetupLoggers(root *build.SubLoggerManager, intercept signal.Interceptor) {
 	lnd.AddSubLogger(root, db.Subsystem, intercept, db.UseLogger)
 	lnd.AddSubLogger(root, sqldb.Subsystem, intercept, sqldb.UseLogger)
 	lnd.AddSubLogger(root, migsets.Subsystem, intercept, migsets.UseLogger)
+	lnd.AddSubLogger(
+		root, reconcile.Subsystem, intercept, reconcile.UseLogger,
+	)
 
 	// Add daemon loggers to lnd's root logger.
 	faraday.SetupLoggers(root, intercept)

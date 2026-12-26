@@ -29,6 +29,7 @@ import (
 	litmac "github.com/lightninglabs/lightning-terminal/macaroons"
 	"github.com/lightninglabs/lightning-terminal/perms"
 	"github.com/lightninglabs/lightning-terminal/queue"
+	"github.com/lightninglabs/lightning-terminal/reconcile"
 	mid "github.com/lightninglabs/lightning-terminal/rpcmiddleware"
 	"github.com/lightninglabs/lightning-terminal/rules"
 	"github.com/lightninglabs/lightning-terminal/session"
@@ -250,6 +251,9 @@ type LightningTerminal struct {
 
 	stores *stores
 
+	// startTime is the time at which litd was started.
+	startTime time.Time
+
 	restHandler http.Handler
 	restCancel  func()
 }
@@ -469,6 +473,8 @@ func (g *LightningTerminal) Run(ctx context.Context) error {
 // returned.
 func (g *LightningTerminal) start(ctx context.Context) error {
 	var err error
+
+	g.startTime = time.Now()
 
 	accountServiceErrCallback := func(err error) {
 		g.statusMgr.SetErrored(subservers.ACCOUNTS, err.Error())
@@ -887,6 +893,12 @@ func (g *LightningTerminal) start(ctx context.Context) error {
 		return fmt.Errorf("could not start litd sub-servers: %v", err)
 	}
 
+	// Now that all of litd's internal sub-servers have started, litd's
+	// state can be reconciled with lnd's state.
+	if err := g.setupReconciler(); err != nil {
+		return fmt.Errorf("could not set up reconciler: %w", err)
+	}
+
 	// Bake the super macaroon on startup if configured, now that all local
 	// and remote sub-servers have been started and active permissions are
 	// fully known.
@@ -1162,6 +1174,44 @@ func (g *LightningTerminal) startIntegratedServersBeforeChainSync(
 	g.subServerMgr.StartIntegratedServersBeforeChainSync(
 		g.basicClient, g.unsyncedLndClient, !g.cfg.statelessInitMode,
 	)
+
+	return nil
+}
+
+// setupReconciler creates the reconciler that is used by the Reconcile RPC.
+// The reconciler is only set up for the SQL database backends.
+func (g *LightningTerminal) setupReconciler() error {
+	if g.cfg.DatabaseBackend == DatabaseBackendBbolt {
+		return nil
+	}
+
+	actions, ok := g.stores.firewall.FirewallDBs.(reconcile.ActionStore)
+	if !ok {
+		return fmt.Errorf("unexpected firewall store type %T",
+			g.stores.firewall.FirewallDBs)
+	}
+
+	revokeSession := func(ctx context.Context,
+		sess *session.Session) error {
+
+		_, err := g.sessionRpcServer.RevokeSession(
+			ctx, &litrpc.RevokeSessionRequest{
+				LocalPublicKey: sess.LocalPublicKey.
+					SerializeCompressed(),
+			},
+		)
+
+		return err
+	}
+
+	g.rpcProxy.reconciler.Store(reconcile.New(&reconcile.Config{
+		Lnd:           g.basicClient,
+		Sessions:      g.stores.sessions,
+		Accounts:      g.stores.accounts,
+		Actions:       actions,
+		RevokeSession: revokeSession,
+		StartTime:     g.startTime,
+	}))
 
 	return nil
 }

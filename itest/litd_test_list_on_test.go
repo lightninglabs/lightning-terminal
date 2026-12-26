@@ -40,6 +40,10 @@ var allTestCases = []*testCase{
 		test: testLNCConcurrentNonLNDCalls,
 	},
 	{
+		name: "terminal reconcile",
+		test: testReconcile,
+	},
+	{
 		name: "faraday forwarding ability",
 		test: testFaradayForwardingAbility,
 	},

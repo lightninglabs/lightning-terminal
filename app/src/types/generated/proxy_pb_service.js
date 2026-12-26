@@ -37,6 +37,15 @@ Proxy.BakeSuperMacaroon = {
   responseType: proxy_pb.BakeSuperMacaroonResponse
 };
 
+Proxy.Reconcile = {
+  methodName: "Reconcile",
+  service: Proxy,
+  requestStream: false,
+  responseStream: false,
+  requestType: proxy_pb.ReconcileRequest,
+  responseType: proxy_pb.ReconcileResponse
+};
+
 export { Proxy };
 
 function ProxyClient(serviceHost, options) {
@@ -111,6 +120,37 @@ ProxyClient.prototype.bakeSuperMacaroon = function bakeSuperMacaroon(requestMess
     callback = arguments[1];
   }
   var client = grpc.unary(Proxy.BakeSuperMacaroon, {
+    request: requestMessage,
+    host: this.serviceHost,
+    metadata: metadata,
+    transport: this.options.transport,
+    debug: this.options.debug,
+    onEnd: function (response) {
+      if (callback) {
+        if (response.status !== grpc.Code.OK) {
+          var err = new Error(response.statusMessage);
+          err.code = response.status;
+          err.metadata = response.trailers;
+          callback(err, null);
+        } else {
+          callback(null, response.message);
+        }
+      }
+    }
+  });
+  return {
+    cancel: function () {
+      callback = null;
+      client.close();
+    }
+  };
+};
+
+ProxyClient.prototype.reconcile = function reconcile(requestMessage, metadata, callback) {
+  if (arguments.length === 2) {
+    callback = arguments[1];
+  }
+  var client = grpc.unary(Proxy.Reconcile, {
     request: requestMessage,
     host: this.serviceHost,
     metadata: metadata,

@@ -21,6 +21,7 @@ type Querier interface {
 	DeleteGroupKVStoreRecord(ctx context.Context, arg DeleteGroupKVStoreRecordParams) error
 	DeleteSession(ctx context.Context, id int64) error
 	DeleteSessionsWithState(ctx context.Context, state int16) error
+	FailStaleActions(ctx context.Context, arg FailStaleActionsParams) (int64, error)
 	GetAccount(ctx context.Context, id int64) (Account, error)
 	GetAccountByLabel(ctx context.Context, label sql.NullString) (Account, error)
 	GetAccountIDByAlias(ctx context.Context, alias int64) (int64, error)

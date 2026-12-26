@@ -287,6 +287,228 @@ func (x *GetInfoResponse) GetCommitHash() string {
 	return ""
 }
 
+type ReconcileRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The subsystems to check. Valid subsystems are "accounts", "sessions",
+	// "macaroons" and "firewall". All subsystems are checked if none are set.
+	Subsystems []string `protobuf:"bytes,1,rep,name=subsystems,proto3" json:"subsystems,omitempty"`
+	// Whether the repairable findings should be repaired. If false, the state
+	// is only checked and nothing is changed.
+	Apply         bool `protobuf:"varint,2,opt,name=apply,proto3" json:"apply,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReconcileRequest) Reset() {
+	*x = ReconcileRequest{}
+	mi := &file_proxy_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReconcileRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReconcileRequest) ProtoMessage() {}
+
+func (x *ReconcileRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proxy_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReconcileRequest.ProtoReflect.Descriptor instead.
+func (*ReconcileRequest) Descriptor() ([]byte, []int) {
+	return file_proxy_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *ReconcileRequest) GetSubsystems() []string {
+	if x != nil {
+		return x.Subsystems
+	}
+	return nil
+}
+
+func (x *ReconcileRequest) GetApply() bool {
+	if x != nil {
+		return x.Apply
+	}
+	return false
+}
+
+type ReconcileResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The state that was found to be out of sync.
+	Findings []*ReconcileFinding `protobuf:"bytes,1,rep,name=findings,proto3" json:"findings,omitempty"`
+	// Whether the repairable findings were repaired.
+	Applied       bool `protobuf:"varint,2,opt,name=applied,proto3" json:"applied,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReconcileResponse) Reset() {
+	*x = ReconcileResponse{}
+	mi := &file_proxy_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReconcileResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReconcileResponse) ProtoMessage() {}
+
+func (x *ReconcileResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_proxy_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReconcileResponse.ProtoReflect.Descriptor instead.
+func (*ReconcileResponse) Descriptor() ([]byte, []int) {
+	return file_proxy_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *ReconcileResponse) GetFindings() []*ReconcileFinding {
+	if x != nil {
+		return x.Findings
+	}
+	return nil
+}
+
+func (x *ReconcileResponse) GetApplied() bool {
+	if x != nil {
+		return x.Applied
+	}
+	return false
+}
+
+type ReconcileFinding struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The subsystem the finding belongs to.
+	Subsystem string `protobuf:"bytes,1,opt,name=subsystem,proto3" json:"subsystem,omitempty"`
+	// The kind of the finding, for example "root_key_missing" or
+	// "stale_root_key".
+	Kind string `protobuf:"bytes,2,opt,name=kind,proto3" json:"kind,omitempty"`
+	// The ID of the affected object, for example a session's local public key,
+	// an account ID or a macaroon root key ID. Empty for findings that cover
+	// multiple objects.
+	Id string `protobuf:"bytes,3,opt,name=id,proto3" json:"id,omitempty"`
+	// A human-readable description of the finding.
+	Description string `protobuf:"bytes,4,opt,name=description,proto3" json:"description,omitempty"`
+	// The number of affected objects for findings that cover multiple
+	// objects.
+	Count uint64 `protobuf:"varint,5,opt,name=count,proto3" json:"count,omitempty"`
+	// Whether the finding is repaired if apply is set.
+	Repairable bool `protobuf:"varint,6,opt,name=repairable,proto3" json:"repairable,omitempty"`
+	// Whether the finding was repaired.
+	Repaired bool `protobuf:"varint,7,opt,name=repaired,proto3" json:"repaired,omitempty"`
+	// The error that occurred when the finding was repaired, if any.
+	RepairError   string `protobuf:"bytes,8,opt,name=repair_error,json=repairError,proto3" json:"repair_error,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReconcileFinding) Reset() {
+	*x = ReconcileFinding{}
+	mi := &file_proxy_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReconcileFinding) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReconcileFinding) ProtoMessage() {}
+
+func (x *ReconcileFinding) ProtoReflect() protoreflect.Message {
+	mi := &file_proxy_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReconcileFinding.ProtoReflect.Descriptor instead.
+func (*ReconcileFinding) Descriptor() ([]byte, []int) {
+	return file_proxy_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *ReconcileFinding) GetSubsystem() string {
+	if x != nil {
+		return x.Subsystem
+	}
+	return ""
+}
+
+func (x *ReconcileFinding) GetKind() string {
+	if x != nil {
+		return x.Kind
+	}
+	return ""
+}
+
+func (x *ReconcileFinding) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *ReconcileFinding) GetDescription() string {
+	if x != nil {
+		return x.Description
+	}
+	return ""
+}
+
+func (x *ReconcileFinding) GetCount() uint64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *ReconcileFinding) GetRepairable() bool {
+	if x != nil {
+		return x.Repairable
+	}
+	return false
+}
+
+func (x *ReconcileFinding) GetRepaired() bool {
+	if x != nil {
+		return x.Repaired
+	}
+	return false
+}
+
+func (x *ReconcileFinding) GetRepairError() string {
+	if x != nil {
+		return x.RepairError
+	}
+	return ""
+}
+
 var File_proxy_proto protoreflect.FileDescriptor
 
 const file_proxy_proto_rawDesc = "" +
@@ -303,12 +525,32 @@ const file_proxy_proto_rawDesc = "" +
 	"\x0fGetInfoResponse\x12\x18\n" +
 	"\aversion\x18\x01 \x01(\tR\aversion\x12\x1f\n" +
 	"\vcommit_hash\x18\x02 \x01(\tR\n" +
-	"commitHash2\xe2\x01\n" +
+	"commitHash\"H\n" +
+	"\x10ReconcileRequest\x12\x1e\n" +
+	"\n" +
+	"subsystems\x18\x01 \x03(\tR\n" +
+	"subsystems\x12\x14\n" +
+	"\x05apply\x18\x02 \x01(\bR\x05apply\"c\n" +
+	"\x11ReconcileResponse\x124\n" +
+	"\bfindings\x18\x01 \x03(\v2\x18.litrpc.ReconcileFindingR\bfindings\x12\x18\n" +
+	"\aapplied\x18\x02 \x01(\bR\aapplied\"\xeb\x01\n" +
+	"\x10ReconcileFinding\x12\x1c\n" +
+	"\tsubsystem\x18\x01 \x01(\tR\tsubsystem\x12\x12\n" +
+	"\x04kind\x18\x02 \x01(\tR\x04kind\x12\x0e\n" +
+	"\x02id\x18\x03 \x01(\tR\x02id\x12 \n" +
+	"\vdescription\x18\x04 \x01(\tR\vdescription\x12\x14\n" +
+	"\x05count\x18\x05 \x01(\x04R\x05count\x12\x1e\n" +
+	"\n" +
+	"repairable\x18\x06 \x01(\bR\n" +
+	"repairable\x12\x1a\n" +
+	"\brepaired\x18\a \x01(\bR\brepaired\x12!\n" +
+	"\frepair_error\x18\b \x01(\tR\vrepairError2\xa4\x02\n" +
 	"\x05Proxy\x12:\n" +
 	"\aGetInfo\x12\x16.litrpc.GetInfoRequest\x1a\x17.litrpc.GetInfoResponse\x12C\n" +
 	"\n" +
 	"StopDaemon\x12\x19.litrpc.StopDaemonRequest\x1a\x1a.litrpc.StopDaemonResponse\x12X\n" +
-	"\x11BakeSuperMacaroon\x12 .litrpc.BakeSuperMacaroonRequest\x1a!.litrpc.BakeSuperMacaroonResponseB4Z2github.com/lightninglabs/lightning-terminal/litrpcb\x06proto3"
+	"\x11BakeSuperMacaroon\x12 .litrpc.BakeSuperMacaroonRequest\x1a!.litrpc.BakeSuperMacaroonResponse\x12@\n" +
+	"\tReconcile\x12\x18.litrpc.ReconcileRequest\x1a\x19.litrpc.ReconcileResponseB4Z2github.com/lightninglabs/lightning-terminal/litrpcb\x06proto3"
 
 var (
 	file_proxy_proto_rawDescOnce sync.Once
@@ -322,7 +564,7 @@ func file_proxy_proto_rawDescGZIP() []byte {
 	return file_proxy_proto_rawDescData
 }
 
-var file_proxy_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
+var file_proxy_proto_msgTypes = make([]protoimpl.MessageInfo, 9)
 var file_proxy_proto_goTypes = []any{
 	(*BakeSuperMacaroonRequest)(nil),  // 0: litrpc.BakeSuperMacaroonRequest
 	(*BakeSuperMacaroonResponse)(nil), // 1: litrpc.BakeSuperMacaroonResponse
@@ -330,19 +572,25 @@ var file_proxy_proto_goTypes = []any{
 	(*StopDaemonResponse)(nil),        // 3: litrpc.StopDaemonResponse
 	(*GetInfoRequest)(nil),            // 4: litrpc.GetInfoRequest
 	(*GetInfoResponse)(nil),           // 5: litrpc.GetInfoResponse
+	(*ReconcileRequest)(nil),          // 6: litrpc.ReconcileRequest
+	(*ReconcileResponse)(nil),         // 7: litrpc.ReconcileResponse
+	(*ReconcileFinding)(nil),          // 8: litrpc.ReconcileFinding
 }
 var file_proxy_proto_depIdxs = []int32{
-	4, // 0: litrpc.Proxy.GetInfo:input_type -> litrpc.GetInfoRequest
-	2, // 1: litrpc.Proxy.StopDaemon:input_type -> litrpc.StopDaemonRequest
-	0, // 2: litrpc.Proxy.BakeSuperMacaroon:input_type -> litrpc.BakeSuperMacaroonRequest
-	5, // 3: litrpc.Proxy.GetInfo:output_type -> litrpc.GetInfoResponse
-	3, // 4: litrpc.Proxy.StopDaemon:output_type -> litrpc.StopDaemonResponse
-	1, // 5: litrpc.Proxy.BakeSuperMacaroon:output_type -> litrpc.BakeSuperMacaroonResponse
-	3, // [3:6] is the sub-list for method output_type
-	0, // [0:3] is the sub-list for method input_type
-	0, // [0:0] is the sub-list for extension type_name
-	0, // [0:0] is the sub-list for extension extendee
-	0, // [0:0] is the sub-list for field type_name
+	8, // 0: litrpc.ReconcileResponse.findings:type_name -> litrpc.ReconcileFinding
+	4, // 1: litrpc.Proxy.GetInfo:input_type -> litrpc.GetInfoRequest
+	2, // 2: litrpc.Proxy.StopDaemon:input_type -> litrpc.StopDaemonRequest
+	0, // 3: litrpc.Proxy.BakeSuperMacaroon:input_type -> litrpc.BakeSuperMacaroonRequest
+	6, // 4: litrpc.Proxy.Reconcile:input_type -> litrpc.ReconcileRequest
+	5, // 5: litrpc.Proxy.GetInfo:output_type -> litrpc.GetInfoResponse
+	3, // 6: litrpc.Proxy.StopDaemon:output_type -> litrpc.StopDaemonResponse
+	1, // 7: litrpc.Proxy.BakeSuperMacaroon:output_type -> litrpc.BakeSuperMacaroonResponse
+	7, // 8: litrpc.Proxy.Reconcile:output_type -> litrpc.ReconcileResponse
+	5, // [5:9] is the sub-list for method output_type
+	1, // [1:5] is the sub-list for method input_type
+	1, // [1:1] is the sub-list for extension type_name
+	1, // [1:1] is the sub-list for extension extendee
+	0, // [0:1] is the sub-list for field type_name
 }
 
 func init() { file_proxy_proto_init() }
@@ -356,7 +604,7 @@ func file_proxy_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_proxy_proto_rawDesc), len(file_proxy_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   6,
+			NumMessages:   9,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

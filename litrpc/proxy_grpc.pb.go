@@ -29,6 +29,13 @@ type ProxyClient interface {
 	// BakeSuperMacaroon bakes a new macaroon that includes permissions for
 	// all the active daemons that LiT is connected to.
 	BakeSuperMacaroon(ctx context.Context, in *BakeSuperMacaroonRequest, opts ...grpc.CallOption) (*BakeSuperMacaroonResponse, error)
+	// litcli: `reconcile`
+	// Reconcile checks litd's state against the state of the connected lnd
+	// node and reports the state that is out of sync, for example sessions and
+	// accounts whose macaroon root key no longer exists in lnd. If apply is set,
+	// the findings that can be repaired safely are repaired. This is only
+	// supported for the SQL database backends.
+	Reconcile(ctx context.Context, in *ReconcileRequest, opts ...grpc.CallOption) (*ReconcileResponse, error)
 }
 
 type proxyClient struct {
@@ -66,6 +73,15 @@ func (c *proxyClient) BakeSuperMacaroon(ctx context.Context, in *BakeSuperMacaro
 	return out, nil
 }
 
+func (c *proxyClient) Reconcile(ctx context.Context, in *ReconcileRequest, opts ...grpc.CallOption) (*ReconcileResponse, error) {
+	out := new(ReconcileResponse)
+	err := c.cc.Invoke(ctx, "/litrpc.Proxy/Reconcile", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // ProxyServer is the server API for Proxy service.
 // All implementations must embed UnimplementedProxyServer
 // for forward compatibility
@@ -81,6 +97,13 @@ type ProxyServer interface {
 	// BakeSuperMacaroon bakes a new macaroon that includes permissions for
 	// all the active daemons that LiT is connected to.
 	BakeSuperMacaroon(context.Context, *BakeSuperMacaroonRequest) (*BakeSuperMacaroonResponse, error)
+	// litcli: `reconcile`
+	// Reconcile checks litd's state against the state of the connected lnd
+	// node and reports the state that is out of sync, for example sessions and
+	// accounts whose macaroon root key no longer exists in lnd. If apply is set,
+	// the findings that can be repaired safely are repaired. This is only
+	// supported for the SQL database backends.
+	Reconcile(context.Context, *ReconcileRequest) (*ReconcileResponse, error)
 	mustEmbedUnimplementedProxyServer()
 }
 
@@ -96,6 +119,9 @@ func (UnimplementedProxyServer) StopDaemon(context.Context, *StopDaemonRequest) 
 }
 func (UnimplementedProxyServer) BakeSuperMacaroon(context.Context, *BakeSuperMacaroonRequest) (*BakeSuperMacaroonResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method BakeSuperMacaroon not implemented")
+}
+func (UnimplementedProxyServer) Reconcile(context.Context, *ReconcileRequest) (*ReconcileResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method Reconcile not implemented")
 }
 func (UnimplementedProxyServer) mustEmbedUnimplementedProxyServer() {}
 
@@ -164,6 +190,24 @@ func _Proxy_BakeSuperMacaroon_Handler(srv interface{}, ctx context.Context, dec 
 	return interceptor(ctx, in, info, handler)
 }
 
+func _Proxy_Reconcile_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ReconcileRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ProxyServer).Reconcile(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/litrpc.Proxy/Reconcile",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ProxyServer).Reconcile(ctx, req.(*ReconcileRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // Proxy_ServiceDesc is the grpc.ServiceDesc for Proxy service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -182,6 +226,10 @@ var Proxy_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "BakeSuperMacaroon",
 			Handler:    _Proxy_BakeSuperMacaroon_Handler,
+		},
+		{
+			MethodName: "Reconcile",
+			Handler:    _Proxy_Reconcile_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

@@ -7,6 +7,7 @@ import (
 	"errors"
 	"fmt"
 	"math"
+	"time"
 
 	"github.com/lightninglabs/lightning-terminal/accounts"
 	"github.com/lightninglabs/lightning-terminal/db"
@@ -36,6 +37,7 @@ type SQLActionQueries interface {
 	ListActions(ctx context.Context, arg sqlc.ListActionsParams) ([]sqlc.Action, error)
 	CountActions(ctx context.Context, arg sqlc.ActionQueryParams) (int64, error)
 	GetAction(ctx context.Context, id int64) (sqlc.Action, error)
+	FailStaleActions(ctx context.Context, arg sqlc.FailStaleActionsParams) (int64, error)
 }
 
 // sqlActionLocator helps us find an action in the SQL DB.
@@ -208,6 +210,53 @@ func (s *SQLDB) SetActionState(ctx context.Context, al ActionLocator,
 			},
 		})
 	}, sqldb.NoOpReset)
+}
+
+// FailStaleActions moves all the actions that are still in the
+// ActionStateInit state and that were created before the given time to the
+// ActionStateError state, with the given error reason. It returns the number
+// of actions that were updated.
+//
+// An action is only left in the ActionStateInit state if litd never saw the
+// response to the request it belongs to. If litd was restarted since the
+// action was created, the action will therefore never be completed.
+func (s *SQLDB) FailStaleActions(ctx context.Context, createdBefore time.Time,
+	reason string) (uint64, error) {
+
+	if reason == "" {
+		return 0, fmt.Errorf("an error reason must be set")
+	}
+
+	var (
+		writeTxOpts db.QueriesTxOptions
+		numFailed   int64
+	)
+	err := s.db.ExecTx(ctx, &writeTxOpts, func(db SQLQueries) error {
+		var err error
+		numFailed, err = db.FailStaleActions(
+			ctx, sqlc.FailStaleActionsParams{
+				NewState: int16(ActionStateError),
+				ErrorReason: sql.NullString{
+					String: reason,
+					Valid:  true,
+				},
+				StaleState: int16(ActionStateInit),
+				// The created_at timestamps are stored in UTC,
+				// so the bound must be in UTC too for SQLite to
+				// compare them correctly.
+				CreatedBefore: createdBefore.UTC(),
+			},
+		)
+
+		return err
+	}, func() {
+		numFailed = 0
+	})
+	if err != nil {
+		return 0, err
+	}
+
+	return uint64(numFailed), nil
 }
 
 // ListActions returns a list of Actions. The query IndexOffset and MaxNum
