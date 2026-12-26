@@ -52,7 +52,7 @@
     "react-toastify": "6.0.6",
     "react-virtualized": "9.22.6",
     "reactour": "1.19.4",
-    "semver": "^7.5.2",
+    "semver": "^7.8.6",
     "styled-components": "5.1.1"
   },
   "devDependencies": {
