@@ -225,6 +225,78 @@ export namespace Action {
   }
 }
 
+export class DeleteActionsRequest extends jspb.Message {
+  getFeatureName(): string;
+  setFeatureName(value: string): void;
+
+  getActorName(): string;
+  setActorName(value: string): void;
+
+  getMethodName(): string;
+  setMethodName(value: string): void;
+
+  getState(): ActionStateMap[keyof ActionStateMap];
+  setState(value: ActionStateMap[keyof ActionStateMap]): void;
+
+  getSessionId(): Uint8Array | string;
+  getSessionId_asU8(): Uint8Array;
+  getSessionId_asB64(): string;
+  setSessionId(value: Uint8Array | string): void;
+
+  getGroupId(): Uint8Array | string;
+  getGroupId_asU8(): Uint8Array;
+  getGroupId_asB64(): string;
+  setGroupId(value: Uint8Array | string): void;
+
+  getStartTimestamp(): string;
+  setStartTimestamp(value: string): void;
+
+  getEndTimestamp(): string;
+  setEndTimestamp(value: string): void;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): DeleteActionsRequest.AsObject;
+  static toObject(includeInstance: boolean, msg: DeleteActionsRequest): DeleteActionsRequest.AsObject;
+  static extensions: {[key: number]: jspb.ExtensionFieldInfo<jspb.Message>};
+  static extensionsBinary: {[key: number]: jspb.ExtensionFieldBinaryInfo<jspb.Message>};
+  static serializeBinaryToWriter(message: DeleteActionsRequest, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): DeleteActionsRequest;
+  static deserializeBinaryFromReader(message: DeleteActionsRequest, reader: jspb.BinaryReader): DeleteActionsRequest;
+}
+
+export namespace DeleteActionsRequest {
+  export type AsObject = {
+    featureName: string,
+    actorName: string,
+    methodName: string,
+    state: ActionStateMap[keyof ActionStateMap],
+    sessionId: Uint8Array | string,
+    groupId: Uint8Array | string,
+    startTimestamp: string,
+    endTimestamp: string,
+  }
+}
+
+export class DeleteActionsResponse extends jspb.Message {
+  getNumDeleted(): string;
+  setNumDeleted(value: string): void;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): DeleteActionsResponse.AsObject;
+  static toObject(includeInstance: boolean, msg: DeleteActionsResponse): DeleteActionsResponse.AsObject;
+  static extensions: {[key: number]: jspb.ExtensionFieldInfo<jspb.Message>};
+  static extensionsBinary: {[key: number]: jspb.ExtensionFieldBinaryInfo<jspb.Message>};
+  static serializeBinaryToWriter(message: DeleteActionsResponse, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): DeleteActionsResponse;
+  static deserializeBinaryFromReader(message: DeleteActionsResponse, reader: jspb.BinaryReader): DeleteActionsResponse;
+}
+
+export namespace DeleteActionsResponse {
+  export type AsObject = {
+    numDeleted: string,
+  }
+}
+
 export interface ActionStateMap {
   STATE_UNKNOWN: 0;
   STATE_PENDING: 1;

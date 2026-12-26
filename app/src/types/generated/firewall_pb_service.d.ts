@@ -13,6 +13,15 @@ type FirewallListActions = {
   readonly responseType: typeof firewall_pb.ListActionsResponse;
 };
 
+type FirewallDeleteActions = {
+  readonly methodName: string;
+  readonly service: typeof Firewall;
+  readonly requestStream: false;
+  readonly responseStream: false;
+  readonly requestType: typeof firewall_pb.DeleteActionsRequest;
+  readonly responseType: typeof firewall_pb.DeleteActionsResponse;
+};
+
 type FirewallPrivacyMapConversion = {
   readonly methodName: string;
   readonly service: typeof Firewall;
@@ -25,6 +34,7 @@ type FirewallPrivacyMapConversion = {
 export class Firewall {
   static readonly serviceName: string;
   static readonly ListActions: FirewallListActions;
+  static readonly DeleteActions: FirewallDeleteActions;
   static readonly PrivacyMapConversion: FirewallPrivacyMapConversion;
 }
 
@@ -68,6 +78,15 @@ export class FirewallClient {
   listActions(
     requestMessage: firewall_pb.ListActionsRequest,
     callback: (error: ServiceError|null, responseMessage: firewall_pb.ListActionsResponse|null) => void
+  ): UnaryResponse;
+  deleteActions(
+    requestMessage: firewall_pb.DeleteActionsRequest,
+    metadata: grpc.Metadata,
+    callback: (error: ServiceError|null, responseMessage: firewall_pb.DeleteActionsResponse|null) => void
+  ): UnaryResponse;
+  deleteActions(
+    requestMessage: firewall_pb.DeleteActionsRequest,
+    callback: (error: ServiceError|null, responseMessage: firewall_pb.DeleteActionsResponse|null) => void
   ): UnaryResponse;
   privacyMapConversion(
     requestMessage: firewall_pb.PrivacyMapConversionRequest,
