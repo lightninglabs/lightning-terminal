@@ -1391,6 +1391,13 @@ func handleClosedChannelsResponse(db firewalldb.PrivacyMapDB,
 					}
 				}
 
+				openInitiator, err := maybeHideInitiator(
+					flags, randIntn, c.OpenInitiator,
+				)
+				if err != nil {
+					return err
+				}
+
 				channel := lnrpc.ChannelCloseSummary{
 					// Obfuscated fields.
 					RemotePubkey:   remotePub,
@@ -1399,12 +1406,12 @@ func handleClosedChannelsResponse(db firewalldb.PrivacyMapDB,
 					ChannelPoint:   channelPoint,
 					ChanId:         chanID,
 					ClosingTxHash:  closingTxid,
+					OpenInitiator:  openInitiator,
 
 					// Non-obfuscated fields.
 					ChainHash:      c.ChainHash,
 					CloseInitiator: c.CloseInitiator,
 					CloseType:      c.CloseType,
-					OpenInitiator:  c.OpenInitiator,
 
 					// Omitted fields.
 					// CloseHeight
@@ -1486,6 +1493,11 @@ func obfuscatePendingChannel(ctx context.Context,
 		}
 	}
 
+	initiator, err := maybeHideInitiator(flags, randIntn, c.Initiator)
+	if err != nil {
+		return nil, err
+	}
+
 	return &lnrpc.PendingChannelsResponse_PendingChannel{
 		// Obfuscated fields.
 		ChannelPoint:  chanPoint,
@@ -1493,12 +1505,12 @@ func obfuscatePendingChannel(ctx context.Context,
 		Capacity:      capacity,
 		LocalBalance:  localBalance,
 		RemoteBalance: remoteBalance,
+		Initiator:     initiator,
 
 		// Non-obfuscated fields.
 		ChanStatusFlags:       c.ChanStatusFlags,
 		Private:               c.Private,
 		CommitmentType:        c.CommitmentType,
-		Initiator:             c.Initiator,
 		NumForwardingPackages: c.NumForwardingPackages,
 		Memo:                  c.Memo,
 
@@ -2100,6 +2112,36 @@ func handleConnectPeerRequest(db firewalldb.PrivacyMapDB,
 			Timeout: r.Timeout,
 		}, nil
 	}
+}
+
+// maybeHideInitiator replaces a local or remote channel initiator with a
+// random one, unless the ClearChanInitiator privacy flag is set. This matches
+// how ListChannels hides the initiator, so the same channel can't be looked
+// up in another RPC to learn its real initiator.
+func maybeHideInitiator(flags session.PrivacyFlags,
+	randIntn func(int64) (int64, error),
+	initiator lnrpc.Initiator) (lnrpc.Initiator, error) {
+
+	if flags.Contains(session.ClearChanInitiator) {
+		return initiator, nil
+	}
+
+	switch initiator {
+	case lnrpc.Initiator_INITIATOR_LOCAL, lnrpc.Initiator_INITIATOR_REMOTE:
+	default:
+		return initiator, nil
+	}
+
+	local, err := hideBool(randIntn)
+	if err != nil {
+		return 0, err
+	}
+
+	if local {
+		return lnrpc.Initiator_INITIATOR_LOCAL, nil
+	}
+
+	return lnrpc.Initiator_INITIATOR_REMOTE, nil
 }
 
 // maybeHideAmount hides an amount if the privacy flag is not set.
