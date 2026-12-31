@@ -2267,3 +2267,44 @@ func TestStreamServerInterceptor(t *testing.T) {
 		})
 	}
 }
+
+// TestForceCloseBalanceClamp tests that the randomized limbo and recovered
+// balances of a force closed channel are each capped at the randomized
+// capacity without affecting one another.
+func TestForceCloseBalanceClamp(t *testing.T) {
+	// The first draw randomizes the capacity down to its minimum, all
+	// later draws randomize amounts up to their maximum. Zero amounts are
+	// not randomized.
+	calls := 0
+	randIntn := func(n int64) (int64, error) {
+		calls++
+		if calls == 1 {
+			return 0, nil
+		}
+
+		return n - 1, nil
+	}
+
+	// nolint:ll
+	resp, err := handlePendingChannelsResponse(
+		newMockPrivacyMapDB(), session.PrivacyFlags{}, randIntn,
+	)(context.Background(), &lnrpc.PendingChannelsResponse{
+		PendingForceClosingChannels: []*lnrpc.PendingChannelsResponse_ForceClosedChannel{{
+			Channel: &lnrpc.PendingChannelsResponse_PendingChannel{
+				RemoteNodePub: "01020304",
+				ChannelPoint:  "abcdefabcdefabcdefabcdefabcdefabcdefabcdefabcdefabcdefabcdefabcd:0",
+				Capacity:      1_000_000,
+			},
+			LimboBalance:     0,
+			RecoveredBalance: 990_000,
+		}},
+	})
+	require.NoError(t, err)
+
+	fc := resp.(*lnrpc.PendingChannelsResponse).
+		PendingForceClosingChannels[0]
+
+	require.EqualValues(t, 950_000, fc.Channel.Capacity)
+	require.EqualValues(t, 0, fc.LimboBalance)
+	require.Equal(t, fc.Channel.Capacity, fc.RecoveredBalance)
+}
