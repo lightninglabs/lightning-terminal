@@ -567,7 +567,7 @@ func (p *PrivacyMapper) checkers(db firewalldb.PrivacyMapDB,
 		),
 		"/lnrpc.Lightning/FeeReport": mid.NewResponseRewriter(
 			&lnrpc.FeeReportRequest{}, &lnrpc.FeeReportResponse{},
-			handleFeeReportResponse(db, flags),
+			handleFeeReportResponse(db, flags, p.randIntn),
 			mid.PassThroughErrorHandler,
 		),
 		"/lnrpc.Lightning/ListChannels": mid.NewFullRewriter(
@@ -852,7 +852,8 @@ func handleFwdHistoryResponse(db firewalldb.PrivacyMapDB,
 }
 
 func handleFeeReportResponse(db firewalldb.PrivacyMapDB,
-	flags session.PrivacyFlags) func(ctx context.Context,
+	flags session.PrivacyFlags,
+	randIntn func(int64) (int64, error)) func(ctx context.Context,
 	r *lnrpc.FeeReportResponse) (proto.Message, error) {
 
 	return func(ctx context.Context, r *lnrpc.FeeReportResponse) (
@@ -905,11 +906,26 @@ func handleFeeReportResponse(db firewalldb.PrivacyMapDB,
 			return nil, err
 		}
 
+		// The fee sums are the totals of the forwarding fees that
+		// ForwardingHistory randomizes per event, so we randomize them
+		// too unless amount hiding is disabled.
+		feeSums := []uint64{r.DayFeeSum, r.WeekFeeSum, r.MonthFeeSum}
+		if !flags.Contains(session.ClearAmounts) {
+			for i, sum := range feeSums {
+				feeSums[i], err = hideAmount(
+					randIntn, amountVariation, sum,
+				)
+				if err != nil {
+					return nil, err
+				}
+			}
+		}
+
 		return &lnrpc.FeeReportResponse{
 			ChannelFees: chanFees,
-			DayFeeSum:   r.DayFeeSum,
-			WeekFeeSum:  r.WeekFeeSum,
-			MonthFeeSum: r.MonthFeeSum,
+			DayFeeSum:   feeSums[0],
+			WeekFeeSum:  feeSums[1],
+			MonthFeeSum: feeSums[2],
 		}, nil
 	}
 }
