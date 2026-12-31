@@ -158,9 +158,10 @@ func runAccountSystemTest(t *harnessTest, node *HarnessNode, hostPort,
 	require.NoError(t.t, err)
 
 	// We can't delete invoices, so there will be residual invoices from
-	// previous runs on the same node.
+	// previous runs on the same node. Each previous run also created two
+	// invoices with the account macaroon.
 	assertNumInvoices(
-		ctxt, t.t, node.LightningClient, runNumber*2+(runNumber-1),
+		ctxt, t.t, node.LightningClient, runNumber*2+(runNumber-1)*2,
 	)
 
 	payNode(ctxt, ctxt, t, node.RouterClient, charlie, 4567, "invoice 1")
@@ -551,7 +552,7 @@ func testAccountRestrictionsLNC(ctxm context.Context, t *harnessTest,
 
 	// There should be invoices and payments from the previous test over RPC
 	// directly.
-	assertNumInvoices(ctxt, t.t, lightningClient, 1)
+	assertNumInvoices(ctxt, t.t, lightningClient, 2)
 	assertNumPayments(ctxt, t.t, lightningClient, 3)
 }
 
@@ -629,6 +630,39 @@ func testAccountRestrictions(ctxa context.Context, t *harnessTest,
 		initialAccountBalance+inboundPaymentAmt, 0,
 	)
 
+	// The account should be able to subscribe to the updates of its own
+	// invoices, but not to the updates of any other invoice.
+	const subscribedPaymentAmt = 3333
+	testAccountSubscribeSingleInvoice(
+		ctxa, t, rawConn, charlie, subscribedPaymentAmt,
+	)
+	assertNumInvoices(ctxa, t.t, lightningClient, 2)
+
+	// The account is credited by its own invoice subscription, which can
+	// see the settled invoice after our stream did, so we wait for it.
+	err = wait.NoError(func() error {
+		resp, err := lightningClient.ChannelBalance(
+			ctxa, &lnrpc.ChannelBalanceRequest{},
+		)
+		if err != nil {
+			return err
+		}
+
+		want := initialAccountBalance + inboundPaymentAmt +
+			subscribedPaymentAmt
+		if resp.LocalBalance.Sat != want {
+			return fmt.Errorf("expected account balance %d, got %d",
+				want, resp.LocalBalance.Sat)
+		}
+
+		return nil
+	}, defaultTimeout)
+	require.NoError(t.t, err)
+	assertChannelBalance(
+		ctxa, t.t, lightningClient,
+		initialAccountBalance+inboundPaymentAmt+subscribedPaymentAmt, 0,
+	)
+
 	// Great, now let's also test that we can pay an invoice from the
 	// account which will deduct the amount from the account balance.
 	const outboundPaymentAmt = 4444
@@ -636,14 +670,96 @@ func testAccountRestrictions(ctxa context.Context, t *harnessTest,
 		ctxt, ctxa, t, routerClient, charlie, outboundPaymentAmt,
 		"yo, watch this",
 	)
-	assertNumInvoices(ctxa, t.t, lightningClient, 1)
+	assertNumInvoices(ctxa, t.t, lightningClient, 2)
 	assertNumPayments(ctxa, t.t, lightningClient, 1)
 	assertChannelBalance(
 		ctxa, t.t, lightningClient,
-		initialAccountBalance+inboundPaymentAmt-outboundPaymentAmt, 0,
+		initialAccountBalance+inboundPaymentAmt+subscribedPaymentAmt-
+			outboundPaymentAmt, 0,
 	)
 
-	return initialAccountBalance + inboundPaymentAmt - outboundPaymentAmt
+	return initialAccountBalance + inboundPaymentAmt +
+		subscribedPaymentAmt - outboundPaymentAmt
+}
+
+// testAccountSubscribeSingleInvoice verifies that an account macaroon can
+// subscribe to the updates of an invoice that belongs to the account, and that
+// it is rejected when subscribing to an invoice of another account or node.
+func testAccountSubscribeSingleInvoice(ctxa context.Context, t *harnessTest,
+	rawConn grpc.ClientConnInterface, charlie *HarnessNode, amt int64) {
+
+	ctxb := context.Background()
+	ctxt, cancel := context.WithTimeout(ctxb, defaultTimeout)
+	defer cancel()
+
+	lightningClient := lnrpc.NewLightningClient(rawConn)
+	invoicesClient := invoicesrpc.NewInvoicesClient(rawConn)
+
+	// Subscribing to an invoice that doesn't belong to the account must be
+	// rejected. Since this is a streaming RPC, the error is returned on the
+	// first receive.
+	var unknownHash lntypes.Hash
+	_, err := rand.Read(unknownHash[:])
+	require.NoError(t.t, err)
+
+	stream, err := invoicesClient.SubscribeSingleInvoice(
+		ctxa, &invoicesrpc.SubscribeSingleInvoiceRequest{
+			RHash: unknownHash[:],
+		},
+	)
+	require.NoError(t.t, err)
+
+	_, err = stream.Recv()
+	require.ErrorContains(
+		t.t, err, "invoice does not belong to this account",
+	)
+
+	// Now create an invoice with the account macaroon and subscribe to it.
+	invoice, err := lightningClient.AddInvoice(ctxa, &lnrpc.Invoice{
+		Value: amt,
+		Memo:  "subscribe to me",
+	})
+	require.NoError(t.t, err)
+
+	subCtx, subCancel := context.WithCancel(ctxa)
+	defer subCancel()
+
+	stream, err = invoicesClient.SubscribeSingleInvoice(
+		subCtx, &invoicesrpc.SubscribeSingleInvoiceRequest{
+			RHash: invoice.RHash,
+		},
+	)
+	require.NoError(t.t, err)
+
+	// The first update is the current state of the invoice.
+	update, err := stream.Recv()
+	require.NoError(t.t, err)
+	require.Equal(t.t, lnrpc.Invoice_OPEN, update.State)
+	require.Equal(t.t, invoice.RHash, update.RHash)
+
+	// Pay the invoice from Charlie, which should result in a settled
+	// update on the stream.
+	sendReq := &routerrpc.SendPaymentRequest{
+		PaymentRequest: invoice.PaymentRequest,
+		TimeoutSeconds: 2,
+		FeeLimitMsat:   1000,
+	}
+	payStream, err := charlie.RouterClient.SendPaymentV2(ctxt, sendReq)
+	require.NoError(t.t, err)
+
+	result, err := getPaymentResult(payStream, false)
+	require.NoError(t.t, err)
+	require.Equal(t.t, lnrpc.Payment_SUCCEEDED, result.Status)
+
+	for {
+		update, err = stream.Recv()
+		require.NoError(t.t, err)
+
+		if update.State == lnrpc.Invoice_SETTLED {
+			break
+		}
+	}
+	require.EqualValues(t.t, amt, update.AmtPaidSat)
 }
 
 // testAccountPaymentErrorPassthrough verifies that a payment which the account
